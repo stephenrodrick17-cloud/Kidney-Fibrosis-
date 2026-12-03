@@ -1,0 +1,30 @@
+quality_control:
+  allowed_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".tif"
+    - ".tiff"
+    - ".svs"
+    - ".ndpi"
+    - ".mrxs"
+    - ".scn"
+    - ".bif"
+  max_file_bytes: 2147483648
+  max_tile_pixels: 100000000
+  target_mpp: 4.1
+  min_scale_factor: 0.5
+  max_scale_factor: 1.5
+  tissue_rgb_mean_threshold: 245.0
+  min_tissue_fraction: 0.20
+  min_laplacian_variance: 50.0
+  min_mean_brightness: 70.0
+  max_mean_brightness: 242.0
+  min_contrast_std: 15.0
+  max_overexposed_fraction: 0.90
+  max_underexposed_fraction: 0.35
+  max_artefact_fraction: 0.25
+  ood_abs_z_threshold: 3.0
+  mask_sparse_percent: 1.0
+  mask_extreme_percent: 80.0
+  mask_disagreement_pp: 15.0

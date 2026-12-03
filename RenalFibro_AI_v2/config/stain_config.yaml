@@ -1,0 +1,54 @@
+stains:
+  massons_trichrome:
+    display_name: "Masson's Trichrome"
+    collagen_quantification_supported: true
+    unet_baseline_supported: true
+    collagen_colour_target: "blue"
+    # Approximate Ruifrok-Johnston optical density matrix rows: [Red/Ponceau-AcidFuchsin, Blue/AnilineBlue, Hematoxylin/Nuclei]
+    stain_matrix:
+      - [0.7995107, 0.5913521, 0.1052867]
+      - [0.5998900, 0.7077800, 0.3730300]
+      - [0.6500286, 0.7040310, 0.2860126]
+    notes: "Supported for experimental collagen-associated blue channel quantification; clinical validation remains unestablished outside RENFAST."
+
+  sirius_red:
+    display_name: "Picrosirius Red"
+    collagen_quantification_supported: true
+    unet_baseline_supported: false
+    collagen_colour_target: "red"
+    # Optical density vectors: [Sirius Red collagen, Fast Green / background, Hematoxylin]
+    stain_matrix:
+      - [0.233, 0.870, 0.434]
+      - [0.810, 0.280, 0.515]
+      - [0.650, 0.704, 0.286]
+    notes: "Supported for experimental Sirius Red collagen staining area only; frozen trichrome U-Net is NOT compatible."
+
+  pas:
+    display_name: "Periodic Acid-Schiff (PAS)"
+    collagen_quantification_supported: false
+    unet_baseline_supported: false
+    notes: "Unsupported for collagen/trichrome fibrosis quantification; suitable for auxiliary PAS compartment tasks only when validated weights exist."
+
+  he:
+    display_name: "Hematoxylin & Eosin (H&E)"
+    collagen_quantification_supported: false
+    unet_baseline_supported: false
+    notes: "Unsupported for collagen-specific area quantification or trichrome U-Net inference."
+
+  toluidine_blue:
+    display_name: "Toluidine Blue (TOL)"
+    collagen_quantification_supported: false
+    unet_baseline_supported: false
+    notes: "Unsupported for collagen quantification or trichrome U-Net inference."
+
+  if_fluorescence:
+    display_name: "Immunofluorescence / AF-SHG / Multiplex"
+    collagen_quantification_supported: false
+    unet_baseline_supported: false
+    notes: "Unsupported brightfield stain; requires dedicated fluorescence/SHG pipeline."
+
+  unknown:
+    display_name: "Unknown / Unverified Stain"
+    collagen_quantification_supported: false
+    unet_baseline_supported: false
+    notes: "Quantitative collagen and fibrosis measurements refused unless explicitly run in SCRATCH_VISUALIZATION exploratory mode."

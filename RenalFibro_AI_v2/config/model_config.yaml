@@ -1,0 +1,34 @@
+baseline_checkpoint:
+  path: 'D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt'
+  expected_sha256: '674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb'
+  threshold: 0.5
+  target_mpp: 4.1
+  tile_size: 512
+
+ensemble_checkpoints:
+  - path: 'D:\patent\stage2A_audit\PHASEC_UNET_seed_20261122_checkpoint.pt'
+    expected_sha256: 'df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b'
+  - path: 'D:\patent\stage2A_audit\PHASEC_UNET_seed_20261123_checkpoint.pt'
+    expected_sha256: '0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38'
+
+ood_stats:
+  path: 'D:\patent\stage2A_audit\PHASEC_ood_feature_stats.json'
+  expected_sha256: 'b4c74547f552ae4356c0d173cb4e1ae9993e2de2b98325de1bd0e5db98b4cc29'
+  abs_z_threshold: 3.0
+
+training_defaults:
+  seed: 20261119
+  batch_size: 2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 100
+  patience: 12
+  loss_options:
+    - bce_dice
+    - focal_dice
+    - tversky
+  architectures:
+    - unet_baseline
+    - unet_plus_plus
+    - attention_unet
+    - deeplabv3_plus
