@@ -1,0 +1,15 @@
+metric_name,original_value,corrected_value,numerator_pixels,denominator_pixels,denominator_scope,formula,method,status
+Total Image Area,"698,368 px (100.0%)","698,368 px (100.0%)",698368,698368,WHOLE_IMAGE,H * W,File Dimensions,VERIFIED
+Detected Tissue Area (T),"698,207 px (99.98% -> 100.0%)","623,432 px (89.27%)",623432,698368,WHOLE_IMAGE,total_pixels - (void_pixels + artefact_pixels),Lumen-Aware Color Segmentation,CORRECTED
+Luminal Voids / Glass Background,161 px (0.02%),"71,774 px (10.28%)",71774,698368,WHOLE_IMAGE,"(gray >= 220 & sat <= 25) | (R,G,B >= 215)",High Luminance / Low Saturation,CORRECTED
+Foreign Artefacts,28 px (0.004%),28 px (0.004%),28,698368,WHOLE_IMAGE,gray < 25,Dark Thresholding,VERIFIED
+Classical Collagen (% Tissue),"181,349 px (25.97% -> 26.0%)","136,687 px (21.92%)",136687,623432,DETECTED_TISSUE,collagen_in_tissue / detected_tissue,Otsu + Dominance on Detected Tissue,CORRECTED
+Classical Collagen (% Whole Image),"181,349 px (25.97%)","136,687 px (19.57%)",136687,698368,WHOLE_IMAGE,collagen_in_tissue / total_image_pixels,Otsu + Dominance restricted to T,CORRECTED
+AI Fibrosis Prediction (% Tissue),"155,038 px (22.21%)","154,866 px (24.84%)",154866,623432,DETECTED_TISSUE,ai_in_tissue / detected_tissue,"Frozen UNet (checkpoint_best.pt, th=0.5)",CORRECTED
+AI Fibrosis Prediction (% Whole Image),"155,038 px (22.20%)","154,866 px (22.18%)",154866,698368,WHOLE_IMAGE,ai_in_tissue / total_image_pixels,"Frozen UNet (checkpoint_best.pt, th=0.5)",CORRECTED
+Consensus Overlap Area (% Tissue),"138,712 px (19.87% -> 19.9%)","119,379 px (19.15%)",119379,623432,DETECTED_TISSUE,A and C and T,Boolean Intersection in T,CORRECTED
+AI-Only Detection Area (% Tissue),"16,326 px (2.34% -> 2.3%)","35,487 px (5.69%)",35487,623432,DETECTED_TISSUE,A and (not C) and T,Boolean Difference in T,CORRECTED
+Collagen-Only Detection Area (% Tissue),"42,637 px (6.11% -> 6.1%)","17,308 px (2.78%)",17308,623432,DETECTED_TISSUE,C and (not A) and T,Boolean Difference in T,CORRECTED
+Neither Detected Area (% Tissue),"500,532 px (71.69% -> 71.7%)","451,258 px (72.38%)",451258,623432,DETECTED_TISSUE,T and (not A) and (not C),Boolean Complement in T,CORRECTED
+AI-Classical Dice Concordance,0.8247 (0.825),0.8189,238758,291553,DETECTED_TISSUE,2 * |A and C| / (|A| + |C|),Dice Similarity Coefficient,CORRECTED
+AI-Classical IoU Concordance,0.7017,0.6934,119379,172174,DETECTED_TISSUE,|A and C| / |A or C|,Jaccard Intersection over Union,CORRECTED

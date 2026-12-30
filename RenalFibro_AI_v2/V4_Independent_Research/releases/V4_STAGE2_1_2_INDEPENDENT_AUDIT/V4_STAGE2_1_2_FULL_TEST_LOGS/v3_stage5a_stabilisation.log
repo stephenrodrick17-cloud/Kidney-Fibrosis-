@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 26 items
+
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug01_export_outputs_when_measurements_none PASSED [  3%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug02_tiled_scratch_mode_retains_pixel_fractions_and_blocks_mm2 PASSED [  7%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug03_and_bug04_streaming_tiled_large_wsi_without_full_canvas_not_falsely_refused PASSED [ 11%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug05_no_duplicate_evaluate_quality_control_and_streaming_qc_parity PASSED [ 15%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug06_scn_and_bif_formats_registered PASSED [ 19%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug07_medullary_tubules_excluded_from_eligible_cortex PASSED [ 23%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug08_wsi_image_format_multipolygon_import PASSED [ 26%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug09_rasterize_tile_and_selected_level_coordinates PASSED [ 30%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug10_coordinates_get_type_hints_succeeds PASSED [ 34%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug11_tie_aware_spearman_and_aligned_lin_ccc PASSED [ 38%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal01_known_isotropic_pixel_spacing_independent_of_ai PASSED [ 42%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal02_known_anisotropic_pixel_spacing PASSED [ 46%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal03_missing_mpp_blocks_physical_area_without_default_substitution PASSED [ 50%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[0.0-0.5] PASSED [ 53%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[-0.5-0.5] PASSED [ 57%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[nan-0.5] PASSED [ 61%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[inf-0.5] PASSED [ 65%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[1e-06-0.5] PASSED [ 69%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[2000.0-0.5] PASSED [ 73%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal05_ome_xml_physical_size_extraction_and_unit_conversion PASSED [ 76%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal06_stage_micrometer_external_calibration_and_uncertainty PASSED [ 80%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal07_cross_pyramid_level_physical_area_invariance PASSED [ 84%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal08_tile_boundaries_and_partial_edge_tiles PASSED [ 88%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal09_preview_vs_streaming_tiled_measurement_agreement PASSED [ 92%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal10_exact_unit_conversion_pixels_um2_mm2 PASSED [ 96%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_section6_full_provenance_in_json_csv_pdf PASSED [100%]
+
+============================= 26 passed in 14.82s =============================

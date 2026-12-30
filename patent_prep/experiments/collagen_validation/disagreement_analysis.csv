@@ -1,0 +1,6 @@
+cohort,n,spearman_disagreement_vs_quadrant_cv,spearman_disagreement_vs_retest_sd,spearman_disagreement_vs_deviation,auc_disagreement_predicts_high_quadrant_cv,auc_disagreement_predicts_high_retest_sd,auc_disagreement_predicts_deviation_gt5pp,note,signal,released_mae_pp,random_mae_pp,delta_vs_random_pp,permutation_p
+clean,50,-0.303914,0.355102,0.569556,0.262873,0.515,0.782609,AUC on quadrant-CV/retest-SD is reference-independent; AUC on deviation is CROSS-QUANTITY (labelled).,,,,,
+all_photometric,750,-0.176714,0.274813,0.562542,0.399157,0.618111,0.769108,AUC on quadrant-CV/retest-SD is reference-independent; AUC on deviation is CROSS-QUANTITY (labelled).,,,,,
+error_vs_coverage@cov25,750,,,,,,,"Released MAE here is collagen-vs-fibrosis deviation (cross-quantity), not collagen accuracy.",disagreement_pp,4.266327,9.374386,5.108059,0.0001
+error_vs_coverage@cov50,750,,,,,,,"Released MAE here is collagen-vs-fibrosis deviation (cross-quantity), not collagen accuracy.",disagreement_pp,5.357969,9.376826,4.018857,0.0001
+error_vs_coverage@cov75,750,,,,,,,"Released MAE here is collagen-vs-fibrosis deviation (cross-quantity), not collagen accuracy.",disagreement_pp,6.732439,9.378429,2.64599,0.0001

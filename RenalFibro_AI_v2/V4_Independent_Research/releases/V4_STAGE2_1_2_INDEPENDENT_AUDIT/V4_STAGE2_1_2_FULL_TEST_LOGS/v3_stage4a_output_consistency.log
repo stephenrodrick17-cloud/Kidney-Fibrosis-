@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 6 items
+
+tests/unit/test_stage4a_output_consistency.py::test_json_pdf_csv_measurement_availability_consistency PASSED [ 16%]
+tests/unit/test_stage4a_output_consistency.py::test_missing_mpp_blocks_physical_area_but_preserves_pixel_fractions PASSED [ 33%]
+tests/unit/test_stage4a_output_consistency.py::test_rejection_status_propagation PASSED [ 50%]
+tests/unit/test_stage4a_output_consistency.py::test_empty_or_missing_compartment_output PASSED [ 66%]
+tests/unit/test_stage4a_output_consistency.py::test_frozen_checkpoint_hashes_unmodified PASSED [ 83%]
+tests/unit/test_stage4a_output_consistency.py::test_no_gene_expression_inference_from_images PASSED [100%]
+
+============================= 6 passed in 15.87s ==============================

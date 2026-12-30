@@ -1,0 +1,9 @@
+metric,value,reported,status
+intersection_pixels (A ∩ C ∩ T),119379,119379,PASS
+union_pixels ((A ∪ C) ∩ T),172174,172174,PASS
+ai_positive_in_tissue_pixels,154866,154866,PASS
+collagen_positive_in_tissue_pixels,136687,136687,PASS
+dice_similarity_coefficient,0.818918,0.818918,PASS
+intersection_over_union (IoU),0.693363,0.693363,PASS
+dice_analytical_identity (2*IoU/(1+IoU)),0.818918,0.818918,PASS
+identity_absolute_difference,0.00e+00,< 1e-6,PASS

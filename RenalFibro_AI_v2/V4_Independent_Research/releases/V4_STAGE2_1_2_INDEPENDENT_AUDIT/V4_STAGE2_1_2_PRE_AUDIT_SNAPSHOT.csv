@@ -1,0 +1,17 @@
+parameter,value
+audit_stage,V4_STAGE2_1_2_INDEPENDENT_AUDIT
+release_under_audit,V4_STAGE2_1_1_PIXEL_ACCOUNTING
+git_branch,main
+git_status,Clean on branch main (untracked root files preserved)
+working_directory,D:/patent/RenalFibro_AI_v2/V4_Independent_Research
+audit_output_directory,D:/patent/RenalFibro_AI_v2/V4_Independent_Research/releases/V4_STAGE2_1_2_INDEPENDENT_AUDIT
+source_image_filename,media_1795233174672_824b6430.jpg
+source_image_path,C:/Users/asus/.gemini/antigravity/brain/fae17a0a-34da-46b6-8c92-0023518cc729/.user_uploaded/media_1795233174672_824b6430.jpg
+source_image_dimensions,1024x682
+source_image_total_pixels,698368
+source_image_mode,RGB
+source_image_sha256,3f2ce0452a51ae3ce010be32264fdc4cd4145f6b72c79fddc34213a93dc52530
+stage2_1_1_release_files_count,5
+stage2_1_1_output_files_count,30
+frozen_assets_audited_count,7
+frozen_assets_all_pass,True

@@ -366,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     if not args.accept_research_use:
-        print("Stop: add --accept-research-use only after reading all warnings.")
+        print("Sinset-block-start: add --accept-research-use only after reading all warnings.")
         return 2
     try:
         report = process_image(args.image, args.mpp, args.output)

@@ -1,0 +1,31 @@
+﻿C:\Users\asus\python.exe : C:\Users\asus\Lib\site-packages\scipy\stats\_wilcoxon.py:192: RuntimeWarning: invalid value 
+encountered in scalar divide
+At line:15 char:3284
++ ... pgrep\bin'; C:\Users\asus\python.exe run_technical_benefit_study.py - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\asus\L...n scalar divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  z = (r_plus - mn) / se
+[frozen] checkpoint_best.pt sha=674b0045ab8c threshold=0.5 params=7760097
+[ensemble] loaded 3 models
+  [1/50] 1004762.png  elapsed=19s  records=16
+  [5/50] 1004764_2.png  elapsed=94s  records=80
+  [10/50] 1004766_16.png  elapsed=194s  records=160
+  [15/50] 1004768_3.png  elapsed=288s  records=240
+  [20/50] 1004768_8.png  elapsed=387s  records=320
+  [25/50] 1004774_12.png  elapsed=497s  records=400
+  [30/50] 1004774_17.png  elapsed=611s  records=480
+  [35/50] 1004774_9.png  elapsed=711s  records=560
+  [40/50] 1004780_18.png  elapsed=807s  records=640
+  [45/50] 1004790_3.png  elapsed=904s  records=720
+  [50/50] 1004798.png  elapsed=1002s  records=800
+[done] 800 records in 1002s
+[csv] per_sample.csv  (800 rows)
+[csv] config_comparison.csv
+[csv] ablation_study.csv
+[csv] reliability_acceptance.csv
+[csv] error_vs_coverage.csv (200 rows)
+[csv] per_perturbation.csv
+[csv] statistics_ci.csv
+[csv] summary_metrics.csv

@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RenalFibro_WSI_Tile_Manifest_Schema_v4",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "slide_id",
+    "slide_path",
+    "source_format",
+    "level_0_dimensions",
+    "target_level",
+    "target_dimensions",
+    "downsample_factor",
+    "mpp_x_microns",
+    "mpp_y_microns",
+    "tile_size_px",
+    "stride_px",
+    "overlap_px",
+    "total_tiles",
+    "grid_rows",
+    "grid_cols",
+    "tiles"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "4.0.0"
+      ]
+    },
+    "slide_id": {
+      "type": "string"
+    },
+    "slide_path": {
+      "type": "string"
+    },
+    "source_format": {
+      "type": "string"
+    },
+    "level_0_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "target_level": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "downsample_factor": {
+      "type": "number",
+      "minimum": 1.0
+    },
+    "mpp_x_microns": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "mpp_y_microns": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "tile_size_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stride_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "overlap_px": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_tiles": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "grid_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "grid_cols": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tile_id",
+          "tile_idx",
+          "grid_row",
+          "grid_col",
+          "level",
+          "x_l0",
+          "y_l0",
+          "width_l0",
+          "height_l0",
+          "x_level",
+          "y_level",
+          "width_level",
+          "height_level",
+          "is_padded",
+          "pad_bottom",
+          "pad_right"
+        ],
+        "properties": {
+          "tile_id": {
+            "type": "string"
+          },
+          "tile_idx": {
+            "type": "integer"
+          },
+          "grid_row": {
+            "type": "integer"
+          },
+          "grid_col": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "x_l0": {
+            "type": "integer"
+          },
+          "y_l0": {
+            "type": "integer"
+          },
+          "width_l0": {
+            "type": "integer"
+          },
+          "height_l0": {
+            "type": "integer"
+          },
+          "x_level": {
+            "type": "integer"
+          },
+          "y_level": {
+            "type": "integer"
+          },
+          "width_level": {
+            "type": "integer"
+          },
+          "height_level": {
+            "type": "integer"
+          },
+          "is_padded": {
+            "type": "boolean"
+          },
+          "pad_bottom": {
+            "type": "integer"
+          },
+          "pad_right": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

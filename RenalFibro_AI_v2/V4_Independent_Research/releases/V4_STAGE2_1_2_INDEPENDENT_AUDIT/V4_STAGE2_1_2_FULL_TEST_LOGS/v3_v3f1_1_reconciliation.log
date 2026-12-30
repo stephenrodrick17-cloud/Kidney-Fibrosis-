@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 5 items
+
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_deliverables_exist PASSED [ 20%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_rejection_decomposition_table_integrity PASSED [ 40%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_ood_mathematical_reconciliation PASSED [ 60%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_cohort_identity_categorization PASSED [ 80%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_frozen_checkpoints_immutability PASSED [100%]
+
+============================== 5 passed in 0.44s ==============================

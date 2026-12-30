@@ -1,0 +1,4 @@
+cohort,n,n_families,quantity_pair,note,pearson_r,spearman_rho,mean_bias_pp,mae_pp,loa_lo_pp,loa_hi_pp,ai_vs_gt_dice_mean
+clean,50,10,collagen_classical_vs_fibrosis_reference,CROSS-QUANTITY: collagen-associated stain area vs fibrosis reference. NOT collagen accuracy.,0.902831,0.881008,3.790957,6.290792,-10.705924,18.287838,0.91533
+all_photometric,750,10,collagen_classical_vs_fibrosis_reference,CROSS-QUANTITY: collagen-associated stain area vs fibrosis reference. NOT collagen accuracy.,0.689939,0.707341,-0.841726,9.377971,-26.168878,24.485427,0.869433
+all_records,850,10,collagen_classical_vs_fibrosis_reference,CROSS-QUANTITY: collagen-associated stain area vs fibrosis reference. NOT collagen accuracy.,0.705553,0.723331,-0.216029,9.063178,-24.762338,24.33028,0.874833

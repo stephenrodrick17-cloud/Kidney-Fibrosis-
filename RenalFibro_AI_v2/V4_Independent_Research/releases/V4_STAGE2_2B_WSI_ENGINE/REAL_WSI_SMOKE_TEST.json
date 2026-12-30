@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "slide_id": "1981e918-d8d5-4951-83d1-45a8fce9fc09_S-2010-012948_PAS_2of2",
+  "format": "SVS",
+  "vendor": "aperio",
+  "level_count": 4,
+  "dimensions_l0": [
+    67761,
+    39437
+  ],
+  "native_mpp_x": 0.2527,
+  "native_mpp_y": 0.2527,
+  "total_planned_tiles": 3420,
+  "extracted_tile_id": "1981e918-d8d5-4951-83d1-45a8fce9fc09_S-2010-012948_PAS_2of2_L0_x000000_y000000_tile000000",
+  "extracted_tile_shape": [
+    1024,
+    1024,
+    3
+  ],
+  "tile0_microns": [
+    0.0,
+    0.0
+  ],
+  "single_tile_baseline_prob_mean": 2.5147206542897038e-05
+}

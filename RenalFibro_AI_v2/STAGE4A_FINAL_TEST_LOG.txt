@@ -1,0 +1,179 @@
+================================================================================
+=== RENALFIBRO-AI v2 — STAGE 4A INDEPENDENT FINAL VERIFICATION AUDIT ===
+================================================================================
+Date: 2026-11-19
+Working Directory: D:\patent\RenalFibro_AI_v2
+
+================================================================================
+SECTION 1: TEST-COUNT DISCREPANCY RECONCILIATION
+================================================================================
+
+Exact Test Commands Executed:
+1. Core Pytest Full Suite:
+   Command: python -m pytest tests/ --collect-only -q (cwd: D:\patent\RenalFibro_AI_v2)
+   Collected items: 70
+2. Stage 4A Dedicated Unit Suite:
+   Command: python -m pytest tests/unit/test_stage4a_output_consistency.py --collect-only -q
+   Collected items: 6
+3. Legacy Prototype Test Suite:
+   Command: python PROTO_TESTS.py (cwd: D:\patent\prototype)
+   Collected items: 14
+4. Scratch Diagnostic Test Suite:
+   Command: python SCRATCH_TESTS.py (cwd: D:\patent\scratch)
+   Collected items: 2
+
+Actual Test Collection Counts:
+- Total items in 'tests/' directory:               70
+  - Pre-existing Core Tests:                       64
+  - Stage 4A Consistency Tests:                     6
+- Legacy Prototype Tests (PROTO_TESTS.py):         14
+- Scratch Diagnostic Tests (SCRATCH_TESTS.py):     2
+
+Arithmetic Overlap and Reconciliation:
+- Naive Arithmetic Sum (6 + 70 + 14 + 2):          92
+- Duplicate / Overlapping Count:                   6 (The 6 Stage 4A tests reside in tests/unit/)
+- True Unique Test Count:                          86
+- Reconciliation: 64 (Core) + 6 (Stage 4A) + 14 (Legacy) + 2 (Scratch) = 86
+- Verified: The reported platform total of 86 refers strictly to UNIQUE tests.
+
+================================================================================
+SECTION 2: VERIFY CORRECTED SAMPLE ARTIFACTS (corrected_run_stage4a)
+================================================================================
+Run ID:                  b24c23798fd649f5
+Validation Mode:         SCRATCH_VISUALIZATION
+Reliability Tier:        None
+Rejection Recommended:   None
+
+Checking cross-channel consistency across all 4 canonical denominators:
+[PASS] Denominator: whole_image
+       Available:          JSON=True, CSV=True
+       Area (mm2):         JSON=None, CSV=None (Physical MPP Missing -> None/Blocked)
+       Fibrosis %:         JSON=25.6138, CSV=25.6138
+       Collagen %:         JSON=13.5052, CSV=13.5052
+       Provenance:         Fibrosis='SCRATCH_UNCALIBRATED', Collagen='SCRATCH_UNCALIBRATED'
+       Rejection Status:   Tier='UNCERTAIN', Rejection='True'
+[PASS] Denominator: eligible_tissue
+       Available:          JSON=True, CSV=True
+       Area (mm2):         JSON=None, CSV=None (Physical MPP Missing -> None/Blocked)
+       Fibrosis %:         JSON=25.5036, CSV=25.5036
+       Collagen %:         JSON=13.6345, CSV=13.6345
+       Provenance:         Fibrosis='SCRATCH_UNCALIBRATED', Collagen='SCRATCH_UNCALIBRATED'
+       Rejection Status:   Tier='UNCERTAIN', Rejection='True'
+[PASS] Denominator: eligible_cortex
+       Available:          JSON=False, CSV=False
+       Area (mm2):         JSON=None, CSV=None (Physical MPP Missing -> None/Blocked)
+       Fibrosis %:         JSON=None, CSV=None
+       Collagen %:         JSON=None, CSV=None
+       Provenance:         Fibrosis='UNAVAILABLE', Collagen='UNAVAILABLE'
+       Rejection Status:   Tier='UNCERTAIN', Rejection='True'
+[PASS] Denominator: eligible_interstitium
+       Available:          JSON=False, CSV=False
+       Area (mm2):         JSON=None, CSV=None (Physical MPP Missing -> None/Blocked)
+       Fibrosis %:         JSON=None, CSV=None
+       Collagen %:         JSON=None, CSV=None
+       Provenance:         Fibrosis='UNAVAILABLE', Collagen='UNAVAILABLE'
+       Rejection Status:   Tier='UNCERTAIN', Rejection='True'
+
+Inspecting PDF Content Streams (ASCII85 + Flate Decompressed):
+[PASS] PDF Element: Validation Mode SCRATCH_VISUALIZATION
+[PASS] PDF Element: Rejection Flag reject=True
+[PASS] PDF Element: Reliability Tier UNCERTAIN
+[PASS] PDF Element: Provenance SCRATCH_UNCALIBRATED
+[PASS] PDF Element: whole_image 25.61% Fibrosis
+[PASS] PDF Element: eligible_tissue 25.50% Fibrosis
+[PASS] PDF Element: whole_image 13.51% Collagen
+[PASS] PDF Element: eligible_tissue 13.63% Collagen
+[PASS] PDF Element: Physical Area UNAVAILABLE
+[PASS] PDF Element: eligible_cortex N/A (UNAVAILABLE)
+[PASS] PDF Element: eligible_interstitium N/A (UNAVAILABLE)
+
+================================================================================
+SECTION 3: SEGMENTATION OUTPUT, GEOMETRY & FRACTION DERIVATION
+================================================================================
+Input image path: C:\Users\asus\.gemini\antigravity\brain\fae17a0a-34da-46b6-8c92-0023518cc729\.user_uploaded\media_1795069107831_a39fd53a.jpg
+Input dimensions: Width=596, Height=448, Channels=3
+
+Segmentation Map Geometry:
+- Probability Map Dimensions:  596 x 448 (matches input: True)
+- Thresholded Mask Dimensions: 596 x 448 (matches input: True)
+- Probability Dtype & Range:   dtype=float32, min=0.0000, max=1.0000
+- Binary Mask Dtype & Values:  dtype=bool, unique=[False, True]
+- Summary Panel Dimensions:    1204 x 908 (3x2 grid of 596x448 native tiles)
+- Spatial coordinate drift:    0 pixels (exact 1-to-1 pixel grid mapping)
+
+Exact Pixel Counts:
+- Total image pixels (whole_image):         267008
+- Positive fibrosis pixels (whole_image):   68391
+- Eligible tissue pixels:                   264476
+- Positive fibrosis pixels in tissue:       67451
+- Mean model output probability:            0.257121
+
+Fibrosis Percentage Mathematical Derivation:
+1. whole_image denominator:
+   Formula: (68391 / 267008) * 100 = 25.613839%
+   Reported in System: 25.613800%
+   Exact Match: True
+2. eligible_tissue denominator:
+   Formula: (67451 / 264476) * 100 = 25.503637%
+   Reported in System: 25.503600%
+   Exact Match: True
+
+Distinction from Mean Probability:
+- Fibrosis Percentage:     25.6138%
+- Mean Model Probability:  25.7121%
+- Difference:              0.0983%
+- Verification: Computed strictly from thresholded binary mask pixel counts intersected with denominators, NOT from mean probability.
+
+================================================================================
+SECTION 4: CHECKPOINT CRYPTOGRAPHIC INTEGRITY VERIFICATION
+================================================================================
+[PASS] checkpoint_best.pt
+       Path:             D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt
+       Current SHA-256:  674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+       Baseline SHA-256: 674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+       Bit-for-bit unaltered: True
+[PASS] PHASEC_UNET_seed_20261122_checkpoint.pt
+       Path:             D:\patent\stage2A_audit\PHASEC_UNET_seed_20261122_checkpoint.pt
+       Current SHA-256:  df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+       Baseline SHA-256: df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+       Bit-for-bit unaltered: True
+[PASS] PHASEC_UNET_seed_20261123_checkpoint.pt
+       Path:             D:\patent\stage2A_audit\PHASEC_UNET_seed_20261123_checkpoint.pt
+       Current SHA-256:  0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+       Baseline SHA-256: 0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+       Bit-for-bit unaltered: True
+[PASS] frozen_model_state.pt
+       Path:             D:\patent\stage1d_freeze\frozen_model_state.pt
+       Current SHA-256:  c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+       Baseline SHA-256: c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+       Bit-for-bit unaltered: True
+
+================================================================================
+SECTION 5: AUDIT RECORD & PROVENANCE LEDGER INTEGRITY
+================================================================================
+[PASS] Original Run '6ff6e69367d641a6' Immutably Preserved:
+       Run ID:                6ff6e69367d641a6
+       Sample Name:           media_1795069107831_a39fd53a.jpg
+       Mode:                  SCRATCH_VISUALIZATION
+       Timestamp:             2026-11-19T06:21:47.614879+00:00
+       Reliability Tier:      UNCERTAIN
+       Rejection Recommended: True
+
+[PASS] Corrected Run 'b24c23798fd649f5' Has Distinct Provenance Record:
+       Run ID:                b24c23798fd649f5
+       Sample Name:           media_1795069107831_a39fd53a.jpg
+       Mode:                  SCRATCH_VISUALIZATION
+       Timestamp:             2026-11-19T06:43:28.699448+00:00
+       Reliability Tier:      UNCERTAIN
+       Rejection Recommended: True
+       Distinct Run ID Confirmed: True
+
+[PASS] Corrected Run Denominator Ledger Records (4 rows):
+       Denominator 'whole_image': available=True, fib_pct=25.6138, col_pct=13.5052, area_mm2=None
+       Denominator 'eligible_tissue': available=True, fib_pct=25.5036, col_pct=13.6345, area_mm2=None
+       Denominator 'eligible_cortex': available=False, fib_pct=None, col_pct=None, area_mm2=None
+       Denominator 'eligible_interstitium': available=False, fib_pct=None, col_pct=None, area_mm2=None
+
+================================================================================
+=== VERIFICATION EXECUTION COMPLETED SUCCESSFULLY ===
+================================================================================

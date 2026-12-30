@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 3 items
+
+tests/integration/test_pipeline_and_exports.py::test_full_calibrated_pipeline_and_exports PASSED [ 33%]
+tests/integration/test_pipeline_and_exports.py::test_scratch_mode_suppresses_validated_numbers PASSED [ 66%]
+tests/integration/test_pipeline_and_exports.py::test_synthetic_gated_trainer_smoke_test PASSED [100%]
+
+============================= 3 passed in 20.01s ==============================

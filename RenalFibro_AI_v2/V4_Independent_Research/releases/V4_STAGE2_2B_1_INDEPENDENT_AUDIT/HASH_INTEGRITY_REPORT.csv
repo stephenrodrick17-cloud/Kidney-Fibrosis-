@@ -1,0 +1,16 @@
+component,file_path,expected_sha256,actual_sha256,integrity_status
+Baseline U-Net Checkpoint,D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt,674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb,674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb,VERIFIED_FROZEN
+WSI Engine Source (__init__.py),src/wsi/__init__.py,N/A (Audited Source),d8c396c2958dc47863ec3f4f5494b575745135b2eb3133ee46bdd4ea5d0a7342,SEALED
+WSI Engine Source (coordinates.py),src/wsi/coordinates.py,N/A (Audited Source),cf92355b8b27b343d8b2a9ddb6b2cbe2977464974ebbfb9f16e6ad3ef3dc09e1,SEALED
+WSI Engine Source (extractor.py),src/wsi/extractor.py,N/A (Audited Source),44e75caa417c96faf8e0832db768bbeab10c10655868fce0aece63206609fd10,SEALED
+WSI Engine Source (manifest.py),src/wsi/manifest.py,N/A (Audited Source),eb17753b202b5410f1c7e7074a44a975c9fde9772d7fbffa2b6b3e4bfd6bdd39,SEALED
+WSI Engine Source (metadata.py),src/wsi/metadata.py,N/A (Audited Source),30aa12e377862b1c934c45e7c29b6258a248adb4f04c4639b029af5b4d73a6ff,SEALED
+WSI Engine Source (reconstruction.py),src/wsi/reconstruction.py,N/A (Audited Source),10fa2b4de51afbc020ce5daf2413c77b6d0490287e97cc03bd8256e0b6681700,SEALED
+WSI Engine Source (storage.py),src/wsi/storage.py,N/A (Audited Source),73e06bf2f29e720bbca6e11cd4dd673c099ccc47e52c0ca27ae3d5a310a19137,SEALED
+WSI Engine Source (streaming.py),src/wsi/streaming.py,N/A (Audited Source),89aa3ede166bd3052853644f6b5b543aff34bd97ae6c788ecf737e465c77d744,SEALED
+WSI Engine Source (synthetic.py),src/wsi/synthetic.py,N/A (Audited Source),bf011cfce963eab6c3fa86139e87211aade0c550fff71ce7f536c218dd1e5310,SEALED
+Stage 2.1.1 Release Artifact (V4_STAGE2_1_1_ACCOUNTING_ROOT_CAUSE.md),releases/V4_STAGE2_1_1_PIXEL_ACCOUNTING/V4_STAGE2_1_1_ACCOUNTING_ROOT_CAUSE.md,PRESERVED,f406d4a5ecd285d02e2e90487df2d781dced639326ed103f63535ed10dd2f600,FROZEN_UNCHANGED
+Stage 2.1.1 Release Artifact (V4_STAGE2_1_1_FINAL_CLOSEOUT.md),releases/V4_STAGE2_1_1_PIXEL_ACCOUNTING/V4_STAGE2_1_1_FINAL_CLOSEOUT.md,PRESERVED,c604eff6c1ae7db928e241043c43caaf77ad3988aacb52df8c02e55c050b0083,FROZEN_UNCHANGED
+Stage 2.1.1 Release Artifact (V4_STAGE2_1_1_MASK_HASHES.csv),releases/V4_STAGE2_1_1_PIXEL_ACCOUNTING/V4_STAGE2_1_1_MASK_HASHES.csv,PRESERVED,eb4fab107cbbeb157c8022866fc40c2eb377d0c585d7da2e6d4976b64817efcf,FROZEN_UNCHANGED
+Stage 2.1.1 Release Artifact (V4_STAGE2_1_1_PIXEL_PARTITION.csv),releases/V4_STAGE2_1_1_PIXEL_ACCOUNTING/V4_STAGE2_1_1_PIXEL_PARTITION.csv,PRESERVED,802a4366c66db1838217f64c400d02128da650cdf6a81711444e802bf2c9911e,FROZEN_UNCHANGED
+Stage 2.1.1 Release Artifact (V4_STAGE2_1_1_TEST_REPORT.md),releases/V4_STAGE2_1_1_PIXEL_ACCOUNTING/V4_STAGE2_1_1_TEST_REPORT.md,PRESERVED,b9204c7b349f0161ed9d7cb043f5db6f304667aa7c4a2f901a57e92ec2a85d6e,FROZEN_UNCHANGED

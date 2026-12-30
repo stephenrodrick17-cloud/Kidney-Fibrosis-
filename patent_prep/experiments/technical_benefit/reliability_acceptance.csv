@@ -1,0 +1,14 @@
+group,decision_key,tp_release,fp_release,tn_suppress,fn_suppress,n,coverage
+D_full__all_records,released_fib,405.0,292.0,31.0,72.0,800,0.87125
+D_full__photometric,released_fib,405.0,292.0,1.0,2.0,700,0.9957142857142857
+D_full__mislabel_stain_he,released_fib,0.0,0.0,15.0,35.0,50,0.0
+D_full__no_calibration,released_fib,0.0,0.0,15.0,35.0,50,0.0
+E_ablate_calibration__all_records,abl_calibration_released_fib,440.0,307.0,16.0,37.0,800,0.93375
+E_ablate_stain__all_records,abl_stain_released_fib,440.0,307.0,16.0,37.0,800,0.93375
+E_ablate_ood__all_records,abl_ood_released_fib,407.0,293.0,30.0,70.0,800,0.875
+E_ablate_quality__all_records,abl_quality_released_fib,405.0,292.0,31.0,72.0,800,0.87125
+E_ablate_uncertainty__all_records,abl_uncertainty_released_fib,405.0,292.0,31.0,72.0,800,0.87125
+E_ablate_agreement__all_records,abl_agreement_released_fib,405.0,292.0,31.0,72.0,800,0.87125
+D_full__all_records__thr3pp,released_fib,272.0,425.0,48.0,55.0,800,0.87125
+D_full__all_records__thr5pp,released_fib,405.0,292.0,31.0,72.0,800,0.87125
+D_full__all_records__thr10pp,released_fib,583.0,114.0,9.0,94.0,800,0.87125

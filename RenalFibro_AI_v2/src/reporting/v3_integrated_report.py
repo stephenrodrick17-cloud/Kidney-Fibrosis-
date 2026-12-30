@@ -28,6 +28,7 @@ from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Space
 from application.v3_orchestrator import V3IntegratedResult
 from data_model.database import RenalFibroV3Database
 from provenance import RESEARCH_DISCLAIMER, ValueProvenance
+from reporting.safety import redact_unqualified_v3_payload
 from reporting.visuals import render_summary_panel
 
 # Printable A4 width = 210mm - 2*16mm = 178mm
@@ -125,6 +126,7 @@ def generate_v3_pdf_report(
     pdf_path: Path,
 ) -> Path:
     """Render the complete 8-section RenalFibro-AI v3 Integrated Research Report PDF."""
+    payload = redact_unqualified_v3_payload(payload)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
     hdr_style, body_style, small_body = _build_cell_styles()
@@ -445,6 +447,7 @@ def generate_v3_pdf_report(
         ["Calibration Source", str(s7.get("calibration_source"))],
         ["Histology / Molecular Sources", f"{s7.get('histology_data_source')} | {s7.get('molecular_data_source')}"],
         ["Annotation Source", str(s7.get("annotation_source"))],
+        ["Fibrosis Measurement Decision", str(s7.get("measurement_decision", "UNAVAILABLE"))],
         ["Reliability Tier / Rejection", f"{s7.get('reliability_tier')} (rejection_recommended={s7.get('rejection_recommended')})"],
     ]
     story.append(
@@ -455,6 +458,40 @@ def generate_v3_pdf_report(
             ]
         )
     )
+    story.append(Spacer(1, 3 * mm))
+    component_rows = [["Reliability Component", "Status", "Value", "Reason"]]
+    for name, component in (s7.get("reliability_components") or {}).items():
+        value_text = json.dumps(component.get("value"), sort_keys=True, default=str)
+        if len(value_text) > 180:
+            value_text = value_text[:177] + "..."
+        reason_text = str(component.get("reason") or "")
+        if len(reason_text) > 260:
+            reason_text = reason_text[:257] + "..."
+        component_rows.append(
+            [
+                str(name),
+                str(component.get("status", "UNAVAILABLE")),
+                value_text,
+                reason_text,
+            ]
+        )
+    if len(component_rows) > 1:
+        story.append(
+            KeepTogether(
+                [
+                    Paragraph("Reliability Components", h2_style),
+                    _styled_table(
+                        component_rows,
+                        [34.0, 24.0, 48.0, 72.0],
+                        header_hex="#40566d",
+                        hdr_style=hdr_style,
+                        body_style=body_style,
+                    ),
+                ]
+            )
+        )
+    for reason in s7.get("rejection_reasons") or []:
+        story.append(Paragraph(f"Decision reason: {_break_safe_html(reason)}", small_body))
     story.append(Spacer(1, 3 * mm))
 
     # Section 8 — Capability Readiness States & Scientific Limitations
@@ -491,7 +528,7 @@ def export_v3_integrated_report(
     """Export synchronized JSON, CSV, PDF, optional PNG summary panel, and SQLite report record."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    payload = v3_result.payload
+    payload = redact_unqualified_v3_payload(v3_result.payload)
 
     panel_path: Path | None = None
     if v3_result.histology_result is not None and v3_result.histology_result.rgb_preview is not None:
@@ -541,8 +578,23 @@ def export_v3_integrated_report(
                 "validation_status",
                 "report_version",
                 "revision_of",
+                "measurement_decision",
+                "reliability_components",
+                "rejection_reasons",
             ]
         )
+
+        def _write_metric_row(values: list[Any]) -> None:
+            component_json = json.dumps(s7.get("reliability_components") or {}, sort_keys=True, default=str)
+            reasons_text = "; ".join(str(reason) for reason in s7.get("rejection_reasons") or [])
+            writer.writerow(
+                [
+                    *values,
+                    s7.get("measurement_decision", "UNAVAILABLE"),
+                    component_json,
+                    reasons_text,
+                ]
+            )
 
         # Section 1 reconciled tissue fractions
         if s1.get("available"):
@@ -551,7 +603,7 @@ def export_v3_integrated_report(
                 ("artefact_excluded_fraction", s1.get("artefact_excluded_fraction")),
                 ("eligible_tissue_fraction", s1.get("eligible_tissue_fraction")),
             ):
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],
@@ -578,7 +630,7 @@ def export_v3_integrated_report(
             for dname, d in s2["denominators"].items():
                 fv = d["fibrosis_area_percent"]
                 cv = d["collagen_area_percent"]
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],
@@ -599,7 +651,7 @@ def export_v3_integrated_report(
                         rev_of,
                     ]
                 )
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],
@@ -622,7 +674,7 @@ def export_v3_integrated_report(
                 )
             dis = s3.get("ai_vs_collagen_disagreement") or {}
             if dis.get("available"):
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],
@@ -644,7 +696,7 @@ def export_v3_integrated_report(
                     ]
                 )
         else:
-            writer.writerow(
+            _write_metric_row(
                 [
                     payload["report_id"],
                     payload["case_id"],
@@ -659,8 +711,8 @@ def export_v3_integrated_report(
                     ValueProvenance.UNAVAILABLE.value,
                     s7["reliability_tier"],
                     s7["rejection_recommended"],
-                    "NOT_RUN",
-                    "UNAVAILABLE",
+                    s2.get("calculation_status", "NOT_RUN"),
+                    s2.get("validation_status", "UNAVAILABLE"),
                     rep_ver,
                     rev_of,
                 ]
@@ -669,7 +721,7 @@ def export_v3_integrated_report(
         # Section 5 molecular candidate genes
         if s5.get("available"):
             for g in s5.get("candidate_gene_profile", []):
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],
@@ -691,7 +743,7 @@ def export_v3_integrated_report(
                     ]
                 )
         else:
-            writer.writerow(
+            _write_metric_row(
                 [
                     payload["report_id"],
                     payload["case_id"],
@@ -716,7 +768,7 @@ def export_v3_integrated_report(
         # Section 6 associations
         if s6.get("available") and s6.get("rows"):
             for r in s6["rows"]:
-                writer.writerow(
+                _write_metric_row(
                     [
                         payload["report_id"],
                         payload["case_id"],

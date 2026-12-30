@@ -1,0 +1,20 @@
+metric,value,notes
+raw_candidate_tissue_pixels,626566,Candidate tissue before morphological opening
+opened_tissue_pixels,623432,Solid tissue after 3x3 ellipse opening
+morphology_pruned_pixels,3134,Difference between raw and opened tissue
+stored_unclassified_pixels,3134,Stored unclassified boundary mask count
+morphology_diff_equals_stored_mask,True,Bit-for-bit exact alignment check
+mean_rgb,"(221.42, 196.18, 222.42)",Mean RGB intensity of boundary pixels
+median_rgb,"(227.0, 204.0, 227.0)",Median RGB intensity of boundary pixels
+mean_grayscale,206.73,Mean grayscale intensity
+median_grayscale,214.00,Median grayscale intensity
+mean_saturation,34.65,Mean HSV saturation (0-255 scale)
+median_saturation,32.00,Median HSV saturation (0-255 scale)
+connected_components_count,1523,Number of isolated boundary components
+min_component_size_px,1,Smallest component size
+max_component_size_px,21,Largest component size
+mean_component_size_px,2.06,Mean component size
+median_component_size_px,1.00,Median component size
+mean_distance_to_tissue_px,1.47,Mean Euclidean distance from boundary pixel to solid tissue
+max_distance_to_tissue_px,10.51,Max Euclidean distance to solid tissue
+fraction_adjacent_to_tissue (dist <= 1.5 px),76.61%,Boundary pixels directly touching tissue

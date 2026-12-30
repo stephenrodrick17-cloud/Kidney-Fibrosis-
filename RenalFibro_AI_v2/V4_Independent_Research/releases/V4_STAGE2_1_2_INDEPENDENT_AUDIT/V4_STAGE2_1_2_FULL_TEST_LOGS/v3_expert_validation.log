@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 5 items
+
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_perfect_match PASSED [ 20%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_partial_overlap PASSED [ 40%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_mutual_absence PASSED [ 60%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_missing_annotation PASSED [ 80%]
+tests/unit/test_expert_validation_metrics.py::test_cohort_summary_and_patient_macro_aggregation PASSED [100%]
+
+============================== 5 passed in 0.12s ==============================

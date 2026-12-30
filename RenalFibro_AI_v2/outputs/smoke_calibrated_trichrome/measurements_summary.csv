@@ -1,0 +1,5 @@
+run_id,mode,denominator,available,pixels,area_mm2,fibrosis_pct,fibrosis_provenance,collagen_pct,collagen_provenance
+e9b06e7f525c4d92,EXPLORATORY,whole_image,True,262144,4.406642687247554,13.6292,AI_ESTIMATE,12.9383,CLASSICAL_ESTIMATE
+e9b06e7f525c4d92,EXPLORATORY,eligible_tissue,True,191888,3.2256387785742135,17.7088,AI_ESTIMATE,17.6754,CLASSICAL_ESTIMATE
+e9b06e7f525c4d92,EXPLORATORY,eligible_cortex,False,,,,UNAVAILABLE,,UNAVAILABLE
+e9b06e7f525c4d92,EXPLORATORY,eligible_interstitium,False,,,,UNAVAILABLE,,UNAVAILABLE

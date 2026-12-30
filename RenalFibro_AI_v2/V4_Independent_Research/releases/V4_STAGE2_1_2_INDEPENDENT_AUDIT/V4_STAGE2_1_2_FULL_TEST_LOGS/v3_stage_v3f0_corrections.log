@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 3 items
+
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_tissue_fraction_reconciliation_and_denominator_consistency PASSED [ 33%]
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_disagreement_reporting_and_rejected_run_provenance_semantics PASSED [ 66%]
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_pdf_table_wrapping_no_raw_str_overflow_and_json_csv_pdf_parity PASSED [100%]
+
+============================= 3 passed in 12.15s ==============================

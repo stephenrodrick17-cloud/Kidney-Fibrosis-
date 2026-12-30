@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import anndata as ad
@@ -37,6 +38,7 @@ from annotation.models import (
     SlideAnnotationPackage,
 )
 from annotation.workflow import BlindingMode, CaseAnnotationSession
+import application.pipeline as pipeline_module
 from application.v3_orchestrator import V3ExecutionMode, run_v3_integrated_analysis
 from data_model import (
     CaseRecord,
@@ -149,6 +151,36 @@ def test_v3a_database_15_tables_and_hash_chain_tamper_detection(tmp_path: Path) 
         conn.execute("UPDATE execution_provenance SET software_version = 'TAMPERED' WHERE rowid = 1")
     ok_after, _ = db.verify_provenance_chain()
     assert ok_after is False
+
+
+def test_v3_database_migrates_legacy_inference_decision_column(tmp_path: Path) -> None:
+    import sqlite3
+
+    db_path = tmp_path / "legacy_v3.db"
+    with sqlite3.connect(db_path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE model_inferences (
+                inference_id TEXT PRIMARY KEY,
+                image_id TEXT NOT NULL,
+                model_name TEXT NOT NULL,
+                checkpoint_sha256 TEXT NOT NULL,
+                threshold REAL,
+                validation_mode TEXT NOT NULL,
+                streaming_mode INTEGER NOT NULL DEFAULT 0,
+                quality_score REAL,
+                reliability_tier TEXT NOT NULL,
+                rejection_recommended INTEGER NOT NULL,
+                rejection_reasons TEXT,
+                created_at_utc TEXT NOT NULL
+            )
+            """
+        )
+
+    RenalFibroV3Database(db_path)
+    with sqlite3.connect(db_path) as conn:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(model_inferences)")}
+    assert "measurement_decision" in columns
 
 
 def test_v3a_pii_guard_and_explicit_sample_pairing_guard() -> None:
@@ -629,7 +661,22 @@ def test_v3c_patient_level_association_spatial_blocks_and_disabled_multimodal() 
 # =============================================================================
 
 
-def test_v3d_all_four_independent_modes_and_synchronized_exports(tmp_path: Path) -> None:
+def test_v3d_all_four_independent_modes_and_synchronized_exports(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original_evaluate = pipeline_module.evaluate_quality_control
+
+    def evaluate(*args, **kwargs):
+        qc = original_evaluate(*args, **kwargs)
+        return replace(
+            qc,
+            image_quality_score=max(qc.image_quality_score, 70.0),
+            rgb_ood_status="IN_RANGE",
+            rgb_ood_z_scores={},
+        )
+
+    monkeypatch.setattr(pipeline_module, "evaluate_quality_control", evaluate)
     img_path = tmp_path / "biopsy_cal.png"
     Image.fromarray(_synth_rgb(128, 128)).save(img_path)
 
@@ -732,6 +779,11 @@ def test_v3d_all_four_independent_modes_and_synchronized_exports(tmp_path: Path)
     db = RenalFibroV3Database(db_path)
     ok_chain, n_exec = db.verify_provenance_chain()
     assert ok_chain is True and n_exec == 3
+    with db._connect() as conn:
+        persisted_decision = conn.execute(
+            "SELECT measurement_decision FROM model_inferences ORDER BY rowid DESC LIMIT 1"
+        ).fetchone()["measurement_decision"]
+    assert persisted_decision == r_full.payload["section_7_reliability_and_provenance"]["measurement_decision"]
     case_sum = db.fetch_case_summary("CASE_FULL_01")
     assert len(case_sum["integrated_reports"]) >= 1
     assert len(case_sum["molecular_samples"]) == 1

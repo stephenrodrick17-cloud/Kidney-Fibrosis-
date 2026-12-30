@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 8 items
+
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_wsi_cartesian_format_roundtrip PASSED [ 12%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_controlled_annotation_workflow_lifecycle_and_blinding PASSED [ 25%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_agreement_metrics PASSED [ 37%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_missing_annotations PASSED [ 50%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_cohort_patient_level_aggregation PASSED [ 62%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_pilot_manifest_and_pii_rejection PASSED [ 75%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_validation_execution_record_and_ledger PASSED [ 87%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_pilot_dashboard_summary PASSED [100%]
+
+============================== 8 passed in 0.58s ==============================

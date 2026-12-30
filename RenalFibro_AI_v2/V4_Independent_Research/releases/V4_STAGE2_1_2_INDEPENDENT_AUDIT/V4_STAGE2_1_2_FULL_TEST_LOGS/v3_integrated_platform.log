@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 10 items
+
+tests/unit/test_v3_integrated_platform.py::test_v3a_database_15_tables_and_hash_chain_tamper_detection PASSED [ 10%]
+tests/unit/test_v3_integrated_platform.py::test_v3a_pii_guard_and_explicit_sample_pairing_guard PASSED [ 20%]
+tests/unit/test_v3_integrated_platform.py::test_v3a_extended_compartment_and_structural_measurements PASSED [ 30%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_hierarchical_taxonomy_and_overlapping_rasterization PASSED [ 40%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_adjudicator_dual_package_blinding_and_tiled_unavailable PASSED [ 50%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_compartment_trainer_gates_architectures_and_synthetic_smoke PASSED [ 60%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_bulk_mapping_normalization_batch_and_bh_fdr_de PASSED [ 70%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_visium_h5_mtx_and_h5ad_loaders_plus_spatial_mapping PASSED [ 80%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_patient_level_association_spatial_blocks_and_disabled_multimodal PASSED [ 90%]
+tests/unit/test_v3_integrated_platform.py::test_v3d_all_four_independent_modes_and_synchronized_exports PASSED [100%]
+
+============================== warnings summary ===============================
+tests/unit/test_v3_integrated_platform.py::test_v3b_compartment_trainer_gates_architectures_and_synthetic_smoke
+  C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+    warnings.warn(
+
+tests/unit/test_v3_integrated_platform.py::test_v3c_visium_h5_mtx_and_h5ad_loaders_plus_spatial_mapping
+  D:\patent\RenalFibro_AI_v2\src\molecular_integration\ingestion.py:310: DeprecationWarning: The default value for `spmatrix` is changing to `False` in v1.20.
+               That means the default return type will be a sparse array.
+               Unless you use * instead of @, ** for matrix power, or you depend
+               on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
+               See the spmatrix to sparray migration guide for details.
+               https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+               
+    mat = sp_io.mmread(str(mtx_file)).tocsc()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 10 passed, 2 warnings in 79.20s (0:01:19) ==================

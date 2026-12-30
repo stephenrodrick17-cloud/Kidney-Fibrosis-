@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 6 items
+
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_manifest_row_count_and_columns PASSED [ 16%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_provenance_and_patient_identity_rules PASSED [ 33%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_denominator_consistency_and_physical_calibration_gate PASSED [ 50%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_rejection_and_ood_preservation PASSED [ 66%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_algorithm_vs_pathologist_metrics_separation PASSED [ 83%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_frozen_checkpoints_immutability PASSED [100%]
+
+============================== 6 passed in 0.24s ==============================

@@ -1,0 +1,11 @@
+test_id,name,category,status,details
+TEST-WSI-01,Coordinate Round-Trip Fidelity,Geometry,PASS,L0 to Ln and physical micron forward/inverse round-trip MAE <= 1e-6
+TEST-WSI-02,Full Geometric Coverage,Tiling,PASS,100% canvas coverage with 0 unvisited pixels on non-multiple slide dimensions
+TEST-WSI-03,Reconstruction Fidelity (Checkerboard),Reconstruction,PASS,Cosine blended reconstruction matches ground-truth with MAE < 1e-4
+TEST-WSI-04,Strictly Positive Overlap Weights,Blending,PASS,Weight accumulator strictly > 0 everywhere across interior and boundary tiles
+TEST-WSI-05,Edge Tile Padding & Truncation,Extraction,PASS,Partial edge tiles correctly padded and truncated to canvas limits without distortion
+TEST-WSI-06,Tile Manifest JSON/CSV Export,Manifest,PASS,Full schema validation and exact serialization matching RFC/draft-07 schema
+TEST-WSI-07,Lazy Streaming Memory Boundedness,Streaming,PASS,"Constant memory footprint via generator tile streaming, verified by tracemalloc"
+TEST-WSI-08,Out-of-Core Memmap Canvas Manager,Storage,PASS,"Disk-backed memory-mapped array creation, update, flush, and clean release"
+TEST-WSI-09,Frozen Baseline Adapter Verification,Inference,PASS,Loaded checkpoint_best.pt (674b0045...bcbb) with requires_grad=False and valid sigmoid output
+TEST-WSI-10,Real WSI Read-Only Smoke Test,Integration,PASS,Inspected Aperio 40x SVS header (0.2527 um/px) and extracted single 1024x1024 tile

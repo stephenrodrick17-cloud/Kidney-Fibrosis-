@@ -1,0 +1,155 @@
+=== PYTEST FULL RUN ===
+Return code: 0
+Elapsed seconds: 126.20
+
+STDOUT:
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 120 items
+
+tests/integration/test_pipeline_and_exports.py::test_full_calibrated_pipeline_and_exports PASSED [  0%]
+tests/integration/test_pipeline_and_exports.py::test_scratch_mode_suppresses_validated_numbers PASSED [  1%]
+tests/integration/test_pipeline_and_exports.py::test_synthetic_gated_trainer_smoke_test PASSED [  2%]
+tests/integration/test_synthetic_wsi_annotation_benchmark.py::test_synthetic_wsi_end_to_end_benchmark PASSED [  3%]
+tests/regression/test_legacy_parity_and_baseline_immutability.py::test_frozen_baseline_checksum_and_architecture_parity PASSED [  4%]
+tests/regression/test_wsi_calibration.py::test_cross_pyramid_level_physical_area_consistency PASSED [  5%]
+tests/regression/test_wsi_calibration.py::test_wsi_anisotropic_pyramid_calibration_and_out_of_range_gate PASSED [  5%]
+tests/regression/test_wsi_calibration.py::test_wsi_preview_vs_tiled_processing_separately PASSED [  6%]
+tests/regression/test_wsi_calibration.py::test_wsi_resolution_metadata_hierarchy_and_no_double_rescale PASSED [  7%]
+tests/regression/test_wsi_calibration.py::test_wsi_strict_mode_refuses_level0_without_rescaling_flag PASSED [  8%]
+tests/regression/test_wsi_calibration.py::test_wsi_tiled_coordinate_mapping_and_tile_mpp PASSED [  9%]
+tests/unit/test_collagen_od_consistency.py::test_collagen_od_standard_dynamic_range PASSED [ 10%]
+tests/unit/test_compartments_collagen_measurements.py::test_module_b_unavailability_gate_and_reference_compartments PASSED [ 10%]
+tests/unit/test_compartments_collagen_measurements.py::test_collagen_quantification_trichrome_sirius_and_he_refusal PASSED [ 11%]
+tests/unit/test_compartments_collagen_measurements.py::test_four_denominators_never_conflated_and_anisotropic_area PASSED [ 12%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[unet_baseline] PASSED [ 13%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[attention_unet] PASSED [ 14%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[unet_plus_plus] PASSED [ 15%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[deeplabv3_plus] PASSED [ 15%]
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_dataset_registry_blocks_unresolved_and_detects_leakage PASSED [ 16%]
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_biopsy_report_docx_pdf_extraction_and_denominator_honesty PASSED [ 17%]
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_uncertainty_rejection_and_molecular_companion_guards PASSED [ 18%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_perfect_match PASSED [ 19%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_partial_overlap PASSED [ 20%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_mutual_absence PASSED [ 20%]
+tests/unit/test_expert_validation_metrics.py::test_compare_expert_vs_ai_missing_annotation PASSED [ 21%]
+tests/unit/test_expert_validation_metrics.py::test_cohort_summary_and_patient_macro_aggregation PASSED [ 22%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_ingest_rgba_png_and_scratch_without_mpp PASSED [ 23%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_anisotropic_tiff_calibration_and_rescaling PASSED [ 24%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_tiling_and_overlapping_stitch_exact_reconstruction PASSED [ 25%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Masson's Trichrome-massons_trichrome-True-True] PASSED [ 25%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Picrosirius Red-sirius_red-True-False] PASSED [ 26%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[PAS-pas-False-False] PASSED [ 27%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[H&E-he-False-False] PASSED [ 28%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Toluidine Blue-toluidine_blue-False-False] PASSED [ 29%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[IF/SHG-if_fluorescence-False-False] PASSED [ 30%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[unknown-unknown-False-False] PASSED [ 30%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_empty_overexposed_and_corrupt_inputs PASSED [ 31%]
+tests/unit/test_pathologist_annotation_io.py::test_coordinate_transforms_and_physical_calibration PASSED [ 32%]
+tests/unit/test_pathologist_annotation_io.py::test_polygon_geometry_validation PASSED [ 33%]
+tests/unit/test_pathologist_annotation_io.py::test_geojson_roundtrip_and_rasterization PASSED [ 34%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_anisotropic_coordinate_transformations PASSED [ 35%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_geojson_explicit_cartesian_metadata PASSED [ 35%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_geometry_edge_cases PASSED [ 36%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_metric_edge_cases_empty_and_one_sided PASSED [ 37%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_metric_missing_patient_identifiers PASSED [ 38%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_multi_resolution_alignment_and_refusal PASSED [ 39%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_collagen_od_policy_isolation PASSED [ 40%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_wsi_cartesian_format_roundtrip PASSED [ 40%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_controlled_annotation_workflow_lifecycle_and_blinding PASSED [ 41%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_agreement_metrics PASSED [ 42%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_missing_annotations PASSED [ 43%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_inter_rater_cohort_patient_level_aggregation PASSED [ 44%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_pilot_manifest_and_pii_rejection PASSED [ 45%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_validation_execution_record_and_ledger PASSED [ 45%]
+tests/unit/test_stage3e_pilot_workflow_and_reliability.py::test_pilot_dashboard_summary PASSED [ 46%]
+tests/unit/test_stage3f_adversarial_security.py::test_cross_rater_data_leakage_and_role_access PASSED [ 47%]
+tests/unit/test_stage3f_adversarial_security.py::test_manifest_unallowlisted_metadata_rejection PASSED [ 48%]
+tests/unit/test_stage3f_adversarial_security.py::test_manifest_pii_in_metadata_values_rejection PASSED [ 49%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_modified_row PASSED [ 50%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_deleted_row PASSED [ 50%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_reordered_rows PASSED [ 51%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_rejects_duplicate_run_id_and_checkpoint_mismatch PASSED [ 52%]
+tests/unit/test_stage3f_adversarial_security.py::test_patient_macro_prevents_multi_slide_patient_bias PASSED [ 53%]
+tests/unit/test_stage4a_output_consistency.py::test_json_pdf_csv_measurement_availability_consistency PASSED [ 54%]
+tests/unit/test_stage4a_output_consistency.py::test_missing_mpp_blocks_physical_area_but_preserves_pixel_fractions PASSED [ 55%]
+tests/unit/test_stage4a_output_consistency.py::test_rejection_status_propagation PASSED [ 55%]
+tests/unit/test_stage4a_output_consistency.py::test_empty_or_missing_compartment_output PASSED [ 56%]
+tests/unit/test_stage4a_output_consistency.py::test_frozen_checkpoint_hashes_unmodified PASSED [ 57%]
+tests/unit/test_stage4a_output_consistency.py::test_no_gene_expression_inference_from_images PASSED [ 58%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug01_export_outputs_when_measurements_none PASSED [ 59%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug02_tiled_scratch_mode_retains_pixel_fractions_and_blocks_mm2 PASSED [ 60%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug03_and_bug04_streaming_tiled_large_wsi_without_full_canvas_not_falsely_refused PASSED [ 60%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug05_no_duplicate_evaluate_quality_control_and_streaming_qc_parity PASSED [ 61%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug06_scn_and_bif_formats_registered PASSED [ 62%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug07_medullary_tubules_excluded_from_eligible_cortex PASSED [ 63%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug08_wsi_image_format_multipolygon_import PASSED [ 64%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug09_rasterize_tile_and_selected_level_coordinates PASSED [ 65%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug10_coordinates_get_type_hints_succeeds PASSED [ 65%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_bug11_tie_aware_spearman_and_aligned_lin_ccc PASSED [ 66%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal01_known_isotropic_pixel_spacing_independent_of_ai PASSED [ 67%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal02_known_anisotropic_pixel_spacing PASSED [ 68%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal03_missing_mpp_blocks_physical_area_without_default_substitution PASSED [ 69%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[0.0-0.5] PASSED [ 70%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[-0.5-0.5] PASSED [ 70%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[nan-0.5] PASSED [ 71%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[inf-0.5] PASSED [ 72%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[1e-06-0.5] PASSED [ 73%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal04_invalid_zero_negative_nan_mpp_rejected[2000.0-0.5] PASSED [ 74%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal05_ome_xml_physical_size_extraction_and_unit_conversion PASSED [ 75%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal06_stage_micrometer_external_calibration_and_uncertainty PASSED [ 75%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal07_cross_pyramid_level_physical_area_invariance PASSED [ 76%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal08_tile_boundaries_and_partial_edge_tiles PASSED [ 77%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal09_preview_vs_streaming_tiled_measurement_agreement PASSED [ 78%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_cal10_exact_unit_conversion_pixels_um2_mm2 PASSED [ 79%]
+tests/unit/test_stage5a_stabilisation_and_calibration.py::test_section6_full_provenance_in_json_csv_pdf PASSED [ 80%]
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_tissue_fraction_reconciliation_and_denominator_consistency PASSED [ 80%]
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_disagreement_reporting_and_rejected_run_provenance_semantics PASSED [ 81%]
+tests/unit/test_stage_v3f0_audit_corrections.py::test_v3f0_pdf_table_wrapping_no_raw_str_overflow_and_json_csv_pdf_parity PASSED [ 82%]
+tests/unit/test_v3_integrated_platform.py::test_v3a_database_15_tables_and_hash_chain_tamper_detection PASSED [ 83%]
+tests/unit/test_v3_integrated_platform.py::test_v3a_pii_guard_and_explicit_sample_pairing_guard PASSED [ 84%]
+tests/unit/test_v3_integrated_platform.py::test_v3a_extended_compartment_and_structural_measurements PASSED [ 85%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_hierarchical_taxonomy_and_overlapping_rasterization PASSED [ 85%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_adjudicator_dual_package_blinding_and_tiled_unavailable PASSED [ 86%]
+tests/unit/test_v3_integrated_platform.py::test_v3b_compartment_trainer_gates_architectures_and_synthetic_smoke PASSED [ 87%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_bulk_mapping_normalization_batch_and_bh_fdr_de PASSED [ 88%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_visium_h5_mtx_and_h5ad_loaders_plus_spatial_mapping PASSED [ 89%]
+tests/unit/test_v3_integrated_platform.py::test_v3c_patient_level_association_spatial_blocks_and_disabled_multimodal PASSED [ 90%]
+tests/unit/test_v3_integrated_platform.py::test_v3d_all_four_independent_modes_and_synchronized_exports PASSED [ 90%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_deliverables_exist PASSED [ 91%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_rejection_decomposition_table_integrity PASSED [ 92%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_ood_mathematical_reconciliation PASSED [ 93%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_cohort_identity_categorization PASSED [ 94%]
+tests/unit/test_v3f1_1_forensic_reconciliation.py::test_v3f1_1_frozen_checkpoints_immutability PASSED [ 95%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_manifest_row_count_and_columns PASSED [ 95%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_provenance_and_patient_identity_rules PASSED [ 96%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_denominator_consistency_and_physical_calibration_gate PASSED [ 97%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_rejection_and_ood_preservation PASSED [ 98%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_algorithm_vs_pathologist_metrics_separation PASSED [ 99%]
+tests/unit/test_v3f1_evaluation_workflow.py::test_v3f1_frozen_checkpoints_immutability PASSED [100%]
+
+============================== warnings summary ===============================
+tests/unit/test_v3_integrated_platform.py::test_v3b_compartment_trainer_gates_architectures_and_synthetic_smoke
+  C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+    warnings.warn(
+
+tests/unit/test_v3_integrated_platform.py::test_v3c_visium_h5_mtx_and_h5ad_loaders_plus_spatial_mapping
+  D:\patent\RenalFibro_AI_v2\src\molecular_integration\ingestion.py:310: DeprecationWarning: The default value for `spmatrix` is changing to `False` in v1.20.
+               That means the default return type will be a sparse array.
+               Unless you use * instead of @, ** for matrix power, or you depend
+               on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
+               See the spmatrix to sparray migration guide for details.
+               https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+               
+    mat = sp_io.mmread(str(mtx_file)).tocsc()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 120 passed, 2 warnings in 111.01s (0:01:51) =================
+
+
+STDERR:
+

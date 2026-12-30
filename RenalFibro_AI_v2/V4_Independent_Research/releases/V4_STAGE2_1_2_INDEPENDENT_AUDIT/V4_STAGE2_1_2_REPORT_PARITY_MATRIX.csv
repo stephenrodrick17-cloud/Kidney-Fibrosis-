@@ -1,0 +1,14 @@
+metric_id,metric_name,expected_value,json_value,csv_value,present_in_pdf,denominator_type,unit,parity_status
+img_total_pixels,Total Field Pixels,698368,,698368.0,False,WHOLE_IMAGE,pixels,FLAGGED
+tissue_detected_pixels,Detected Tissue Pixels,623432,,623432.0,False,WHOLE_IMAGE,pixels,FLAGGED
+lumen_void_pixels,Luminal Void / Glass Pixels,71774,71774,71774.0,False,WHOLE_IMAGE,pixels,FLAGGED
+artefact_pixels,Dark Artefact Pixels,28,28,28.0,True,WHOLE_IMAGE,pixels,PASS
+unclassified_pixels,Unclassified Boundary Pixels,3134,3134,,False,WHOLE_IMAGE,pixels,FLAGGED
+classical_collagen_pixels,Collagen in Tissue Pixels,136687,,,False,DETECTED_TISSUE,pixels,FLAGGED
+ai_in_tissue_pixels,AI Fibrosis-like in Tissue Pixels,154866,154866,,False,DETECTED_TISSUE,pixels,FLAGGED
+consensus_pixels,Consensus Overlap Area,119379,119379,,False,DETECTED_TISSUE,pixels,FLAGGED
+ai_only_pixels,AI-Only Detection,35487,35487,,False,DETECTED_TISSUE,pixels,FLAGGED
+collagen_only_pixels,Collagen-Only Detection,17308,17308,,False,DETECTED_TISSUE,pixels,FLAGGED
+neither_detected_pixels,Neither Detected Area,451258,451258,,False,DETECTED_TISSUE,pixels,FLAGGED
+dice_coefficient,Dice Spatial Concordance,0.8189,0.8189180011867482,,False,DETECTED_TISSUE,coefficient,FLAGGED
+iou_score,Intersection over Union (IoU),0.6934,0.6933625286047835,,False,DETECTED_TISSUE,score,FLAGGED

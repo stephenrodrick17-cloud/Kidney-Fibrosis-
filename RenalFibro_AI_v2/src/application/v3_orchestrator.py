@@ -173,6 +173,7 @@ def run_v3_integrated_analysis(
     wsi_tile_size: int | None = None,
     max_canvas_pixels: int = 16_000_000,
     fibrosis_model: torch.nn.Module | None = None,
+    enable_renalguard: bool = False,
     reference_compartment_mask: np.ndarray | None = None,
     reference_macro_zone_mask: np.ndarray | None = None,
     compartment_checkpoint_path: str | Path | None = None,
@@ -225,6 +226,7 @@ def run_v3_integrated_analysis(
             wsi_tile_size=wsi_tile_size,
             max_canvas_pixels=max_canvas_pixels,
             fibrosis_model=fibrosis_model,
+            enable_renalguard=enable_renalguard,
             reference_compartment_mask=reference_compartment_mask,
             reference_macro_zone_mask=reference_macro_zone_mask,
             compartment_checkpoint_path=compartment_checkpoint_path,
@@ -339,6 +341,7 @@ def run_v3_integrated_analysis(
         comp = hist_res.payload.get("compartments") or {}
         rel = hist_res.payload.get("reliability") or {}
         rel_tier = rel.get("tier", "UNAVAILABLE")
+        measurement_decision = rel.get("decision_status", "UNAVAILABLE")
         rej_rec = bool(rel.get("rejection_recommended", False))
         rej_reasons = list(rel.get("reasons") or [])
 
@@ -346,6 +349,13 @@ def run_v3_integrated_analysis(
         wh_d = (meas["denominators"]["whole_image"] if meas else None)
         whole_px_n = int(wh_d["denominator_pixels"]) if (wh_d and wh_d.get("denominator_pixels") is not None) else None
         elig_px_n = int(et_d["denominator_pixels"]) if (et_d and et_d.get("denominator_pixels") is not None) else None
+        if (
+            hist_res.rgb_preview is not None
+            and hist_res.eligible_tissue_mask is not None
+            and hist_res.rgb_preview.shape[:2] == hist_res.eligible_tissue_mask.shape
+        ):
+            whole_px_n = int(hist_res.rgb_preview.shape[0] * hist_res.rgb_preview.shape[1])
+            elig_px_n = int(hist_res.eligible_tissue_mask.sum())
         elig_frac_exact = (
             round(float(elig_px_n) / float(whole_px_n), 6)
             if (whole_px_n and whole_px_n > 0 and elig_px_n is not None)
@@ -418,7 +428,11 @@ def run_v3_integrated_analysis(
             "input_sha256": ing.get("input_sha256"),
         }
 
-        agree = (meas.get("fibrosis_vs_collagen_agreement") if meas else None) or {}
+        agree = (
+            (meas.get("fibrosis_vs_collagen_agreement") if meas else None)
+            or ((rel.get("components") or {}).get("cross_method_agreement") or {}).get("value")
+            or {}
+        )
         ai_outside_elig = (
             int(wh_d["fibrosis_positive_pixels"]) - int(et_d["fibrosis_positive_pixels"])
             if (
@@ -438,7 +452,8 @@ def run_v3_integrated_analysis(
             else None
         )
         disagreement_explanation = (
-            "AI fibrosis segmentation (frozen RENFAST U-Net trained at ~4.1 um/px) and classical "
+            "AI fibrosis segmentation (frozen RENFAST U-Net; inference is configured for a 4.1 um/px target, "
+            "but the training physical MPP is not established by the available training artifacts) and classical "
             "Ruifrok-Johnston collagen OD+Lab Otsu staining are independent estimators preserved without "
             "reconciliation forcing. Disagreement occurs when Otsu thresholding isolates only intensely "
             "blue-stained chromophore pixels while the U-Net responds to broader moderate-blue matrix or "
@@ -458,19 +473,40 @@ def run_v3_integrated_analysis(
             "explanation": disagreement_explanation,
         }
 
+        fibrosis_calculation_completed = fib.get("status") in {"COMPLETED", "SCRATCH_UNCALIBRATED"}
+        denominator_report = meas["denominators"] if meas else {
+            "whole_image": {
+                "available": False,
+                "denominator_pixels": whole_px_n,
+                "denominator_area_mm2": None,
+                "fibrosis_area_mm2": None,
+                "collagen_area_mm2": None,
+                "fibrosis_area_percent": {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
+                "collagen_area_percent": {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
+            },
+            "eligible_tissue": {
+                "available": False,
+                "denominator_pixels": elig_px_n,
+                "denominator_area_mm2": None,
+                "fibrosis_area_mm2": None,
+                "collagen_area_mm2": None,
+                "fibrosis_area_percent": {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
+                "collagen_area_percent": {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
+            },
+        }
         sec2 = {
             "available": meas is not None,
             "validation_mode": hist_res.mode.value,
-            "calculation_status": "COMPLETED" if meas is not None else "NOT_RUN",
-            "validation_status": meas_val_status if meas is not None else "UNAVAILABLE",
-            "reliability_status": meas_rel_status,
+            "calculation_status": "COMPLETED" if fibrosis_calculation_completed else "NOT_RUN",
+            "validation_status": meas_val_status if fibrosis_calculation_completed else "UNAVAILABLE",
+            "reliability_status": meas_rel_status if fibrosis_calculation_completed else "UNAVAILABLE",
             "fibrosis_positive_pixels_eligible_tissue": et_d["fibrosis_positive_pixels"] if et_d else None,
             "whole_image_fibrosis_pct": wh_d["fibrosis_area_percent"] if wh_d else {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
             "eligible_tissue_fibrosis_pct": et_d["fibrosis_area_percent"] if et_d else {"value": None, "provenance": ValueProvenance.UNAVAILABLE.value},
             "fibrosis_area_um2": et_d.get("fibrosis_area_um2") if et_d else None,
             "fibrosis_area_mm2": et_d.get("fibrosis_area_mm2") if et_d else None,
             "fibrosis_area_uncertainty_mm2": et_d.get("fibrosis_area_uncertainty_mm2") if et_d else None,
-            "denominators": meas["denominators"] if meas else {},
+            "denominators": denominator_report,
             "ai_vs_collagen_disagreement": disagreement_block,
             "model_checkpoint": fib.get("checkpoint"),
             "model_checkpoint_sha256": fib.get("checkpoint_sha256"),
@@ -518,6 +554,7 @@ def run_v3_integrated_analysis(
         sec3 = {"available": False, "provenance": ValueProvenance.UNAVAILABLE.value, "notes": "Histology modality not provided."}
         sec4 = {"status": "UNAVAILABLE", "provenance": ValueProvenance.UNAVAILABLE.value, "reason": "Histology modality not provided.", "compartments": {}}
         rel_tier = "MOLECULAR_ONLY_QC_" + (mol_qc_dict["qc_status"] if mol_qc_dict else "UNASSESSED")
+        measurement_decision = "UNAVAILABLE"
         rej_rec = bool(mol_qc_dict and mol_qc_dict["qc_status"] == "FAIL")
         rej_reasons = list(mol_qc_dict["warnings"]) if (mol_qc_dict and mol_qc_dict["qc_status"] == "FAIL") else []
 
@@ -564,9 +601,13 @@ def run_v3_integrated_analysis(
             else ValueProvenance.UNAVAILABLE.value
         ),
         "reliability_tier": rel_tier,
+        "measurement_decision": measurement_decision,
+        "reliability_components": rel.get("components", {}) if hist_res else {},
         "rejection_recommended": rej_rec,
         "rejection_reasons": rej_reasons,
     }
+    if hist_res is not None and hist_res.payload.get("renalguard", {}).get("enabled") is True:
+        sec7["renalguard"] = hist_res.payload["renalguard"]
 
     sec8 = {
         "disclaimer": RESEARCH_DISCLAIMER,
@@ -598,6 +639,8 @@ def run_v3_integrated_analysis(
         "section_7_reliability_and_provenance": sec7,
         "section_8_scientific_limitations": sec8,
     }
+    if "renalguard" in sec7:
+        payload["renalguard"] = sec7["renalguard"]
 
     # 6. Optional Unified 15-Table Relational Database Persistence
     if db_path is not None:
@@ -646,7 +689,19 @@ def run_v3_integrated_analysis(
             )
             tile_manifest = (hist_res.payload.get("resolution_metadata") or {}).get("tile_manifest") or []
             if tile_manifest:
-                db.record_wsi_tiles(img_id, tile_manifest)
+                renalguard_decisions = None
+                renalguard_payload = hist_res.payload.get("renalguard")
+                if isinstance(renalguard_payload, dict) and renalguard_payload.get("enabled") is True:
+                    renalguard_decisions = {
+                        item["measurement_id"]: item["status"]
+                        for item in renalguard_payload["decisions"]
+                    }
+                db.record_wsi_tiles(
+                    img_id,
+                    tile_manifest,
+                    measurement_decision=(hist_res.payload.get("reliability") or {}).get("decision_status"),
+                    renalguard_decisions=renalguard_decisions,
+                )
             db.upsert_calibration(
                 CalibrationRecordDB(
                     calibration_id=str(ing.get("calibration_id") or f"cal_{hist_res.run_id}"),

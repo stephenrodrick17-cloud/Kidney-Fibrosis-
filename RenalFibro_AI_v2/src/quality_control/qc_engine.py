@@ -127,6 +127,8 @@ def _finalize_qc_report(
         warnings_list.append(f"Low focus heuristic (Laplacian variance {lap_var:.1f} < {qc_cfg['min_laplacian_variance']}).")
     if mean_bright < float(qc_cfg["min_mean_brightness"]):
         warnings_list.append(f"Image is very dark (mean brightness {mean_bright:.1f}).")
+    if mean_bright > float(qc_cfg["max_mean_brightness"]):
+        warnings_list.append(f"Image is very bright (mean brightness {mean_bright:.1f}).")
     if overexp > float(qc_cfg["max_overexposed_fraction"]):
         warnings_list.append(f"High white/overexposed area fraction ({overexp:.2f}).")
     if underexp > float(qc_cfg["max_underexposed_fraction"]):

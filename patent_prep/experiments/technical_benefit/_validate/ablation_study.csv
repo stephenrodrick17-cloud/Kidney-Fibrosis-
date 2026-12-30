@@ -1,0 +1,15 @@
+ablation,cohort,n,coverage_pct,coverage_ci_lo,coverage_ci_hi,far_pct,far_ci_lo,far_ci_hi,far_den,frr_pct,frr_ci_lo,frr_ci_hi,frr_den,released_mae_pp
+calibration,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+calibration,all_records,48,93.75,nan,nan,100.0,nan,nan,13,8.5714,nan,nan,35,3.535289
+stain,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+stain,all_records,48,93.75,nan,nan,100.0,nan,nan,13,8.5714,nan,nan,35,3.535289
+ood,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+ood,all_records,48,87.5,nan,nan,100.0,nan,nan,13,17.1429,nan,nan,35,3.689189
+quality,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+quality,all_records,48,87.5,nan,nan,100.0,nan,nan,13,17.1429,nan,nan,35,3.689189
+uncertainty,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+uncertainty,all_records,48,87.5,nan,nan,100.0,nan,nan,13,17.1429,nan,nan,35,3.689189
+agreement,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+agreement,all_records,48,87.5,nan,nan,100.0,nan,nan,13,17.1429,nan,nan,35,3.689189
+FULL_GATING_reference,photometric,42,100.0,nan,nan,100.0,nan,nan,13,0.0,nan,nan,29,3.689189
+FULL_GATING_reference,all_records,48,87.5,nan,nan,100.0,nan,nan,13,17.1429,nan,nan,35,3.689189

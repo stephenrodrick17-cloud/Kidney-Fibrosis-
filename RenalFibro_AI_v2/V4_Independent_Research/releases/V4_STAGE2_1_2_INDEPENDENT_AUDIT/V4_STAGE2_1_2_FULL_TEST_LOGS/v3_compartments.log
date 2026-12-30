@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 7 items
+
+tests/unit/test_compartments_collagen_measurements.py::test_module_b_unavailability_gate_and_reference_compartments PASSED [ 14%]
+tests/unit/test_compartments_collagen_measurements.py::test_collagen_quantification_trichrome_sirius_and_he_refusal PASSED [ 28%]
+tests/unit/test_compartments_collagen_measurements.py::test_four_denominators_never_conflated_and_anisotropic_area PASSED [ 42%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[unet_baseline] PASSED [ 57%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[attention_unet] PASSED [ 71%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[unet_plus_plus] PASSED [ 85%]
+tests/unit/test_compartments_collagen_measurements.py::test_architectures_losses_and_segmentation_metrics[deeplabv3_plus] PASSED [100%]
+
+============================= 7 passed in 10.47s ==============================

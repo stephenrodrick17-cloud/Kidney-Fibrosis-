@@ -1,0 +1,99 @@
+test_five_phase_a_masks_and_saved_dice_match (__main__.PrototypeRegressionTests.test_five_phase_a_masks_and_saved_dice_match) ... ok
+test_three_stage_fa_participant_effects_match (__main__.PrototypeRegressionTests.test_three_stage_fa_participant_effects_match) ... ok
+test_blank_and_low_tissue_images_are_refused_cleanly (__main__.PrototypeValidationTests.test_blank_and_low_tissue_images_are_refused_cleanly) ... ok
+test_compact_count_csv_is_read (__main__.PrototypeValidationTests.test_compact_count_csv_is_read) ... ok
+test_grayscale_is_refused (__main__.PrototypeValidationTests.test_grayscale_is_refused) ... ok
+test_hash_matches_and_wrong_hash_is_refused (__main__.PrototypeValidationTests.test_hash_matches_and_wrong_hash_is_refused) ... ok
+test_missing_scale_is_refused (__main__.PrototypeValidationTests.test_missing_scale_is_refused) ... ok
+test_png_outputs_carry_all_five_warnings (__main__.PrototypeValidationTests.test_png_outputs_carry_all_five_warnings) ... ok
+test_required_warning_scan_allows_only_required_phrases (__main__.PrototypeValidationTests.test_required_warning_scan_allows_only_required_phrases) ... ok
+test_scale_outside_registered_range_is_refused (__main__.PrototypeValidationTests.test_scale_outside_registered_range_is_refused) ... ok
+test_shuffled_spot_locations_reduce_synthetic_effect (__main__.PrototypeValidationTests.test_shuffled_spot_locations_reduce_synthetic_effect) ... ok
+test_spatial_block_interval_uses_fixed_resample_count (__main__.PrototypeValidationTests.test_spatial_block_interval_uses_fixed_resample_count) ... ok
+test_streamlit_interface_shows_warnings_and_acknowledgement (__main__.PrototypeValidationTests.test_streamlit_interface_shows_warnings_and_acknowledgement) ... 2026-11-20 11:27:58.613 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_too_few_spots_and_mismatched_barcodes_are_refused (__main__.PrototypeValidationTests.test_too_few_spots_and_mismatched_barcodes_are_refused) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 14 tests in 9.185s
+System.Management.Automation.RemoteException
+OK
+{
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "phase_a_seconds": 1.6688665999972727,
+  "phase_a_images": [
+    {
+      "stem": "1004762",
+      "mask_bit_identical_to_phase_a_function": true,
+      "saved_phase_a_mask_available": false,
+      "dice": 0.9479029721857036,
+      "input_micrometres_per_pixel": "NOT AVAILABLE",
+      "fibrosis_percentage": "NOT AVAILABLE"
+    },
+    {
+      "stem": "1004762_16",
+      "mask_bit_identical_to_phase_a_function": true,
+      "saved_phase_a_mask_available": false,
+      "dice": 0.9320208981387595,
+      "input_micrometres_per_pixel": "NOT AVAILABLE",
+      "fibrosis_percentage": "NOT AVAILABLE"
+    },
+    {
+      "stem": "1004762_17",
+      "mask_bit_identical_to_phase_a_function": true,
+      "saved_phase_a_mask_available": false,
+      "dice": 0.9167964731814842,
+      "input_micrometres_per_pixel": "NOT AVAILABLE",
+      "fibrosis_percentage": "NOT AVAILABLE"
+    },
+    {
+      "stem": "1004762_18",
+      "mask_bit_identical_to_phase_a_function": true,
+      "saved_phase_a_mask_available": false,
+      "dice": 0.7402665626031879,
+      "input_micrometres_per_pixel": "NOT AVAILABLE",
+      "fibrosis_percentage": "NOT AVAILABLE"
+    },
+    {
+      "stem": "1004764_2",
+      "mask_bit_identical_to_phase_a_function": true,
+      "saved_phase_a_mask_available": false,
+      "dice": 0.9312139486740887,
+      "input_micrometres_per_pixel": "NOT AVAILABLE",
+      "fibrosis_percentage": "NOT AVAILABLE"
+    }
+  ],
+  "participant_parity": {
+    "27-10157": {
+      "prototype_effect": 0.25010763618432996,
+      "stage_fa_final_effect": 0.25010763618432996,
+      "absolute_difference": 0.0,
+      "tolerance": 1e-09
+    },
+    "27-10201": {
+      "prototype_effect": 0.34151645493699534,
+      "stage_fa_final_effect": 0.34151645493699534,
+      "absolute_difference": 0.0,
+      "tolerance": 1e-09
+    },
+    "27-10206": {
+      "prototype_effect": 0.2787293253986934,
+      "stage_fa_final_effect": 0.2787293253986934,
+      "absolute_difference": 0.0,
+      "tolerance": 1e-09
+    }
+  },
+  "shuffle_summary": {
+    "synthetic_original_effect": 2.0144813714585252,
+    "synthetic_shuffled_effect": 0.01011940831581262
+  },
+  "warnings": [
+    "RESEARCH USE ONLY. Not a medical device. Not for diagnosis, grading, treatment or any clinical decision.",
+    "Trained and tested on RENFAST trichrome kidney images at about 4.1 micrometres per pixel. Accuracy on other stains, scanners or tissues has NOT been established.",
+    "On the RENFAST test set (10 filename families) the model scored Dice 0.915 against expert masks (95% CI 0.888 to 0.934). It lost accuracy under very dark images (brightness 0.5) and at half-size resolution. On KPMP images its masks have NOT been checked against an expert reference and were often sparse.",
+    "Gene results show association only: genes that are higher in regions the model marks as fibrotic. They do not show that any gene causes fibrosis, and they cannot predict gene activity from an image.",
+    "Results from one sample cannot be generalised. Cross-participant relationships between overall fibrosis percentage and gene levels were NOT found in the validation work."
+  ]
+}

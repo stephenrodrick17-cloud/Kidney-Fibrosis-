@@ -1,0 +1,13 @@
+feature_group,capability,readiness_state,requires_new_data,requires_pathologist_annotations,notes
+Feature A,Calibrated physical fibrosis area (px / um2 / mm2 / uncertainty),IMPLEMENTED AND TESTED,False,False,Software & synthetic metrology verified; biological accuracy on clinical biopsies NOT yet validated
+Feature A,Bounded-memory streaming WSI tiled pipeline (O(1) tile RAM),IMPLEMENTED AND TESTED,False,False,Benchmarked up to 4096x4096 synthetic pyramidal TIFF (95.4% RAM reduction vs list)
+Feature A,Multi-scanner commercial WSI verification (NDPI / MRXS / SCN / BIF / real SVS),BLOCKED,True,False,Code paths wired via OpenSlide; zero authorized commercial scanner slides locally
+Feature B,Hierarchical 10-class annotation schema / rasterizer / blinded adjudicator workflow,IMPLEMENTED AND TESTED,False,False,Overlapping layers preserved; strict blinding & conflict-of-interest checks tested
+Feature B,4 GB VRAM-safe multi-class/multi-label compartment training framework,IMPLEMENTED AND TESTED,False,False,Verified via synthetic smoke test only; DatasetRegistry & patient-leakage gates enforced
+Feature B,Automated cortex / medulla / interstitium / glomeruli / tubule / vessel segmentation,UNAVAILABLE,True,True,No validated compartment model weights exist; returns UNAVAILABLE unless reference masks supplied
+Feature C,Bulk RNA-seq & 10x Visium ingestion / mapping / QC / normalization / batch / BH-FDR DE,IMPLEMENTED AND TESTED,False,False,Verified on synthetic CSV/TSV/h5ad/Visium h5/mtx fixtures; configurable 8-gene candidate panel
+Feature C,Spatial transcriptomics regional mapping & multi-cellular spot summarization,IMPLEMENTED AND TESTED,False,False,Maps to UNAVAILABLE region without valid compartment masks; explicit multi-cellular caveats
+Feature C,Histology-molecular patient-level & spatial-block statistical association,IMPLEMENTED BUT NOT BIOLOGICALLY VALIDATED,True,False,Prevents tile-as-patient inflation; real multi-patient paired cohort validation pending
+Feature C,Image-to-gene multimodal prediction (Stage V3-G),BLOCKED,True,False,Permanently disabled in v3; raises MultimodalPredictionDisabledError
+Feature D,Modality-independent 4-mode orchestrator & 8-section PDF/JSON/CSV/SQLite report,IMPLEMENTED AND TESTED,False,False,Exact numeric/provenance parity across exports; never replaces UNAVAILABLE with 0
+Feature D,10-page Streamlit v3 workbench with 4-state badges & 15-table SQLite database,IMPLEMENTED AND TESTED,False,False,Supports histology-only / molecular-only / unpaired / full integrated workflows

@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 11 items
+
+tests/unit/test_ingestion_qc_and_tiling.py::test_ingest_rgba_png_and_scratch_without_mpp PASSED [  9%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_anisotropic_tiff_calibration_and_rescaling PASSED [ 18%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_tiling_and_overlapping_stitch_exact_reconstruction PASSED [ 27%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Masson's Trichrome-massons_trichrome-True-True] PASSED [ 36%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Picrosirius Red-sirius_red-True-False] PASSED [ 45%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[PAS-pas-False-False] PASSED [ 54%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[H&E-he-False-False] PASSED [ 63%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[Toluidine Blue-toluidine_blue-False-False] PASSED [ 72%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[IF/SHG-if_fluorescence-False-False] PASSED [ 81%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_stain_compatibility_matrix[unknown-unknown-False-False] PASSED [ 90%]
+tests/unit/test_ingestion_qc_and_tiling.py::test_empty_overexposed_and_corrupt_inputs PASSED [100%]
+
+============================= 11 passed in 2.65s ==============================

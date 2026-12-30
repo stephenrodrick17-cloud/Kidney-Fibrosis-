@@ -1,0 +1,12 @@
+metric_id,independent_value,reported_json,reported_csv,match
+total_image_pixels,698368,698368,698368,True
+tissue_detected_pixels,623432,623432,623432,True
+lumen_void_pixels,71774,71774,71774,True
+dark_artefact_pixels,28,28,28,True
+unclassified_boundary_pixels,3134,3134,3134,True
+consensus_pixels,119379,119379,119379,True
+ai_only_pixels,35487,35487,35487,True
+collagen_only_pixels,17308,17308,17308,True
+neither_detected_pixels,451258,451258,451258,True
+dice_coefficient,0.8189,0.8189,0.8189,True
+iou_score,0.6934,0.6934,0.6934,True

@@ -1,0 +1,13 @@
+metric,value,reported_stage2_1_1,status
+raw_ai_total_positive_pixels (prob >= 0.5),155038,155038,PASS
+ai_pixels_inside_tissue,154866,154866,PASS
+ai_pixels_outside_tissue,172,172,PASS
+ai_pixels_in_luminal_void,40,169,FAIL
+ai_pixels_in_dark_artefact,11,0,FAIL
+ai_pixels_in_unclassified_boundary,121,3,FAIL
+classical_collagen_total_pixels,136687,136687,PASS
+classical_collagen_inside_tissue,136687,136687,PASS
+classical_collagen_outside_tissue,0,0,PASS
+classical_collagen_in_void,0,0,PASS
+classical_collagen_in_artefact,0,0,PASS
+classical_collagen_in_unclassified_boundary,0,0,PASS

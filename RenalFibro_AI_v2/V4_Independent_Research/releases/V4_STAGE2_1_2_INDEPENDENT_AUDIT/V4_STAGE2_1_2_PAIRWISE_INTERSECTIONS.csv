@@ -1,0 +1,7 @@
+pair,intersection_pixels,expected,status
+Tissue ∩ Luminal Void,0,0,PASS
+Tissue ∩ Dark Artefact,0,0,PASS
+Tissue ∩ Unclassified Boundary,0,0,PASS
+Luminal Void ∩ Dark Artefact,0,0,PASS
+Luminal Void ∩ Unclassified Boundary,0,0,PASS
+Dark Artefact ∩ Unclassified Boundary,0,0,PASS

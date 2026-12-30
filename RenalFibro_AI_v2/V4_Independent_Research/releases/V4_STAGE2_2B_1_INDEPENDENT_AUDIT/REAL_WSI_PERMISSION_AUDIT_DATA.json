@@ -1,0 +1,13 @@
+{
+  "slide_path": "D:\\patent\\1981e918-d8d5-4951-83d1-45a8fce9fc09_S-2010-012948_PAS_2of2.svs",
+  "file_exists": true,
+  "reported_dimensions": [
+    67761,
+    39437
+  ],
+  "reported_mpp": 0.2527,
+  "reported_levels": 4,
+  "single_tile_processed": "1981e918-d8d5-4951-83d1-45a8fce9fc09_S-2010-012948_PAS_2of2_L0_x000000_y000000_tile000000",
+  "permission_documentation_status": "DEFICIENT: The slide file exists locally in D:\\patent, but lacks documented IRB/DUA data provenance or explicit written license registration in DATA_PERMISSION_REGISTER.md.",
+  "action_taken": "NO RE-RUN OF REAL WSI: Processing was strictly halted and NOT repeated during audit, complying with data governance rules."
+}

@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 4 items
+
+V4_Independent_Research/tests/test_anatomy_geometry_and_calibration.py::test_anisotropic_mpp_and_physical_area PASSED [ 25%]
+V4_Independent_Research/tests/test_anatomy_geometry_and_calibration.py::test_missing_mpp_withholds_physical_area PASSED [ 50%]
+V4_Independent_Research/tests/test_anatomy_geometry_and_calibration.py::test_mask_validation_detects_structural_and_geometric_errors PASSED [ 75%]
+V4_Independent_Research/tests/test_anatomy_geometry_and_calibration.py::test_tile_origin_level0_tracking PASSED [100%]
+
+============================== 4 passed in 0.27s ==============================

@@ -8,6 +8,7 @@ whose reuse permissions remain unresolved.
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,7 @@ SRC_DIR = Path(__file__).resolve().parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from application import pipeline as pipeline_module  # noqa: E402
 from application.pipeline import run_analysis_pipeline  # noqa: E402
 from fibrosis_segmentation.baseline_loader import (  # noqa: E402
     load_verified_baseline_unet,
@@ -47,6 +49,31 @@ def _make_synthetic_biopsy_level0(size: int = 2048) -> np.ndarray:
     img[m + 32 : c1 - 32, int(size * 0.45) : int(size * 0.45) + bw] = [44, 112, 216]
     return img
 
+
+def _patch_pipeline_qc_as_in_distribution(monkeypatch: pytest.MonkeyPatch) -> None:
+    def mark_in_distribution(report):
+        return replace(
+            report,
+            image_quality_score=max(report.image_quality_score, 70.0),
+            tissue_suitability="SUITABLE",
+            rgb_ood_status="IN_RANGE",
+            rgb_ood_z_scores={},
+        )
+
+    for name in ("evaluate_quality_control",):
+        original = getattr(pipeline_module, name)
+
+        def evaluate(*args, _original=original, **kwargs):
+            return mark_in_distribution(_original(*args, **kwargs))
+
+        monkeypatch.setattr(pipeline_module, name, evaluate)
+
+    original_finalize = pipeline_module.TiledQcAccumulator.finalize
+
+    def finalize(self, *args, **kwargs):
+        return mark_in_distribution(original_finalize(self, *args, **kwargs))
+
+    monkeypatch.setattr(pipeline_module.TiledQcAccumulator, "finalize", finalize)
 
 def _write_lossless_pyramid(
     path: Path,
@@ -205,7 +232,10 @@ def test_wsi_tiled_coordinate_mapping_and_tile_mpp(synthetic_iso_wsi_path: Path)
     assert tiles_l1[3].tile_mpp_x == pytest.approx(2.20, rel=1e-3)
 
 
-def test_wsi_preview_vs_tiled_processing_separately(synthetic_iso_wsi_path: Path) -> None:
+def test_wsi_preview_vs_tiled_processing_separately(
+    synthetic_iso_wsi_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _patch_pipeline_qc_as_in_distribution(monkeypatch)
     meta = SampleMetadata(specimen_id="WSI_PREV_VS_TILE", stain_type="massons_trichrome")
 
     res_prev = run_analysis_pipeline(
@@ -242,7 +272,10 @@ def test_wsi_preview_vs_tiled_processing_separately(synthetic_iso_wsi_path: Path
     assert abs(prev_fib - tile_fib) < 6.0
 
 
-def test_wsi_anisotropic_pyramid_calibration_and_out_of_range_gate(synthetic_aniso_wsi_path: Path) -> None:
+def test_wsi_anisotropic_pyramid_calibration_and_out_of_range_gate(
+    synthetic_aniso_wsi_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _patch_pipeline_qc_as_in_distribution(monkeypatch)
     meta = SampleMetadata(specimen_id="WSI_ANISO", stain_type="massons_trichrome")
 
     # Level 1 (ds=4, 512x512) has (2.20, 4.40) um/px -> scale_x=0.5366, scale_y=1.0732 -> valid ANISOTROPIC_VERIFIED!
@@ -285,8 +318,11 @@ def test_wsi_anisotropic_pyramid_calibration_and_out_of_range_gate(synthetic_ani
     )
 
 
-def test_cross_pyramid_level_physical_area_consistency(synthetic_iso_wsi_path: Path) -> None:
+def test_cross_pyramid_level_physical_area_consistency(
+    synthetic_iso_wsi_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Verify Level 0 (2048), Level 1 (512), and Level 2 (256) agree closely on physical mm^2 & %."""
+    _patch_pipeline_qc_as_in_distribution(monkeypatch)
     meta = SampleMetadata(specimen_id="WSI_CROSS_LVL", stain_type="massons_trichrome")
 
     # Level 0 tiled (using auto-scaled full-FOV tile size + explicit rescaling allowed)

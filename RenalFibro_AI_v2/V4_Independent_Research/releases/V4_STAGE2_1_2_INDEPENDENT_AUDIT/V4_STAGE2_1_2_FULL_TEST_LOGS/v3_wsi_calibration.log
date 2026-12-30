@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 6 items
+
+tests/regression/test_wsi_calibration.py::test_cross_pyramid_level_physical_area_consistency PASSED [ 16%]
+tests/regression/test_wsi_calibration.py::test_wsi_anisotropic_pyramid_calibration_and_out_of_range_gate PASSED [ 33%]
+tests/regression/test_wsi_calibration.py::test_wsi_preview_vs_tiled_processing_separately PASSED [ 50%]
+tests/regression/test_wsi_calibration.py::test_wsi_resolution_metadata_hierarchy_and_no_double_rescale PASSED [ 66%]
+tests/regression/test_wsi_calibration.py::test_wsi_strict_mode_refuses_level0_without_rescaling_flag PASSED [ 83%]
+tests/regression/test_wsi_calibration.py::test_wsi_tiled_coordinate_mapping_and_tile_mpp PASSED [100%]
+
+============================= 6 passed in 36.54s ==============================

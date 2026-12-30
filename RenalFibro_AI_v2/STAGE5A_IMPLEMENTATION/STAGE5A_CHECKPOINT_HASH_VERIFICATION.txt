@@ -1,0 +1,56 @@
+RENALFIBRO-AI v2 — STAGE 5A CHECKPOINT & BASELINE SCRIPT SHA-256 VERIFICATION
+==============================================================================
+Verification Date (UTC): 2026-11-19
+Preflight Reference:     stage5a_preflight_repro.json (20261119_090701Z)
+Post-Stage-5A Reference: stage5a_benchmark_results.json
+Overall Verdict:         ALL_HASHES_MATCH = TRUE (8 / 8 BIT-FOR-BIT IDENTICAL)
+
+1. D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt
+   Size (bytes): 31058489
+   Pre-SHA256:   674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+   Post-SHA256:  674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+   Status:       MATCH
+
+2. D:\patent\stage2A_audit\PHASEC_UNET_seed_20261122_checkpoint.pt
+   Size (bytes): 31059865
+   Pre-SHA256:   df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+   Post-SHA256:  df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+   Status:       MATCH
+
+3. D:\patent\stage2A_audit\PHASEC_UNET_seed_20261123_checkpoint.pt
+   Size (bytes): 31059865
+   Pre-SHA256:   0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+   Post-SHA256:  0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+   Status:       MATCH
+
+4. D:\patent\stage1d_freeze\frozen_model_state.pt
+   Size (bytes): 1057739
+   Pre-SHA256:   c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+   Post-SHA256:  c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+   Status:       MATCH
+
+5. D:\patent\stage1_expression\model_cache\checkpoints\resnet50-11ad3fa6.pth
+   Size (bytes): 102540417
+   Pre-SHA256:   11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
+   Post-SHA256:  11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
+   Status:       MATCH
+
+6. D:\patent\stage2A_audit\PHASEC_ood_feature_stats.json
+   Size (bytes): 586
+   Pre-SHA256:   b4c74547f552ae4356c0d173cb4e1ae9993e2de2b98325de1bd0e5db98b4cc29
+   Post-SHA256:  b4c74547f552ae4356c0d173cb4e1ae9993e2de2b98325de1bd0e5db98b4cc29
+   Status:       MATCH
+
+7. D:\patent\prototype\PROTO_VALIDATE.py
+   Size (bytes): 10809
+   Pre-SHA256:   0690093a6ba110b828f8cbe32c1ab4e92859e52e3dda92bcf876ca9815b95b73
+   Post-SHA256:  0690093a6ba110b828f8cbe32c1ab4e92859e52e3dda92bcf876ca9815b95b73
+   Status:       MATCH
+
+8. D:\patent\prototype\PROTO_TESTS.py
+   Size (bytes): 18935
+   Pre-SHA256:   4114a889395674b23dea258f32d05ae0ae234896355e7a334f59973025170d07
+   Post-SHA256:  4114a889395674b23dea258f32d05ae0ae234896355e7a334f59973025170d07
+   Status:       MATCH
+
+Zero model weights, OOD statistics, or legacy prototype scripts were modified during Stage 5A.

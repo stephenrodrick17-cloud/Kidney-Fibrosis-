@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 1 item
+
+tests/integration/test_synthetic_wsi_annotation_benchmark.py::test_synthetic_wsi_end_to_end_benchmark PASSED [100%]
+
+============================== 1 passed in 4.44s ==============================

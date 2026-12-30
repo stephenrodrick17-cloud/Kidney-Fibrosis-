@@ -1,0 +1,538 @@
+{
+  "phase": "Phase 7 - expert review analysis, model error assessment, and patent evidence gating",
+  "created_utc": "2026-12-04T12:03:06.712898+00:00",
+  "analysis_mode": "read-only; no inference, training, database write, threshold change, or Phase 2-6 edit",
+  "review_status": {
+    "worksheet_rows": 20,
+    "unet_only_rows": 10,
+    "collagen_only_rows": 10,
+    "completed_review_rows": 0,
+    "all_expert_fields_blank": true,
+    "nonempty_expert_field_counts": {
+      "reviewer_code": 0,
+      "reviewer_observations": 0,
+      "morphological_category": 0,
+      "confidence_in_morphological_assessment": 0,
+      "region_interpretable": 0,
+      "expert_consensus_required": 0,
+      "inter_reviewer_disagreement": 0,
+      "final_adjudication": 0,
+      "review_date": 0
+    },
+    "phase4_component_image_mappings_verified": 20,
+    "phase4_images_exist": true,
+    "independence_verifiable": false,
+    "independence_limitation": "No reviewer IDs or observations; one reviewer-field set per component; no paired independent records."
+  },
+  "phase_manifests": {
+    "phase3": {
+      "file_count": 3,
+      "aggregate_sha256": "1c87f303f992cc20f64dee98d86f69e9048d262b2ea78d6625fbd4bdfb5cd3d3",
+      "files": [
+        {
+          "path": "phase3_spatial_disagreement_report.md",
+          "sha256": "ca9f56254db406e19e5d7f4e8fce937744c0d11aaf3eeb09565baf6ad72b2015",
+          "bytes": 7599
+        },
+        {
+          "path": "spatial_grid_distribution.csv",
+          "sha256": "52b7d2bc18bfa56cb29b8e0b1c4ee0407ae0983014aab9c0b65ec76e30f1c473",
+          "bytes": 3598
+        },
+        {
+          "path": "unet_only_region_components.csv",
+          "sha256": "3dfd8bc9b7c45fe79230e06cd14155b4d66512ec78d06bbe054e68cbea84f945",
+          "bytes": 664676
+        }
+      ]
+    },
+    "phase4": {
+      "file_count": 23,
+      "aggregate_sha256": "0df5a73fc90ddb291c6d74dbad42a9149aec75053d7a27185291c1ed6d2e3941",
+      "files": [
+        {
+          "path": "collagen_only_rank_01_region_148.png",
+          "sha256": "c39b4efa885fa570c81a4df99812a60a2d483e0637bdeb6a8394fdf8e052810c",
+          "bytes": 27348
+        },
+        {
+          "path": "collagen_only_rank_02_region_659.png",
+          "sha256": "e45943f44b8252c20eb4a9e450eb9ba615151484003ef039b728c9008336de36",
+          "bytes": 22139
+        },
+        {
+          "path": "collagen_only_rank_03_region_234.png",
+          "sha256": "6773fe81ed1e22e883664228f1746bca021ea00f94b39f3ae4bcf9b919113805",
+          "bytes": 25837
+        },
+        {
+          "path": "collagen_only_rank_04_region_325.png",
+          "sha256": "8733034929d8189af556dc5b5639e30d78f621bfbaf50777f46c4d810b519194",
+          "bytes": 25963
+        },
+        {
+          "path": "collagen_only_rank_05_region_126.png",
+          "sha256": "a90e962ee3a9e0ee7df91fb49aa53c5c36d123ec5a0686e190171545535fa9b9",
+          "bytes": 26617
+        },
+        {
+          "path": "collagen_only_rank_06_region_167.png",
+          "sha256": "023a02e1374a8432d672255dab2fb499f20ca73ece377a65edb51ea601cd64af",
+          "bytes": 25396
+        },
+        {
+          "path": "collagen_only_rank_07_region_402.png",
+          "sha256": "af33a8039a9491da98963151e651cecc2a5617ae3e478272a93af57102c51c23",
+          "bytes": 24404
+        },
+        {
+          "path": "collagen_only_rank_08_region_273.png",
+          "sha256": "695b5e9cb0b69f70981ffa25b57e04958cb96a6c0d3cca230cc001d3c30c2ac4",
+          "bytes": 25342
+        },
+        {
+          "path": "collagen_only_rank_09_region_545.png",
+          "sha256": "4f55d5f8bd175eba10fcd7723f6ec79980c6179cf5207cd2d16a92f72c7f77b2",
+          "bytes": 24805
+        },
+        {
+          "path": "collagen_only_rank_10_region_19.png",
+          "sha256": "2b5105ce74fce3924f824069991d67d0905880027977d653a0ec3111264d63d4",
+          "bytes": 22220
+        },
+        {
+          "path": "phase4_review_summary.md",
+          "sha256": "6695f0ebc2143ff42e89c8bec5a377ffe0f70facf34ccfb0dbd5450286b5218f",
+          "bytes": 4998
+        },
+        {
+          "path": "review_image_index.csv",
+          "sha256": "ef194eb9e73aadf1c2a7b7aef2691443673d83a4b55c2b128344471864a15e3e",
+          "bytes": 5447
+        },
+        {
+          "path": "review_montage.png",
+          "sha256": "049a0136dd6b4a652f3846c27dd22ab39ac39fb273937f2ff3a93c6f3d38ca50",
+          "bytes": 1794545
+        },
+        {
+          "path": "unet_only_rank_01_region_7.png",
+          "sha256": "7ee5ae4b45dfc7a0d04266a080872eb7e664d5dd09c3ea32a52e4f6a64f4cfc5",
+          "bytes": 1074766
+        },
+        {
+          "path": "unet_only_rank_02_region_97.png",
+          "sha256": "62fe7ed823137fea60eda0ea059d17f4821e4c88ab96c1e50b304823927062cf",
+          "bytes": 734820
+        },
+        {
+          "path": "unet_only_rank_03_region_523.png",
+          "sha256": "9d42248eeffbf66462d81b3c044a57e395c6ea9b475632fc19a33bf90c9315dc",
+          "bytes": 154640
+        },
+        {
+          "path": "unet_only_rank_04_region_771.png",
+          "sha256": "7f674799bc7c3c030bffbef94606b1c3a3be364474984a947ba35e011d4a7fa2",
+          "bytes": 225658
+        },
+        {
+          "path": "unet_only_rank_05_region_681.png",
+          "sha256": "4ba095757dcf1826b9946b95fe5c4c65a45724832289f58cf2a955069f5a53e8",
+          "bytes": 94867
+        },
+        {
+          "path": "unet_only_rank_06_region_706.png",
+          "sha256": "81dba38e38ddf8acc45772a6e5d1d1fb7c70c2ba966fc9f2d09a87baf66fba3b",
+          "bytes": 94639
+        },
+        {
+          "path": "unet_only_rank_07_region_1195.png",
+          "sha256": "eb32b1c34f772ace1cdc047edea83aec601a17df067141a3c7a52ad3aba973ed",
+          "bytes": 80192
+        },
+        {
+          "path": "unet_only_rank_08_region_165.png",
+          "sha256": "d879cba7a92e86f1ce5904f050cce80f8addeb8819fb215e2458e620a9a5fad5",
+          "bytes": 84335
+        },
+        {
+          "path": "unet_only_rank_09_region_527.png",
+          "sha256": "20e0e51980645b730b4e197e27425e7cbf198f574c0a434d5974ad1f5b70b66c",
+          "bytes": 67833
+        },
+        {
+          "path": "unet_only_rank_10_region_141.png",
+          "sha256": "7b1821c7605874ba86d9a180d4d98567b08316e303a17d63bc0a24e6d972b17b",
+          "bytes": 72549
+        }
+      ]
+    },
+    "phase5": {
+      "file_count": 2,
+      "aggregate_sha256": "ea861e4bdd66e81c96a7769a52a0a40c723321212a3cf2a4a1950641d9f2ba79",
+      "files": [
+        {
+          "path": "phase5_review_protocol.md",
+          "sha256": "3de2a69aa5567f7dd7982b84ae5a5a24fd3d7d7287485f0eddd6fe3aba5e771b",
+          "bytes": 3187
+        },
+        {
+          "path": "phase5_review_worksheet.csv",
+          "sha256": "ffe28fe795927e5de4b2d86bef3ec6b5f1522827ebe840ec1b92899dab5c8559",
+          "bytes": 5419
+        }
+      ]
+    },
+    "phase6": {
+      "file_count": 4,
+      "aggregate_sha256": "3bc0bc0aa3c82f81455c2e1d2bbb94faf80f55cb2a81b3cc1cc9202fc64e1b50",
+      "files": [
+        {
+          "path": "phase6_evidence_gap_assessment.md",
+          "sha256": "89e0ca3f38ee16ac7f028d5ae755b4c95befe84194c8d3bd0503ffaef2686ca0",
+          "bytes": 14888
+        },
+        {
+          "path": "phase6_expert_review_protocol.md",
+          "sha256": "c4520be5c0c5722f23b01b3c79ff9c555c522b52beae5326378c0d6603e20bb8",
+          "bytes": 4210
+        },
+        {
+          "path": "phase6_expert_review_template.csv",
+          "sha256": "d264fea0bc29809de6509f26601fb7ece5b2b7120c7d83d58a5049152fcf0715",
+          "bytes": 4725
+        },
+        {
+          "path": "phase6_patent_evidence_mapping.md",
+          "sha256": "37bd76584e49ce2ac7928236f49469192706ecb3f0d6ffb79c8a65a8a3f48a5e",
+          "bytes": 12803
+        }
+      ]
+    }
+  },
+  "manifest_comparison": {
+    "phase3_phase4_phase5_expected_baselines_match": true,
+    "phase6_pre_phase7_manifest": "3bc0bc0aa3c82f81455c2e1d2bbb94faf80f55cb2a81b3cc1cc9202fc64e1b50",
+    "phase6_historical_baseline_available": false,
+    "phase6_note": "No historical Phase 6 integrity manifest exists; Phase 7 records current starting hashes and verifies Phase 6 is unchanged during this task."
+  },
+  "phase2_reconstruction_hashes": {
+    "input_image": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\input\\uploaded_image.jpeg",
+      "sha256": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+      "bytes": 191629
+    },
+    "checkpoint": {
+      "path": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+      "sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+      "bytes": 31058489
+    },
+    "original_image_png": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\original_image.png",
+      "sha256": "81748f70893afc583119c2b668985abba87568e4f2d25afd4fc9ba0b5b6cb582",
+      "bytes": 1430055
+    },
+    "eligible_tissue_mask_png": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\eligible_tissue_mask.png",
+      "sha256": "7fe9c74dbe07ab6292380ed7a57b1521cfc71ac8612b4aa6dc959b7e0ce99598",
+      "bytes": 19758
+    },
+    "unet_mask_npy": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\unet_fibrosis_mask.npy",
+      "sha256": "439ce7c4280d5e2a3077f54ba72fe1912e57a20b073b2bb8165f739080d1d663",
+      "bytes": 711808
+    },
+    "collagen_mask_npy": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\classical_collagen_mask.npy",
+      "sha256": "988f9bc8f081659a1b9f565c02c0e2ee0a261871429c91e7d5286dc9a250ae85",
+      "bytes": 711808
+    },
+    "probability_map_npy": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\unet_probability_map.npy",
+      "sha256": "297ef5c95e03d7aefdeb127d811425ce05f43fb6ef5cdace61f8a35c9086b079",
+      "bytes": 2846848
+    },
+    "phase2_reconstruction_report": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\exact_reconstruction\\phase2_reconstruction_report.md",
+      "sha256": "81bb9318cf77c72d28af5d94313545416dcba817c7b7e9fba103b35a7a671db4",
+      "bytes": 4519
+    },
+    "earlier_partial_metrics_report": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\analysis\\mask_disagreement_audit\\pixel_comparison_metrics.json",
+      "sha256": "010f51d275c4a1ee369c1bebfd68d0bf9e9c43ad4c2ce675c4ab05b32b8b0eea",
+      "bytes": 5548
+    }
+  },
+  "image_and_checkpoint_hash_verification": {
+    "input_expected_sha256": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+    "input_observed_sha256": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+    "input_verified": true,
+    "checkpoint_expected_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "checkpoint_observed_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "checkpoint_verified": true
+  },
+  "recomputed_saved_mask_metrics": {
+    "dimensions_px": [
+      1024,
+      695
+    ],
+    "eligible_pixels": 635108,
+    "class_counts_and_percentages": {
+      "shared_positive": {
+        "pixels": 319619,
+        "percent_of_eligible": 50.32514155072838
+      },
+      "unet_only": {
+        "pixels": 133406,
+        "percent_of_eligible": 21.005246351801585
+      },
+      "collagen_only": {
+        "pixels": 1557,
+        "percent_of_eligible": 0.24515515471384394
+      },
+      "shared_negative": {
+        "pixels": 180526,
+        "percent_of_eligible": 28.424456942756194
+      }
+    },
+    "positive_rate_difference_percentage_points": 20.76009119708774,
+    "total_disagreement_pixels": 134963,
+    "total_disagreement_percent_of_eligible": 21.250401506515427,
+    "boundary_distance_definition": "Euclidean distance in pixels from eligible pixel to nearest excluded/background pixel; frame padded excluded.",
+    "boundary_within_5px": {
+      "shared_positive": {
+        "pixels_within_5px": 46473,
+        "class_pixels": 319619,
+        "percent_of_class": 14.540124335537
+      },
+      "unet_only": {
+        "pixels_within_5px": 19200,
+        "class_pixels": 133406,
+        "percent_of_class": 14.392156274830217
+      },
+      "collagen_only": {
+        "pixels_within_5px": 1440,
+        "class_pixels": 1557,
+        "percent_of_class": 92.48554913294798
+      },
+      "shared_negative": {
+        "pixels_within_5px": 53299,
+        "class_pixels": 180526,
+        "percent_of_class": 29.524279051217
+      },
+      "eligible_baseline": {
+        "pixels_within_5px": 120412,
+        "eligible_pixels": 635108,
+        "percent_of_eligible": 18.959295112012445
+      }
+    },
+    "phase3_component_count_unet_only": 3332,
+    "phase3_component_area_sum_px": 133406,
+    "top10_unet_component_area_px": 69631,
+    "top10_unet_pixel_share_percent": 52.19480383191161,
+    "phase4_selected_collagen_component_count": 10,
+    "phase4_top10_collagen_area_px": 135,
+    "phase4_top10_collagen_pixel_share_percent": 8.670520231213873,
+    "recalculation_consistent_with_phase3_report": true
+  },
+  "patent_and_source_evidence_hashes": {
+    "patent_claim_to_code_audit": {
+      "path": "D:\\patent\\PATENT_CLAIM_TO_CODE_AUDIT.md",
+      "sha256": "271256a43d46b3c716f73409f9c626926cebe9fda4ee35caf35f2feff5fa8726",
+      "bytes": 34033
+    },
+    "patentability_and_novelty_audit": {
+      "path": "D:\\patent\\RENALFIBRO_AI_PATENTABILITY_AND_NOVELTY_AUDIT.md",
+      "sha256": "c7ccb0717142ff49dae6705693661eb08b82f6c4fedf4a2a870e96f9a2bc1f18",
+      "bytes": 93286
+    },
+    "patentability_risk_register": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\documentation\\PATENTABILITY_RISK_REGISTER.md",
+      "sha256": "ec36b1f51fb6ec20ae866fd5e2ecfbf3f01b788879cc44e7ff6f59499e5f1c78",
+      "bytes": 3750
+    },
+    "prior_art_search": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\documentation\\PRIOR_ART_SEARCH.md",
+      "sha256": "8e0b8b4c1e08a88fea99362aeae7ea2b750a3c81155f696bc027185b85b06df2",
+      "bytes": 6105
+    },
+    "stage5c_final_report": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\STAGE5C_FINAL_REPORT.md",
+      "sha256": "bcec9224ba351724f0f1daa7a4a097f966bf80953046b255ba2a5f4caa85f120",
+      "bytes": 3666
+    },
+    "stage5c_baseline_benchmark": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\STAGE5C_BASELINE_BENCHMARK_REPORT.md",
+      "sha256": "db0a702ca09fa7aac3a03c6ad057e15bf81451e95f720001fbde20e6c3e03514",
+      "bytes": 2374
+    },
+    "stage5c_training_provenance": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\STAGE5C_TRAINING_PROVENANCE_REPORT.md",
+      "sha256": "c355b48b73b39032a2ba2c4bff4d61c7da43988ce252a3fd03619a17f553ffc8",
+      "bytes": 4977
+    },
+    "stage5c_reliability_validation": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\STAGE5C_RELIABILITY_VALIDATION_REPORT.md",
+      "sha256": "39ddc25ad0aedf4c2b393b823f09554a4b1236e13d92b1ddc590de0b8e22f2e6",
+      "bytes": 3402
+    },
+    "stage5c_experimental_comparison": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\STAGE5C_EXPERIMENTAL_COMPARISON_REPORT.md",
+      "sha256": "349b2746f4752d1779ca4286055731bb549e5bb42ce41a5e5e8d23b525b79bd7",
+      "bytes": 2212
+    },
+    "v3f1_1_scientific_assessment": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\V3F1_1_FINAL_SCIENTIFIC_ASSESSMENT.md",
+      "sha256": "eb30d3ab3468270e74d25a1159517e7a47386be66e4108610db4466604d20041",
+      "bytes": 14366
+    },
+    "v3f1_3_known_limitations": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\V3F1_3_KNOWN_LIMITATIONS.md",
+      "sha256": "d7a0b64614f109d55a80320e975a1b3788813475affb0bced62a00f3722329b1",
+      "bytes": 4751
+    },
+    "qc_engine": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\quality_control\\qc_engine.py",
+      "sha256": "7bfa8cb697456d89571a9b366e08a96cbd2ef5d98d75b4ec547dca5af1416665",
+      "bytes": 18791
+    },
+    "stain_deconvolution": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\preprocessing\\stain_deconv.py",
+      "sha256": "65bbb6d2127707dbfa498d3e205662fab00182e7e27a7b10f58c12f3fa5bf0d5",
+      "bytes": 5747
+    },
+    "baseline_loader": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\fibrosis_segmentation\\baseline_loader.py",
+      "sha256": "024a064c493b02dd554014fdbaa38927368f3b110d5ba63f1d05e49eb005e11a",
+      "bytes": 8085
+    },
+    "collagen_quantifier": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\collagen_quantification\\quantifier.py",
+      "sha256": "7e4ee4d97ac5931fff48fe7a673265768584cc4af3a3cc8f2f4962ed3e727f6d",
+      "bytes": 11189
+    },
+    "measurement_engine": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\measurement\\engine.py",
+      "sha256": "8c05ad730ad4a21e411db30c2dda439b8b68d4e77b1b358b49169ce07f38486f",
+      "bytes": 28972
+    },
+    "compartment_segmentation": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\tissue_segmentation\\compartments.py",
+      "sha256": "a0b09a3a005813b34281709d0deff9c38b4089698a2fec6b0f5b6f7b5b2c76c7",
+      "bytes": 16141
+    },
+    "calibration": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\ingestion\\calibration.py",
+      "sha256": "fba976f7195293734a4fc3a21b3e0c5f9a6703d7bcee4b8590985bb406605d49",
+      "bytes": 17853
+    },
+    "wsi_loader": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\ingestion\\loader.py",
+      "sha256": "3d0d0de7e8a3b96f39ecdfb8478b9d94efb44873a416f4053f867fe331051b46",
+      "bytes": 22230
+    },
+    "tiling": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\preprocessing\\tiling.py",
+      "sha256": "5de7b5e0f432ebfa7ed6161fb29822ae1fd05931cc44c7958630d735212b6919",
+      "bytes": 5655
+    },
+    "reliability": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\uncertainty\\reliability.py",
+      "sha256": "3894028b5f4ab9d3ddbce7aaef8a10fddfbe331c1f7a2c783d3d1ce524ce1935",
+      "bytes": 21697
+    },
+    "report_safety": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\reporting\\safety.py",
+      "sha256": "66be48412dfaf50fe7afb67022032813c16b81f0d83e13b66d458260035488f9",
+      "bytes": 5320
+    },
+    "integrated_reporting": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\reporting\\v3_integrated_report.py",
+      "sha256": "19be8fd60dfe49a39ab8463b49b3619a38695c8b6b1bd51ae3f1be881bb73f45",
+      "bytes": 35282
+    },
+    "provenance_database": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\data_model\\database.py",
+      "sha256": "ba73cfb375875c4d14a021c4aef185ab69d56e6c15f243703a821f5330317d04",
+      "bytes": 33591
+    },
+    "molecular_matcher": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\src\\molecular_integration\\matcher.py",
+      "sha256": "b58acb5cb32ce3a8fd6d3938c4939aee5936242ea16c7b8d075c35a88b3bb458",
+      "bytes": 5476
+    },
+    "test_qc_tiling": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_ingestion_qc_and_tiling.py",
+      "sha256": "5cebd61e25ff8073c276d2a1727eb7c1080ead3fa25c204a9439298dcdf3dcb6",
+      "bytes": 5852
+    },
+    "test_compartments_collagen_measurement": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_compartments_collagen_measurements.py",
+      "sha256": "76542be7936f980329f6b30d3525589ed3c1c9bb69e5fe9952470b5efbfdfd5b",
+      "bytes": 5912
+    },
+    "test_collagen_od": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_collagen_od_consistency.py",
+      "sha256": "4730c6ead492108f39b05612afae19e342a101575743ee752a4a87d226a0de82",
+      "bytes": 1958
+    },
+    "test_synthetic_wsi": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\integration\\test_synthetic_wsi_annotation_benchmark.py",
+      "sha256": "8f54f40dd2f819fce886e22fdcb286535afed476ca61d4024cbeaeba790a8602",
+      "bytes": 7987
+    },
+    "test_calibration": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_stage5a_stabilisation_and_calibration.py",
+      "sha256": "e7902773354752747d12395c4cc36d64b7abac41d28a69350dd7a3da83abe96f",
+      "bytes": 36255
+    },
+    "test_uncertainty_molecular": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_dataset_registry_reports_uncertainty_molecular.py",
+      "sha256": "8aa4f0987fce1443a92a67e6b28d6725ae7a7fde837a234f2b7e56863a990ce1",
+      "bytes": 7631
+    },
+    "test_export_consistency": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_stage4a_output_consistency.py",
+      "sha256": "1b28ca220d249d75ef6984cc1bee3cf8903c13178cbaa3b00835bbd096ae360d",
+      "bytes": 10661
+    },
+    "test_provenance_chain": {
+      "path": "D:\\patent\\RenalFibro_AI_v2\\tests\\unit\\test_v3_integrated_platform.py",
+      "sha256": "aa95eb634509e9f85265ea00b554680d9f8018baf74b9b7ee4513a937937db18",
+      "bytes": 33058
+    }
+  },
+  "generated_outputs": [
+    {
+      "path": "phase7_collagen_under_detection_assessment.md",
+      "sha256": "0cc0fa6b8806a7c9bbb404a49383239f4aace9788ee1bf3f01e90aa6a354d2b2",
+      "bytes": 2753
+    },
+    {
+      "path": "phase7_expert_review_analysis.md",
+      "sha256": "617e5edcf42a39896673220f7adbcb035a51506edca830fe26456a82c32a587d",
+      "bytes": 10249
+    },
+    {
+      "path": "phase7_patent_claim_evidence_matrix.csv",
+      "sha256": "808720297a3cda52aa4a5fcfef53be74a0b6570c70f3d925850097085207905a",
+      "bytes": 10583
+    },
+    {
+      "path": "phase7_recommendations_and_next_experiments.md",
+      "sha256": "1a24c35a54ef5b867fb8e264a80d6e93a3258b942cc9bc88244eb7204e5ea0e1",
+      "bytes": 4776
+    },
+    {
+      "path": "phase7_tissue_boundary_assessment.md",
+      "sha256": "27d9b47854de2ed9668e452038ed467ed5d3699986211f4652bc14cac864571d",
+      "bytes": 3361
+    },
+    {
+      "path": "phase7_unet_overestimation_assessment.md",
+      "sha256": "e67ce557ba1707a8632e320c59d066f210c865be1e4324e61691efd2ce459a71",
+      "bytes": 3723
+    }
+  ],
+  "self_hash_note": "The manifest cannot contain its own SHA-256 without a self-reference. Its final SHA-256 is returned separately after writing."
+}

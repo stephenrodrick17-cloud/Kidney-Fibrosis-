@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from html import escape
 import json
 import sqlite3
 import uuid
@@ -13,12 +14,13 @@ from typing import Any
 from PIL import Image
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image as RLImage
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from provenance import RESEARCH_DISCLAIMER, ValidationMode, ValueProvenance
+from reporting.safety import redact_rejected_pipeline_payload
 from reporting.visuals import render_summary_panel
 
 
@@ -47,6 +49,7 @@ class ProvenanceLedger:
                     quality_score REAL NOT NULL,
                     reliability_tier TEXT NOT NULL,
                     rejection_recommended INTEGER NOT NULL,
+                    measurement_decision TEXT NOT NULL DEFAULT 'UNAVAILABLE',
                     output_dir TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS denominator_measurements (
@@ -72,8 +75,17 @@ class ProvenanceLedger:
                 );
                 """
             )
+            columns = {
+                row[1] for row in conn.execute("PRAGMA table_info(analysis_runs)").fetchall()
+            }
+            if "measurement_decision" not in columns:
+                conn.execute(
+                    "ALTER TABLE analysis_runs ADD COLUMN measurement_decision "
+                    "TEXT NOT NULL DEFAULT 'UNAVAILABLE'"
+                )
 
     def record_run(self, payload: dict[str, Any], *, output_dir: str) -> str:
+        payload = redact_rejected_pipeline_payload(payload)
         run_id = payload.get("run_id") or uuid.uuid4().hex[:16]
         ts = payload.get("timestamp_utc") or datetime.now(timezone.utc).isoformat()
         ing = payload["ingestion"]
@@ -85,8 +97,8 @@ class ProvenanceLedger:
                 """
                 INSERT OR REPLACE INTO analysis_runs
                 (run_id, timestamp_utc, sample_name, input_sha256, stain_type, validation_mode,
-                 quality_score, reliability_tier, rejection_recommended, output_dir)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 quality_score, reliability_tier, rejection_recommended, measurement_decision, output_dir)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     run_id,
@@ -98,6 +110,7 @@ class ProvenanceLedger:
                     float(qc["image_quality_score"]),
                     rel["tier"],
                     1 if rel["rejection_recommended"] else 0,
+                    rel.get("decision_status", "UNAVAILABLE"),
                     output_dir,
                 ),
             )
@@ -139,6 +152,45 @@ class ProvenanceLedger:
                             row["image_derived_value"],
                         ),
                     )
+            renalguard = payload.get("renalguard")
+            if isinstance(renalguard, dict) and renalguard.get("enabled") is True:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS renalguard_measurement_decisions (
+                        run_id TEXT NOT NULL,
+                        measurement_id TEXT NOT NULL,
+                        decision_state TEXT NOT NULL,
+                        released_value REAL,
+                        unit TEXT NOT NULL,
+                        denominator_identity TEXT NOT NULL,
+                        calibration_status TEXT NOT NULL,
+                        reason_codes_json TEXT NOT NULL,
+                        evidence_json TEXT NOT NULL,
+                        PRIMARY KEY (run_id, measurement_id),
+                        FOREIGN KEY(run_id) REFERENCES analysis_runs(run_id)
+                    )
+                    """
+                )
+                for decision in renalguard["decisions"]:
+                    conn.execute(
+                        """
+                        INSERT OR REPLACE INTO renalguard_measurement_decisions
+                        (run_id, measurement_id, decision_state, released_value, unit,
+                         denominator_identity, calibration_status, reason_codes_json, evidence_json)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            run_id,
+                            decision["measurement_id"],
+                            decision["status"],
+                            decision["value"],
+                            decision["unit"],
+                            decision["denominator_identity"],
+                            decision["calibration_status"],
+                            json.dumps(decision["reason_codes"], sort_keys=True),
+                            json.dumps(decision["evidence"], sort_keys=True, default=str),
+                        ),
+                    )
         return run_id
 
     def fetch_recent_runs(self, limit: int = 25) -> list[dict[str, Any]]:
@@ -157,8 +209,16 @@ def generate_pdf_report(
     pdf_path: Path,
 ) -> Path:
     """Generate structured Sections A-H ReportLab PDF report."""
+    payload = redact_rejected_pipeline_payload(payload)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
+    reliability_cell_style = ParagraphStyle(
+        "ReliabilityComponentCell",
+        parent=styles["BodyText"],
+        fontSize=6.5,
+        leading=7.5,
+        splitLongWords=1,
+    )
     story: list[Any] = []
 
     mode = payload["mode"]
@@ -239,6 +299,7 @@ def generate_pdf_report(
         ["QC Score / Tissue Fraction", f"{qc['image_quality_score']:.1f}/100 ({qc['tissue_fraction']*100:.1f}% foreground)"],
         ["RGB OOD Status", str(qc["rgb_ood_status"])],
         ["Reliability Tier / Rejection", f"{rel['tier']} (reject={rel['rejection_recommended']})"],
+        ["Fibrosis Measurement Decision", str(rel.get("decision_status", "UNAVAILABLE"))],
     ]
     t1 = Table(meta_rows, colWidths=[62 * mm, 112 * mm])
     t1.setStyle(
@@ -253,6 +314,41 @@ def generate_pdf_report(
     )
     story.append(t1)
     story.append(Spacer(1, 4 * mm))
+
+    component_rows = [["Reliability Component", "Status", "Value", "Reason"]]
+    for name, component in (rel.get("components") or {}).items():
+        value_text = json.dumps(component.get("value"), sort_keys=True, default=str)
+        if len(value_text) > 180:
+            value_text = value_text[:177] + "..."
+        reason_text = str(component.get("reason") or "")
+        if len(reason_text) > 280:
+            reason_text = reason_text[:277] + "..."
+        component_rows.append(
+            [
+                Paragraph(escape(str(name)), reliability_cell_style),
+                Paragraph(escape(str(component.get("status", "UNAVAILABLE"))), reliability_cell_style),
+                Paragraph(escape(value_text), reliability_cell_style),
+                Paragraph(escape(reason_text), reliability_cell_style),
+            ]
+        )
+    if len(component_rows) > 1:
+        story.append(Paragraph("Reliability Components", styles["Heading3"]))
+        component_table = Table(component_rows, colWidths=[34 * mm, 24 * mm, 48 * mm, 66 * mm], repeatRows=1)
+        component_table.setStyle(
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#40566d")),
+                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                    ("GRID", (0, 0), (-1, -1), 0.35, colors.grey),
+                    ("FONTSIZE", (0, 0), (-1, -1), 6.5),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ]
+            )
+        )
+        story.append(component_table)
+        for reason in rel.get("reasons") or []:
+            story.append(Paragraph(f"Decision reason: {escape(str(reason))}", styles["BodyText"]))
+        story.append(Spacer(1, 4 * mm))
 
     # Section D visuals
     if panel_image_path and panel_image_path.is_file():
@@ -310,6 +406,42 @@ def generate_pdf_report(
     story.append(t2)
     story.append(Spacer(1, 4 * mm))
 
+    renalguard = payload.get("renalguard")
+    if isinstance(renalguard, dict) and renalguard.get("enabled") is True:
+        story.append(Paragraph("RenalGuard — Measurement-Specific Release Decisions", styles["Heading2"]))
+        decision_rows = [["Measurement", "State", "Released value", "Denominator", "Reason codes"]]
+        for decision in renalguard["decisions"]:
+            value = decision.get("value")
+            value_text = "WITHHELD" if value is None else f"{value} {decision.get('unit', '')}".strip()
+            codes = ", ".join(str(code) for code in decision.get("reason_codes", [])) or "—"
+            decision_rows.append(
+                [
+                    Paragraph(escape(str(decision.get("measurement_id", ""))), reliability_cell_style),
+                    Paragraph(escape(str(decision.get("status", ""))), reliability_cell_style),
+                    Paragraph(escape(value_text), reliability_cell_style),
+                    Paragraph(escape(str(decision.get("denominator_identity", ""))), reliability_cell_style),
+                    Paragraph(escape(codes), reliability_cell_style),
+                ]
+            )
+        decision_table = Table(
+            decision_rows,
+            colWidths=[38 * mm, 24 * mm, 30 * mm, 36 * mm, 46 * mm],
+            repeatRows=1,
+        )
+        decision_table.setStyle(
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#40566d")),
+                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                    ("GRID", (0, 0), (-1, -1), 0.35, colors.grey),
+                    ("FONTSIZE", (0, 0), (-1, -1), 6.5),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ]
+            )
+        )
+        story.append(decision_table)
+        story.append(Spacer(1, 4 * mm))
+
     # Section H Report comparison & molecular
     rep_cmp = payload.get("report_comparison")
     if rep_cmp:
@@ -353,6 +485,7 @@ def export_analysis_outputs(
     ledger_db_path: str | Path | None = None,
 ) -> dict[str, str]:
     """Write PNG summary panel, JSON payload, CSV denominator summary, PDF report, and SQLite row."""
+    payload = redact_rejected_pipeline_payload(payload)
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     mode = ValidationMode(payload["mode"])
@@ -403,8 +536,11 @@ def export_analysis_outputs(
                 "calibration_id",
                 "calibrated_at_utc",
                 "rejection_reasons",
+                "measurement_decision",
+                "reliability_components",
             ]
         )
+        reliability_components = json.dumps(rel.get("components") or {}, sort_keys=True, default=str)
         if meas and "denominators" in meas:
             for dname, d in meas["denominators"].items():
                 writer.writerow(
@@ -434,6 +570,8 @@ def export_analysis_outputs(
                         cal_id_val,
                         cal_at_val,
                         rej_reasons,
+                        rel.get("decision_status", "UNAVAILABLE"),
+                        reliability_components,
                     ]
                 )
         else:
@@ -464,6 +602,8 @@ def export_analysis_outputs(
                     cal_id_val,
                     cal_at_val,
                     rej_reasons,
+                    rel.get("decision_status", "UNAVAILABLE"),
+                    reliability_components,
                 ]
             )
 
@@ -475,6 +615,45 @@ def export_analysis_outputs(
         "csv": str(csv_path),
         "pdf": str(pdf_path),
     }
+    renalguard = payload.get("renalguard")
+    if isinstance(renalguard, dict) and renalguard.get("enabled") is True:
+        decision_csv_path = out / "measurement_decisions.csv"
+        with decision_csv_path.open("w", newline="", encoding="utf-8") as decision_file:
+            writer = csv.writer(decision_file)
+            writer.writerow(
+                [
+                    "run_id",
+                    "measurement_id",
+                    "decision_state",
+                    "released_value",
+                    "unit",
+                    "denominator_identity",
+                    "prerequisites",
+                    "failed_prerequisites",
+                    "reason_codes",
+                    "calibration_status",
+                    "image_reference",
+                    "model_reference",
+                ]
+            )
+            for decision in renalguard["decisions"]:
+                writer.writerow(
+                    [
+                        payload["run_id"],
+                        decision["measurement_id"],
+                        decision["status"],
+                        decision["value"] if decision["value"] is not None else "",
+                        decision["unit"],
+                        decision["denominator_identity"],
+                        json.dumps(decision["prerequisites"], sort_keys=True),
+                        json.dumps(decision["failed_prerequisites"], sort_keys=True),
+                        json.dumps(decision["reason_codes"], sort_keys=True),
+                        decision["calibration_status"],
+                        decision.get("image_reference") or "",
+                        decision.get("model_reference") or "",
+                    ]
+                )
+        exported["decision_csv"] = str(decision_csv_path)
     if ledger_db_path is not None:
         ledger = ProvenanceLedger(ledger_db_path)
         ledger.record_run(payload, output_dir=str(out))

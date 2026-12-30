@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 4 items
+
+V4_Independent_Research/tests/test_anatomy_contracts_and_modules.py::test_tissue_segmentation_module_execution PASSED [ 25%]
+V4_Independent_Research/tests/test_anatomy_contracts_and_modules.py::test_unweighted_compartment_modules_fail_safely PASSED [ 50%]
+V4_Independent_Research/tests/test_anatomy_contracts_and_modules.py::test_compartment_modules_with_reference_masks PASSED [ 75%]
+V4_Independent_Research/tests/test_anatomy_contracts_and_modules.py::test_invalid_input_rejection PASSED [100%]
+
+============================== 4 passed in 0.28s ==============================

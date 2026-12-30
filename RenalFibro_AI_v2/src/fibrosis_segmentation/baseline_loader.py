@@ -83,6 +83,25 @@ def load_verified_baseline_unet(
     return model, actual_sha, threshold, ckpt
 
 
+def load_verified_baseline_unet_with_integrity(
+    *,
+    device: str = "cpu",
+    dropout_p: float = 0.0,
+) -> tuple[UNetBaseline, str, float, Path, str | None]:
+    """Load the configured baseline and return the exact configured digest checked."""
+    model_cfg = yaml.safe_load((CONFIG_DIR / "model_config.yaml").read_text(encoding="utf-8"))
+    raw_expected_sha256 = model_cfg["baseline_checkpoint"].get("expected_sha256")
+    if raw_expected_sha256 is not None and not isinstance(raw_expected_sha256, str):
+        raise TypeError("Configured baseline expected_sha256 must be a string.")
+    expected_sha256 = raw_expected_sha256
+    model, actual_sha, threshold, path = load_verified_baseline_unet(
+        expected_sha256=expected_sha256,
+        device=device,
+        dropout_p=dropout_p,
+    )
+    return model, actual_sha, threshold, path, expected_sha256
+
+
 def load_ensemble_unets(device: str = "cpu") -> list[tuple[UNetBaseline, str, str]]:
     """Load the frozen baseline U-Net plus its two verified Phase-C seed checkpoints."""
     model_cfg = yaml.safe_load((CONFIG_DIR / "model_config.yaml").read_text(encoding="utf-8"))

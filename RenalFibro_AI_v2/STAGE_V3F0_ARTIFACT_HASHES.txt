@@ -1,0 +1,82 @@
+RENALFIBRO-AI v3 — STAGE V3-F0 ARTIFACT & FROZEN CHECKPOINT SHA-256 MANIFEST
+============================================================================
+Audit Date (UTC): 2026-11-19
+Original Run ID:  v3rep_e3919460f4334c (preserved untouched)
+Corrected Run ID: v3rep_791507eff4e740 (report_version=3.0.1-v3f0, revision_of=v3rep_e3919460f4334c)
+SQLite Chain:     VALID (db_chain_valid=True, chain_length=3)
+
+[1] ORIGINAL INPUT IMAGE (UNMODIFIED)
+-------------------------------------
+C:\Users\asus\.gemini\antigravity\brain\fae17a0a-34da-46b6-8c92-0023518cc729\.user_uploaded\media_1795087389635_7e638a91.jpg
+  Bytes:  139775
+  SHA256: ee610e71152eb08854d36140c80805c882847cb3a2311c0c109d38899b1a28c6
+
+[2] ORIGINAL RUN ARTIFACTS (v3rep_e3919460f4334c — PRESERVED UNTOUCHED)
+-----------------------------------------------------------------------
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91\v3_histology_summary_panel.png
+  Bytes:  2524574
+  SHA256: b20ca2a50887ada45e565539cf26f47b342930acb363b7da2bfa466d7092caed
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91\v3_integrated_report.json
+  Bytes:  23072
+  SHA256: 96c3fe3bf70f6368b2961ee6b0bee5228a87c91845b16d526b9d2dfa63090fd5
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91\v3_integrated_report.pdf
+  Bytes:  3939752
+  SHA256: 7385b2a5e0f4a8e6f25beaae9c254fe6d2f89aa633a829057dd0d78713f72ddc
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91\v3_integrated_summary.csv
+  Bytes:  1817
+  SHA256: d50325a06cc808f8fbe63d1927026aa1df7f09ba06f651061c1bda4cbeac6533
+
+[3] CORRECTED REVISION ARTIFACTS (v3rep_791507eff4e740 — version 3.0.1-v3f0)
+----------------------------------------------------------------------------
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91_rev2\v3_histology_summary_panel.png
+  Bytes:  2524574
+  SHA256: b20ca2a50887ada45e565539cf26f47b342930acb363b7da2bfa466d7092caed
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91_rev2\v3_integrated_report.json
+  Bytes:  26138
+  SHA256: dce7c303fb255d3f4b61cf5b2380c01511cedb1c5e468ebe17c421597de7fde4
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91_rev2\v3_integrated_report.pdf
+  Bytes:  3941776
+  SHA256: 0d1b58d734d22be3ed16c6c7a37f2ca83ee9b849320910d67ac00caa210baf2e
+
+D:\patent\RenalFibro_AI_v2\outputs\v3_sample_7e638a91_rev2\v3_integrated_summary.csv
+  Bytes:  3406
+  SHA256: 73eca863f9d47cec7f395fbe3b13d1bf3edf7bfd9a31d474119ae4ad4e40e2e3
+
+[4] FROZEN MODEL CHECKPOINTS & LEGACY BASELINE SCRIPTS (8 / 8 BIT-FOR-BIT MATCH)
+--------------------------------------------------------------------------------
+D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt
+  Bytes:  31058489
+  SHA256: 674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb  [MATCH]
+
+D:\patent\stage2A_audit\PHASEC_UNET_seed_20261122_checkpoint.pt
+  Bytes:  31059865
+  SHA256: df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b  [MATCH]
+
+D:\patent\stage2A_audit\PHASEC_UNET_seed_20261123_checkpoint.pt
+  Bytes:  31059865
+  SHA256: 0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38  [MATCH]
+
+D:\patent\stage1d_freeze\frozen_model_state.pt
+  Bytes:  1057739
+  SHA256: c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53  [MATCH]
+
+D:\patent\stage1_expression\model_cache\checkpoints\resnet50-11ad3fa6.pth
+  Bytes:  102540417
+  SHA256: 11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca  [MATCH]
+
+D:\patent\stage2A_audit\PHASEC_ood_feature_stats.json
+  Bytes:  586
+  SHA256: b4c74547f552ae4356c0d173cb4e1ae9993e2de2b98325de1bd0e5db98b4cc29  [MATCH]
+
+D:\patent\prototype\PROTO_VALIDATE.py
+  Bytes:  10809
+  SHA256: 0690093a6ba110b828f8cbe32c1ab4e92859e52e3dda92bcf876ca9815b95b73  [MATCH]
+
+D:\patent\prototype\PROTO_TESTS.py
+  Bytes:  18935
+  SHA256: 4114a889395674b23dea258f32d05ae0ae234896355e7a334f59973025170d07  [MATCH]

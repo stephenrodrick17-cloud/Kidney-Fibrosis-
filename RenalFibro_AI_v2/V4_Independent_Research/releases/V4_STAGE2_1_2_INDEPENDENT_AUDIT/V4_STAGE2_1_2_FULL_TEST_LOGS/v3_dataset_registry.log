@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 3 items
+
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_dataset_registry_blocks_unresolved_and_detects_leakage PASSED [ 33%]
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_biopsy_report_docx_pdf_extraction_and_denominator_honesty PASSED [ 66%]
+tests/unit/test_dataset_registry_reports_uncertainty_molecular.py::test_uncertainty_rejection_and_molecular_companion_guards PASSED [100%]
+
+============================= 3 passed in 11.26s ==============================

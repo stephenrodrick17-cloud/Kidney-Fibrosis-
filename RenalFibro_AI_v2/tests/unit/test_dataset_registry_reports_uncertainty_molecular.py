@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +21,11 @@ from report_extraction.parser import (
     reconcile_report_with_image,
 )
 from tissue_segmentation.compartments import CompartmentAvailabilityStatus
-from uncertainty.reliability import ReliabilityTier, assess_prediction_reliability
+from uncertainty.reliability import (
+    MeasurementDecisionStatus,
+    ReliabilityTier,
+    assess_prediction_reliability,
+)
 
 
 def test_dataset_registry_blocks_unresolved_and_detects_leakage() -> None:
@@ -109,3 +114,61 @@ def test_uncertainty_rejection_and_molecular_companion_guards(
     assert mol_ok.provenance == ValueProvenance.EXPERIMENTAL
     col1a1 = next(c for c in mol_ok.correlations if c.gene == "COL1A1")
     assert col1a1.spearman_rho_vs_fibrosis is not None and col1a1.spearman_rho_vs_fibrosis > 0.7
+
+
+def test_reliability_never_accepts_without_validation_calibration(
+    synthetic_trichrome_rgb: np.ndarray,
+    encode_rgba_png,
+) -> None:
+    meta = SampleMetadata(stain_type="massons_trichrome", user_mpp_x=4.1, user_mpp_y=4.1)
+    ing = ingest_image(encode_rgba_png(synthetic_trichrome_rgb), metadata=meta, source_name="trichrome.png")
+    qc = evaluate_quality_control(ing, meta)
+    qc = replace(
+        qc,
+        processing_eligibility=ValidationMode.STRICT,
+        image_quality_score=90.0,
+        stain_compatibility_status="COMPATIBLE",
+        calibration_status="VERIFIED",
+        tissue_suitability="SUITABLE",
+        rgb_ood_status="IN_RANGE",
+        refusal_reasons=(),
+        artefact_warnings=(),
+    )
+
+    assessment = assess_prediction_reliability(
+        qc,
+        probability_map=np.full((16, 16), 0.2, dtype=np.float32),
+    )
+
+    assert assessment.decision_status == MeasurementDecisionStatus.QUALIFIED
+    assert assessment.rejection_recommended is False
+    assert assessment.uncertainty_score_0_to_1 is None
+    assert assessment.components["acceptance_policy"].status == "UNAVAILABLE"
+    assert assessment.components["model_training_scale"].status == "UNAVAILABLE"
+    assert any("validation-calibrated" in reason for reason in assessment.reasons)
+
+    ood_assessment = assess_prediction_reliability(
+        replace(qc, rgb_ood_status="UNUSUAL"),
+        probability_map=np.full((16, 16), 0.2, dtype=np.float32),
+    )
+    assert ood_assessment.decision_status == MeasurementDecisionStatus.REJECTED
+
+    invalid_map_assessment = assess_prediction_reliability(
+        qc,
+        probability_map=np.full((16, 16), np.nan, dtype=np.float32),
+    )
+    assert invalid_map_assessment.decision_status == MeasurementDecisionStatus.REJECTED
+
+    invalid_tta_assessment = assess_prediction_reliability(
+        qc,
+        probability_map=np.full((16, 16), 0.2, dtype=np.float32),
+        tta_stats={
+            "mean_std": float("nan"),
+            "mask_iou_stability": 1.2,
+            "std_map": np.zeros((2, 2), dtype=np.float32),
+        },
+    )
+    assert invalid_tta_assessment.decision_status == MeasurementDecisionStatus.QUALIFIED
+    assert invalid_tta_assessment.mean_tta_std is None
+    assert invalid_tta_assessment.uncertainty_heatmap.shape == (16, 16)
+    assert any("TTA mean standard deviation is invalid" in reason for reason in invalid_tta_assessment.reasons)

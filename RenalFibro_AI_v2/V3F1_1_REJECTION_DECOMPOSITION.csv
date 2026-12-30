@@ -1,0 +1,21 @@
+image_id,source_dataset,sample_type,physical_calibration_missing,ood_flag,ai_classical_disagreement,qc_failure,missing_compartment_model,other_rejection_reasons,primary_rejection_reason,secondary_rejection_reasons,eligible_for_pixel_exploratory
+V3F1_USER_001,USER_UPLOAD_SCRATCH,Image-level sample (Unknown identity),True,False,True,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,ALGORITHMIC_DISCORDANCE; COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_USER_002,USER_UPLOAD_SCRATCH,Image-level sample (Unknown identity),True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_USER_003,USER_UPLOAD_SCRATCH,Image-level sample (Unknown identity),True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_USER_004,USER_UPLOAD_SCRATCH,Image-level sample (Unknown identity),True,False,True,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,ALGORITHMIC_DISCORDANCE; COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_001,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_002,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_003,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_004,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_005,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_006,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_007,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_KPMP_008,KPMP_LOCAL_TRI_WSI,Verified patient-level sample,False,True,False,False,True,Unconfirmed Masson's protocol,RGB_OOD_SHIFT,COMPARTMENT_MODEL_UNAVAILABLE,False
+V3F1_RENFAST_001,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_002,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_003,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_004,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_005,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_006,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_007,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True
+V3F1_RENFAST_008,RENFAST_FIBROSIS_V1,Filename-family cluster,True,False,False,False,True,NONE,PHYSICAL_CALIBRATION_MISSING,COMPARTMENT_MODEL_UNAVAILABLE,True

@@ -1,0 +1,17 @@
+{
+  "checkpoint_path": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+  "checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+  "total_parameters": 7760097,
+  "trainable_parameters": 0,
+  "is_strictly_frozen": true,
+  "input_normalization": "tensor / 255.0 (Matches Baseline)",
+  "output_activation": "torch.sigmoid(logits) (Matches Baseline)",
+  "resolution_finding": {
+    "baseline_training_target_mpp": 0.5,
+    "baseline_training_tile_size": 512,
+    "wsi_adapter_extraction_level": 0,
+    "wsi_adapter_native_mpp_observed": 0.2527,
+    "wsi_adapter_tile_size": 1024,
+    "resolution_match_assessment": "MISMATCH_DETECTED: Baseline model was trained at target MPP 0.50 um/px. When running on Level 0 of a 40x WSI (~0.25 um/px), the physical field of view per receptive field is halved unless tiles are extracted at Level 1 (~0.50 um/px) or rescaled prior to inference. The adapter functions mathematically because UNet is fully convolutional, but domain resolution calibration is unmanaged."
+  }
+}

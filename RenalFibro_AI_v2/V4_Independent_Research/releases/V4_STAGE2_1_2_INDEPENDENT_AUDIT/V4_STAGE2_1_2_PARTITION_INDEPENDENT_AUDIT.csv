@@ -1,0 +1,6 @@
+category,pixel_count,percentage_of_field,reported_stage2_1_1,discrepancy,status
+Detected Tissue (T),623432,89.26984054252199,623432,0,PASS
+Luminal Voids / Glass Background,71774,10.27738957111437,71774,0,PASS
+Dark Foreign Artefacts,28,0.004009347507331378,28,0,PASS
+Unclassified Boundary Pixels,3134,0.448760538856305,3134,0,PASS
+TOTAL FIELD (Accounting Sum),698368,100.0,698368,0,PASS

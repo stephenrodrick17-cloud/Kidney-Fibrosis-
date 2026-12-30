@@ -1,0 +1,6 @@
+category,pixel_count,percentage_of_field,definition,priority_order,status
+Detected Tissue (T),623432,89.2698,"Non-void, non-artefact parenchymal/stromal cellular and matrix tissue",3,INCLUDED_IN_TISSUE_DENOMINATOR
+Luminal Void / Glass Background,71774,10.2774,"High luminance (gray>=220 & sat<=25) or achromatic white (R,G,B>=215)",2,EXCLUDED_FROM_TISSUE_DENOMINATOR
+Dark Foreign Artefacts,28,0.004,Extreme dark non-biological markings / edge carbon (gray < 25),1,EXCLUDED_FROM_TISSUE_DENOMINATOR
+Unclassified Boundary Pixels,3134,0.4488,Transition pixels pruned during morphological opening (intermediate luminance),4,EXCLUDED_FROM_TISSUE_DENOMINATOR
+TOTAL FIELD (Accounting Sum),698368,100.0,Strict Mathematical Invariant: Categories exhaust whole image exactly,0,RECONCILED_EXACT

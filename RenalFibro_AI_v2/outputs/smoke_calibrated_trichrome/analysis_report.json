@@ -1,0 +1,388 @@
+{
+  "run_id": "e9b06e7f525c4d92",
+  "timestamp_utc": "2026-11-18T19:02:06.414252+00:00",
+  "disclaimer": "Research-use software. Image-derived measurements are experimental unless validated for the specified tissue, stain, acquisition conditions and reference standard. This system does not replace a qualified renal pathologist or provide an independent clinical diagnosis.",
+  "mode": "EXPLORATORY",
+  "ingestion": {
+    "source_name": "synthetic_trichrome_4_1um.tif",
+    "source_path": "D:\\patent\\RenalFibro_AI_v2\\outputs\\smoke_calibrated_trichrome\\synthetic_trichrome_4_1um.tif",
+    "input_sha256": "daa4b81879f7bf522e1c444cfcca4f7dfdebaaceb3cbeb678aa5205f3446f690",
+    "input_bytes": 786704,
+    "image_format": "TIFF",
+    "original_mode": "RGB",
+    "width": 512,
+    "height": 512,
+    "mpp_x": 4.100000952393748,
+    "mpp_y": 4.100000952393748,
+    "mpp_source": "header_tiff",
+    "scanner_detected": "",
+    "magnification_detected": "",
+    "is_wsi": false,
+    "notes": []
+  },
+  "quality_control": {
+    "image_quality_score": 90.0,
+    "stain_type": "Masson's Trichrome",
+    "stain_compatibility_status": "COMPATIBLE",
+    "collagen_quantification_allowed": true,
+    "unet_baseline_allowed": true,
+    "calibration_status": "VERIFIED",
+    "mpp_x": 4.100000952393748,
+    "mpp_y": 4.100000952393748,
+    "scale_factor_x": 1.0,
+    "scale_factor_y": 1.0,
+    "tissue_suitability": "SUITABLE",
+    "tissue_fraction": 0.732,
+    "blur_laplacian_variance": 779.88,
+    "mean_brightness": 166.49,
+    "contrast_std": 53.52,
+    "mean_saturation": 0.4011,
+    "overexposed_fraction": 0.144,
+    "underexposed_fraction": 0.0,
+    "artefact_fraction": 0.0,
+    "rgb_ood_status": "UNUSUAL",
+    "rgb_ood_z_scores": {
+      "R_mean": 3.2994,
+      "G_mean": 1.6435,
+      "B_mean": 2.3973,
+      "R_sd": 0.1368,
+      "G_sd": -0.2093,
+      "B_sd": -0.7971
+    },
+    "artefact_warnings": [
+      "RGB colour distribution differs >3 SDs from RENFAST training set on ['R_mean']."
+    ],
+    "processing_eligibility": "EXPLORATORY",
+    "refusal_reasons": []
+  },
+  "compartments": {
+    "status": "UNAVAILABLE",
+    "provenance": "UNAVAILABLE",
+    "compartment_pixel_counts": {},
+    "eligible_cortex_available": false,
+    "eligible_interstitium_available": false,
+    "reason": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+  },
+  "fibrosis": {
+    "status": "COMPLETED",
+    "provenance": "AI_ESTIMATE",
+    "checkpoint": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+    "checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "threshold": 0.5,
+    "tile_count": 1,
+    "mean_probability": 0.137407,
+    "notes": "Rescaled from (4.1000, 4.1000) to 4.1 um/px."
+  },
+  "collagen": {
+    "status": "COMPLETED",
+    "provenance": "CLASSICAL_ESTIMATE",
+    "stain_type": "massons_trichrome",
+    "method": "massons_trichrome_ruifrok_od_plus_lab_blueness_otsu",
+    "stained_area_fraction_eligible_tissue": 0.17675414825314767,
+    "classical_area_fraction_eligible_tissue": 0.17801008921871092,
+    "mean_collagen_od_in_positive": 2.8715152740478516,
+    "p90_collagen_od_in_tissue": 2.759110689163208,
+    "od_histogram_bins": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0
+    ],
+    "od_histogram_counts": [
+      146852,
+      10494,
+      631,
+      0,
+      0,
+      24,
+      332,
+      33555
+    ],
+    "notes": "Collagen-associated staining area index computed strictly on eligible non-artefact tissue (Otsu+dominance threshold=0.231). Measures chromophore optical density area, NOT biochemical mass."
+  },
+  "measurements": {
+    "calibration_verified": true,
+    "mpp_x": 4.100000952393748,
+    "mpp_y": 4.100000952393748,
+    "pixel_area_um2": 16.810007809629646,
+    "denominators": {
+      "whole_image": {
+        "denominator_name": "whole_image",
+        "available": true,
+        "denominator_pixels": 262144,
+        "denominator_area_mm2": 4.406642687247554,
+        "fibrosis_positive_pixels": 35728,
+        "fibrosis_area_mm2": 0.6005879590224479,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_whole_image",
+          "value": 13.6292,
+          "unit": "%",
+          "provenance": "AI_ESTIMATE",
+          "source": "module_c_unet",
+          "notes": "Denominator: whole_image"
+        },
+        "collagen_positive_pixels": 33917,
+        "collagen_area_mm2": 0.5701450348792086,
+        "collagen_area_percent": {
+          "name": "collagen_pct_whole_image",
+          "value": 12.9383,
+          "unit": "%",
+          "provenance": "CLASSICAL_ESTIMATE",
+          "source": "module_d_collagen_od",
+          "notes": "Denominator: whole_image"
+        },
+        "notes": "Exact anisotropic physical area computed: True"
+      },
+      "eligible_tissue": {
+        "denominator_name": "eligible_tissue",
+        "available": true,
+        "denominator_pixels": 191888,
+        "denominator_area_mm2": 3.2256387785742135,
+        "fibrosis_positive_pixels": 33981,
+        "fibrosis_area_mm2": 0.571220875379025,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_tissue",
+          "value": 17.7088,
+          "unit": "%",
+          "provenance": "AI_ESTIMATE",
+          "source": "module_c_unet",
+          "notes": "Denominator: eligible_tissue"
+        },
+        "collagen_positive_pixels": 33917,
+        "collagen_area_mm2": 0.5701450348792086,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_tissue",
+          "value": 17.6754,
+          "unit": "%",
+          "provenance": "CLASSICAL_ESTIMATE",
+          "source": "module_d_collagen_od",
+          "notes": "Denominator: eligible_tissue"
+        },
+        "notes": "Exact anisotropic physical area computed: True"
+      },
+      "eligible_cortex": {
+        "denominator_name": "eligible_cortex",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+      },
+      "eligible_interstitium": {
+        "denominator_name": "eligible_interstitium",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+      }
+    },
+    "fibrosis_vs_collagen_agreement": {
+      "available": true,
+      "dice": 0.9989101299007335,
+      "iou": 0.9978226328488201,
+      "disagreement_pp": 0.033352789126990245,
+      "fibrosis_only_fraction_of_tissue": 0.00035958475777536896,
+      "collagen_only_fraction_of_tissue": 2.605686650546152e-05,
+      "disagreement_flagged": false,
+      "notes": "Disagreement 0.03 pp within threshold 15.0 pp."
+    }
+  },
+  "reliability": {
+    "tier": "OUT_OF_DISTRIBUTION",
+    "rejection_recommended": true,
+    "uncertainty_score_0_to_1": 0.0223,
+    "mean_predictive_entropy": 0.0168,
+    "mean_tta_std": 0.0041,
+    "tta_mask_iou_stability": 0.9634,
+    "ensemble_std_mean": null,
+    "reasons": [
+      "RGB distribution OOD relative to RENFAST (z-scores: {'R_mean': 3.2994, 'G_mean': 1.6435, 'B_mean': 2.3973, 'R_sd': 0.1368, 'G_sd': -0.2093, 'B_sd': -0.7971})."
+    ],
+    "notes": "Exploratory prediction reliability assessed; clinical reliability requires multi-centre external validation."
+  },
+  "report_findings": {
+    "source_name": "inline_text",
+    "extraction_method": "inline_text",
+    "extraction_status": "OK",
+    "raw_text_length": 252,
+    "specimen_id": {
+      "field_name": "specimen_id",
+      "value": "SYNTH-DEMO-001",
+      "quote": "Specimen ID: SYNTH-DEMO-001",
+      "start_char": 0,
+      "end_char": 27,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "tissue_type": {
+      "field_name": "tissue_type",
+      "value": "Renal cortex core",
+      "quote": "Tissue Type: Renal cortex core",
+      "start_char": 28,
+      "end_char": 58,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "cortical_involvement": {
+      "field_name": "cortical_involvement",
+      "value": "Tissue Type: Renal cortex core",
+      "quote": "Tissue Type: Renal cortex core",
+      "start_char": 28,
+      "end_char": 58,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "glomerular_findings": {
+      "field_name": "glomerular_findings",
+      "value": null,
+      "quote": null,
+      "start_char": null,
+      "end_char": null,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "tubulointerstitial_findings": {
+      "field_name": "tubulointerstitial_findings",
+      "value": null,
+      "quote": null,
+      "start_char": null,
+      "end_char": null,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "interstitial_fibrosis": {
+      "field_name": "interstitial_fibrosis",
+      "value": "Mild interstitial fibrosis approximately 22%.",
+      "quote": "Interstitial Fibrosis: Mild interstitial fibrosis approximately 22%.",
+      "start_char": 101,
+      "end_char": 169,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "interstitial_fibrosis_pct_reported": {
+      "field_name": "interstitial_fibrosis_pct_reported",
+      "value": 22.0,
+      "quote": "Interstitial Fibrosis: Mild interstitial fibrosis approximately 22%",
+      "start_char": 101,
+      "end_char": 168,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "tubular_atrophy": {
+      "field_name": "tubular_atrophy",
+      "value": null,
+      "quote": null,
+      "start_char": null,
+      "end_char": null,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "vascular_findings": {
+      "field_name": "vascular_findings",
+      "value": null,
+      "quote": null,
+      "start_char": null,
+      "end_char": null,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "stains_performed": {
+      "field_name": "stains_performed",
+      "value": "Masson's trichrome, PAS.",
+      "quote": "Special Stains: Masson's trichrome, PAS.",
+      "start_char": 60,
+      "end_char": 100,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "reported_diagnosis": {
+      "field_name": "reported_diagnosis",
+      "value": "Synthetic test report for pipeline reconciliation demonstration.",
+      "quote": "Final Diagnosis: Synthetic test report for pipeline reconciliation demonstration.",
+      "start_char": 170,
+      "end_char": 251,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "fibrosis_grade_reported": {
+      "field_name": "fibrosis_grade_reported",
+      "value": "Mild",
+      "quote": "Mild interstitial fibrosis",
+      "start_char": 124,
+      "end_char": 150,
+      "provenance": "USER_CLINICAL_REPORT"
+    },
+    "notes": "All extracted fields cite verbatim quotes and character offsets. Unmatched fields remain None (never guessed)."
+  },
+  "report_comparison": {
+    "rows": [
+      {
+        "domain": "Stain Protocol",
+        "image_derived_value": "Masson's Trichrome",
+        "report_stated_value": "Masson's trichrome, PAS.",
+        "status": "AGREE",
+        "evidence_quote": "Special Stains: Masson's trichrome, PAS.",
+        "notes": "Stain name appears among stains listed in biopsy report."
+      },
+      {
+        "domain": "Renal Tissue Compartments (Cortex / Glomeruli / Tubules)",
+        "image_derived_value": "UNAVAILABLE (no validated compartment model)",
+        "report_stated_value": "Renal cortex core",
+        "status": "UNAVAILABLE_IN_AI",
+        "evidence_quote": "Tissue Type: Renal cortex core",
+        "notes": "Compartment breakdown unavailable in AI; report compartment findings are retained verbatim."
+      },
+      {
+        "domain": "Interstitial Fibrosis % (Denominator Caution)",
+        "image_derived_value": "17.71% (eligible_tissue; interstitium UNAVAILABLE)",
+        "report_stated_value": "22.0% (pathologist IFTA / cortical interstitium)",
+        "status": "DENOMINATOR_MISMATCH_EXPLORATORY",
+        "evidence_quote": "Interstitial Fibrosis: Mild interstitial fibrosis approximately 22%",
+        "notes": "DENOMINATOR MISMATCH: AI measured fibrosis over whole eligible tissue, whereas biopsy reports typically evaluate cortical interstitial fibrosis/IFTA. Not directly equivalent."
+      },
+      {
+        "domain": "Clinical Diagnosis & Tubular Atrophy",
+        "image_derived_value": "UNAVAILABLE_IN_AI (research fibrosis segmentation tool does not issue diagnoses)",
+        "report_stated_value": "Synthetic test report for pipeline reconciliation demonstration.",
+        "status": "UNAVAILABLE_IN_AI",
+        "evidence_quote": "Final Diagnosis: Synthetic test report for pipeline reconciliation demonstration.",
+        "notes": "Clinical diagnosis remains strictly the pathologist's domain."
+      }
+    ],
+    "summary_notes": "Report comparison preserves user-reported pathology wording verbatim and explicitly flags unavailable AI denominators rather than fabricating agreement."
+  },
+  "molecular": null
+}

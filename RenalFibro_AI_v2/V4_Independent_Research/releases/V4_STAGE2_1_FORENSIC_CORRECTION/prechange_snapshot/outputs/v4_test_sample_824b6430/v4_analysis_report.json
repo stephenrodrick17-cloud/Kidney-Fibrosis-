@@ -1,0 +1,99 @@
+{
+  "sample_metadata": {
+    "source_image": "media_1795233174672_824b6430.jpg",
+    "dimensions": {
+      "width": 1024,
+      "height": 682,
+      "channels": 3,
+      "total_pixels": 698368
+    },
+    "sha256": "3f2ce0452a51ae3ce010be32264fdc4cd4145f6b72c79fddc34213a93dc52530",
+    "stain_type": "MassonTrichrome",
+    "physical_calibration": {
+      "mpp_x": null,
+      "mpp_y": null,
+      "status": "UNAVAILABLE",
+      "reason": "User uploaded test image contains no physical microns-per-pixel metadata. Physical area (mm2) cannot be computed without verified calibration."
+    }
+  },
+  "v4_anatomical_compartments": {
+    "tissue_segmentation": {
+      "status": "AVAILABLE",
+      "method": "deterministic_hsv_intensity",
+      "tissue_pixels": 698207,
+      "tissue_fraction_image": 0.9997694625183284,
+      "glass_background_pixels": 161,
+      "artefact_pixels": 28
+    },
+    "glomerulus_segmentation": {
+      "status": "UNAVAILABLE",
+      "confidence": "UNASSESSED",
+      "provenance": "UNAVAILABLE",
+      "notes": "glomerulus_segmentation_v4 unavailable: No validated glomerular deep-learning segmentation model or checkpoint weights are currently resident in the workspace. Heuristic generation is prohibited."
+    },
+    "tubule_segmentation": {
+      "status": "UNAVAILABLE",
+      "confidence": "UNASSESSED",
+      "provenance": "UNAVAILABLE",
+      "notes": "tubule_segmentation_v4 unavailable: No validated tubular deep-learning segmentation model or checkpoint weights are currently resident in the workspace. Heuristic generation is prohibited."
+    },
+    "vessel_segmentation": {
+      "status": "UNAVAILABLE",
+      "confidence": "UNASSESSED",
+      "provenance": "UNAVAILABLE",
+      "notes": "vessel_segmentation_v4 unavailable: No validated vascular deep-learning segmentation model or checkpoint weights are currently resident in the workspace. Heuristic generation is prohibited."
+    },
+    "cortex_medulla_segmentation": {
+      "status": "UNAVAILABLE",
+      "confidence": "UNASSESSED",
+      "provenance": "UNAVAILABLE",
+      "notes": "cortex_medulla_segmentation_v4 unavailable: Cortex vs. Medulla segmentation is currently EXPERIMENTAL and UNAVAILABLE. Requires low-magnification macroscopic panoramic annotations not resident in the repository."
+    },
+    "interstitium_segmentation": {
+      "status": "UNAVAILABLE",
+      "confidence": "UNASSESSED",
+      "provenance": "UNAVAILABLE",
+      "notes": "interstitium_segmentation_v4 unavailable: Cannot construct candidate interstitium: at least one verified compartment mask (glomeruli, tubules, or vessels) is required to perform structural exclusion."
+    }
+  },
+  "classical_collagen_quantification": {
+    "status": "COMPLETED",
+    "method": "massons_trichrome_ruifrok_od_plus_lab_blueness_otsu",
+    "stained_area_pixels": 181349,
+    "stained_area_fraction_eligible_tissue": 0.25973529340152707,
+    "stained_area_fraction_image": 0.25967541468108507,
+    "mean_collagen_od_in_positive": 0.011698145419359207,
+    "p90_collagen_od_in_tissue": 0.0,
+    "max_collagen_od_in_tissue": 2.475597858428955,
+    "od_measurement_policy": "standard_4_0"
+  },
+  "frozen_baseline_unet_fibrosis": {
+    "status": "COMPLETED_UNBOUNDED_PROBABILITY",
+    "checkpoint_path": "checkpoint_best.pt",
+    "checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "decision_threshold": 0.5,
+    "fibrosis_pixels": 155038,
+    "fibrosis_area_fraction_eligible_tissue": 0.22205162652336627,
+    "fibrosis_area_fraction_image": 0.22200043530058652,
+    "mean_probability_in_tissue": 0.22275203466415405,
+    "p90_probability_in_tissue": 0.9929506778717041
+  },
+  "cross_method_concordance": {
+    "dice_similarity_coefficient": 0.8247167696730254,
+    "intersection_over_union": 0.7017174655368661,
+    "consensus_fibrosis_pixels": 138712,
+    "consensus_fibrosis_pct_tissue": 19.866887613558728,
+    "ai_only_pixels": 16326,
+    "ai_only_pct_tissue": 2.3382750387778986,
+    "collagen_only_pixels": 42637,
+    "collagen_only_pct_tissue": 6.106641726593976,
+    "consensus_negative_pixels": 500532,
+    "consensus_negative_pct_tissue": 71.6881956210694,
+    "absolute_difference_percentage_points": 3.76836668781608
+  },
+  "scientific_governance": {
+    "validation_mode": "RESEARCH_USE_ONLY",
+    "clinical_use_statement": "STRICTLY NON-DIAGNOSTIC. FOR COMPUTATIONAL RESEARCH INVESTIGATION ONLY.",
+    "anatomical_weight_statement": "Anatomical deep-learning weights for glomeruli, tubules, vessels, and cortex/medulla are not yet trained or released. Evaluated fail-safe without hallucination."
+  }
+}

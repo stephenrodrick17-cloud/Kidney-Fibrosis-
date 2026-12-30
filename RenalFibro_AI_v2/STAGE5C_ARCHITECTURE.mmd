@@ -1,0 +1,31 @@
+flowchart TD
+    subgraph Training["Frozen baseline training provenance (historical)"]
+        A["RENFAST PNG patch + supplied binary mask"]
+        A --> B["RGB conversion; float / 255; 512x512 input"]
+        B --> C["Flips and 90-degree rotations"]
+        C --> D["Four-level 2D U-Net; BCE + soft Dice"]
+        D --> E["Frozen checkpoint; threshold 0.5"]
+        F["Physical MPP/source-slide metadata unavailable"] -.-> D
+    end
+
+    subgraph Inference["RenalFibro-AI Stage 5B software path"]
+        G["Image / WSI + optional metadata"]
+        G --> H["Ingestion, pyramid/MPP handling, tiling"]
+        H --> I["Stain, tissue, quality, scale and OOD checks"]
+        I -->|ineligible| R["REJECTED; suppress quantitative value"]
+        I -->|eligible| J["Frozen baseline U-Net segmentation"]
+        I -->|eligible stain| K["Separate collagen-associated colour/OD estimate"]
+        J --> L["Tissue/artefact masks and named denominators"]
+        K --> L
+        L --> M["Entropy, TTA/ensemble and integrity indicators"]
+        M --> N{"Reliability decision"}
+        N -->|REJECTED| R
+        N -->|QUALIFIED| Q["Research result with component limitations"]
+        N -->|ACCEPTED| X["Disabled pending scientific calibration"]
+        R --> O["JSON / CSV / PDF / database reporting"]
+        Q --> O
+        X --> O
+    end
+
+    E -. "same frozen weights; training physical scale unverified" .-> J
+    P["Stage 5C data/rights gate: unresolved"] -. "blocks new benchmark, training and calibration" .-> G

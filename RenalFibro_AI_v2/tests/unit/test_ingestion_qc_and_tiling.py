@@ -113,3 +113,15 @@ def test_empty_overexposed_and_corrupt_inputs(tmp_path: Path, encode_rgba_png) -
     qc_white = evaluate_quality_control(ing_white, meta, allow_scratch_mode=False)
     assert qc_white.tissue_suitability == "LOW_TISSUE"
     assert qc_white.processing_eligibility == ValidationMode.REFUSED
+
+
+def test_overbright_tissue_is_explicitly_flagged(encode_rgba_png) -> None:
+    image = np.full((256, 256, 3), 255, dtype=np.uint8)
+    image[20:236, 20:236] = 240
+    metadata = SampleMetadata(stain_type="massons_trichrome", user_mpp_x=4.1, user_mpp_y=4.1)
+    ingested = ingest_image(encode_rgba_png(image), metadata=metadata, source_name="overbright.png")
+
+    qc = evaluate_quality_control(ingested, metadata)
+
+    assert qc.mean_brightness > 242.0
+    assert any("bright" in warning.lower() for warning in qc.artefact_warnings)

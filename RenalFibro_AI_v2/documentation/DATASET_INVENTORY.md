@@ -1,0 +1,22 @@
+# RenalFibro-AI v2 — Master Dataset Inventory
+
+**Date:** 2026-11-19  
+**Reference Inventory:** Cross-checked directly against `D:\patent\DATA_INVENTORY.md` and local file/OpenSlide headers.  
+**Rule:** Never assume KPMP `TRI` or Visium images are Masson's Trichrome; never invent missing pixel spacing (`µm/px`).
+
+---
+
+## 1. Local Dataset Summary
+
+| ID | Dataset / Source | Format | Stain (Verified Status) | Count & Dimensions | Physical MPP (`µm/px`) | Identifiers | Annotations | Licence / Terms | Eligibility |
+|---|---|---|---|---|---|---|---|---|---|
+| `DS01` | **RENFAST Fibrosis** (`m2t49zf6xr-1.zip`, DOI `10.17632/m2t49zf6xr.1` v1) | `PNG` RGB + `TIF` masks | Trichrome reported (`TRIC`); exact protocol unspecified | `300` unique (`105/18/50` active + `127` overlap excl. + `250` dups); `512×512` | **Missing** (`4.1` assumed) | Filename families (`17` total); **no verified patient/slide IDs** | Dataset `MANUAL_FIBROSIS` `{0,255}` (`20.28%–63.14%`; `0` in `0–15%`) | **UNRESOLVED** (blank licence field) | **D** (Blocked permission; historical baseline only) |
+| `DS02` | **RENFAST Vessel** (`m2t49zf6xr-1.zip`) | `PNG` + `TIF` | PAS reported | `350` unique (`300/50`); `512×512` | Missing | Filename families | Dataset `MANUAL` vessel masks | **UNRESOLVED** | **F** (Not interstitial fibrosis) |
+| `DS03` | **KPMP Local `_TRI_` WSIs** | `SVS` (Aperio `40×`, `SS7032`/`SS12093`/`SS12092`) | Catalog `TRI stain` only (**Masson's NOT confirmed**) | `34` slides; `25,908×26,182` to `195,312×65,821` | **Verified** `0.2527–0.262968` | **`29` participants**, `34` `S-*` slide IDs | **0 expert fibrosis masks** (`40` Phase B blank; `20` Phase B2 pending) | **UNRESOLVED** (`Access=open`) | **E / D** (Blocked annotations & terms; **B** exploratory visual) |
+| `DS04` | **KPMP Local `_PAS_` WSIs + Seg Packages** | `SVS` + `OME-TIFF`/`XML` | **PAS** (NOT Masson's) | `16` files (`15` unique slides); `11` OME packages | **Verified** `0.2527–0.262968` | **`14` participants** | Automated DL compartment masks (`IFTA` v1/v2 conflict; not aligned to `_TRI_`) | **UNRESOLVED** (`Access=open`) | **F** for trichrome fibrosis (**D** blocked; auxiliary compartment structure study only) |
+| `DS05` | **KPMP Local `_HE_` & `_TOL_` WSIs** | `SVS` (Aperio `40×`) | `H&E` (`6`), `TOL` (`2`) | `8` slides; `42,962×75,146` to `107,621×34,192` | **Verified** `0.2527–0.262761` | `5` (`HE`) + `1` (`TOL`) participants | None | **UNRESOLVED** | **F** (Unsuitable stain & no labels) |
+| `DS06` | **KPMP Visium Spatial Images & Counts** | `PNG` (`41`) + `TIFF` (`1`) + `.h5`/`.mtx` | Unspecified (`hue 14–177`; `36/41` `UNUSUAL` RGB) | `41` `hires` (`1920–2000 × 1853–2000`) + `21,556×20,715` TIF | Derived `3.310–3.627` (`hires`); `None` (fullres TIF) | **`40` participants** (`28` Stage 1 + `12` Stage 1d) | `FA_MASK_*.npz` computational only; Visium RNA counts (`164-10`, `164-22` ref candidates unverified) | **UNRESOLVED** (`16` Stage 1d `CC BY 4.0`; `8` no DOI) | **B** (Exploratory only; **D/E/F** for validation) |
+| `DS07` | **KPMP Multimodal (`AF_SHG`, `IF`, `Keyence`, `16410`, `16420`, `working\`)** | `TIFF` (`uint16`/`uint8`), `OME-TIFF`, `ZIP`, `.crdownload` | `AF/SHG`, `3D 8-ch IF`, `IMC`, `CODEX`, QC | `3` root TIFFs + `26` QC files + `12` `16410/16420` items | `unit=1` / `None` | `27-10217`, `29-10016`, `29-10408`, `Sample95`, `25-0277` | VTEA/SHG QC only; `.crdownload` incomplete | **UNRESOLVED / UNKNOWN** | **F** (Incompatible modalities / incomplete provenance) |
+| `DS08` | **GEO `GSE333529`** | `TAR` + `TIFF` | Lupus nephritis Visium (`H&E`-like) | `4` samples (`1,589–2,000` px) | `P1` `unit=3` (cm) + scalefactors | `P1`–`P4` (`3,454` spots) | Spatial gene counts (`18,085` genes); `0` fibrosis masks | Public GEO demo (commercial terms unaudited) | **F** (No fibrosis masks) |
+| `DS09` | **Remote KPMP Catalog Metadata** (`atlas_repository_filelist-20261105.csv`) | `CSV` metadata only | `TRI` (`1,315`), `H&E` (`590`), `PAS` (`568`), `SIL` (`549`), `TOL` (`385`) | `0` local pixel files | `0` remote MPP values | `666` open `TRI` participants (`21` Healthy Ref candidates) | Descriptor workbook not downloaded | **UNRESOLVED** | **D / E** (Future pool only) |
+| `DS10` | **User-Uploaded Scratch JPEGs** (`.user_uploaded\`) | `JPEG` (`RGB`) | `1` multi-panel H&E/PAS; `2` single-field trichrome-like | `500×613`, `1024×832`, `1024×575` | **Missing** (`EXIF: None`) | None | None | User upload | **B** (`SCRATCH_VISUALIZATION` for single-field; **F** for composite & validation) |

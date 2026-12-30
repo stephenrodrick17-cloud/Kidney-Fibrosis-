@@ -1,0 +1,20 @@
+module_path,stage,capability,readiness_state,automated_tests_passing,notes
+src/ingestion/calibration.py,V3-A,Physical calibration (OME-XML / TIFF / Stage Micrometer / User MPP),IMPLEMENTED AND TESTED,True,Verified on synthetic slides; real commercial scanner metrology pending
+src/ingestion/loader.py,V3-A,Standard image & OpenSlide/TIFF WSI ingestion + tile generator,IMPLEMENTED AND TESTED,True,NDPI/MRXS/SCN/BIF registered but unverified on real scanner files
+src/data_model/schema.py,V3-A,Pseudonymous 15-entity schema + PII & explicit sample-pairing guards,IMPLEMENTED AND TESTED,True,Rejects direct PHI/PII and filename-only pairing
+src/data_model/database.py,V3-A,Unified 15-table relational SQLite database + local hash chain,IMPLEMENTED AND TESTED,True,Local tamper detection verified; external immutability requires off-host anchoring
+src/quality_control/qc_engine.py,V3-A,15-check QC & streaming TiledQcAccumulator,IMPLEMENTED AND TESTED,True,O(1)-tile RAM streaming QC verified identical to list QC
+src/measurement/engine.py,V3-A,Multi-denominator physical area engine (px/um2/mm2/uncertainty + medulla/structures),IMPLEMENTED AND TESTED,True,Strictly returns UNAVAILABLE when calibration or compartment masks are absent
+src/annotation/models.py,V3-B,10-class hierarchical renal annotation taxonomy,IMPLEMENTED AND TESTED,True,Separates macro-anatomical/micro-anatomical/pathological overlapping layers
+src/annotation/io.py,V3-B,CoordinateSpace-aware polygon/multipolygon & hierarchical multi-layer rasterizer,IMPLEMENTED AND TESTED,True,Preserves overlapping biological masks without invalid mutual exclusion
+src/annotation/workflow.py,V3-B,Blinded 2-pathologist workflow + conflict-free adjudicator access,IMPLEMENTED AND TESTED,True,Blocks cross-rater leakage and self-adjudication
+src/tissue_segmentation/compartments.py,V3-B,Compartment inference gate + streaming tiled compartment wrapper,IMPLEMENTED AND TESTED,True,Returns UNAVAILABLE until validated Stage V3-F weights or reference masks supplied
+src/tissue_segmentation/trainer.py,V3-B,4 GB VRAM-safe permission-gated multi-class/multi-label trainer,IMPLEMENTED AND TESTED,True,Supports UNet/AttentionUNet/UNet++/DeepLabV3/MONAI UNet; synthetic smoke only
+src/molecular_integration/ingestion.py,V3-C,Bulk RNA-seq CSV/TSV/AnnData & 10x Visium h5/mtx loaders,IMPLEMENTED AND TESTED,True,Strictly preserves RAW_COUNTS/TPM/FPKM/LOG_NORMALIZED scale metadata
+src/molecular_integration/preprocessing.py,V3-C,Ensembl->HGNC mapping / QC / scale-aware norm / batch checks / BH-FDR DE,IMPLEMENTED AND TESTED,True,Configurable 8-gene candidate fibrosis panel in config/molecular_panel.yaml
+src/molecular_integration/spatial.py,V3-C,Spatial coordinate mapping & regional expression summaries,IMPLEMENTED AND TESTED,True,Enforces multi-cellular spot disclaimer & UNAVAILABLE region without masks
+src/molecular_integration/association.py,V3-C,Patient-level & spatial-block histology-molecular association + shuffle control,IMPLEMENTED BUT NOT BIOLOGICALLY VALIDATED,True,Prevents tile-as-patient inflation; real multi-patient cohort validation pending
+src/molecular_integration/multimodal_disabled.py,V3-G,Image-to-gene multimodal prediction stub (quarantined),BLOCKED,True,Permanently disabled until >=150-300 cleared paired patients & Stage V3-G approval
+src/application/v3_orchestrator.py,V3-D,Modality-independent 4-mode integrated orchestrator,IMPLEMENTED AND TESTED,True,Supports HISTOLOGY_ONLY / MOLECULAR_ONLY / UNPAIRED / FULL_INTEGRATED
+src/reporting/v3_integrated_report.py,V3-D,Synchronized 8-section PDF/JSON/CSV/SQLite research report exporter,IMPLEMENTED AND TESTED,True,Exact numeric & provenance parity; never replaces UNAVAILABLE with 0
+src/application/streamlit_app.py,V3-D,10-page RenalFibro-AI v3 Streamlit research workbench,IMPLEMENTED AND TESTED,True,Displays explicit 4-state badges; syntax/compile verified

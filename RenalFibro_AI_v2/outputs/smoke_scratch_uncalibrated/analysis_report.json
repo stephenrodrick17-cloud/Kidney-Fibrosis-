@@ -1,0 +1,113 @@
+{
+  "run_id": "0c94711b8fb6404e",
+  "timestamp_utc": "2026-11-18T19:02:11.997498+00:00",
+  "disclaimer": "Research-use software. Image-derived measurements are experimental unless validated for the specified tissue, stain, acquisition conditions and reference standard. This system does not replace a qualified renal pathologist or provide an independent clinical diagnosis.",
+  "mode": "SCRATCH_VISUALIZATION",
+  "ingestion": {
+    "source_name": "uncalibrated_rgba.png",
+    "source_path": null,
+    "input_sha256": "3128774a9dc4b4a1b8ccb45cb197116a315ff5b6edeb859901f623b0640ce875",
+    "input_bytes": 565241,
+    "image_format": "PNG",
+    "original_mode": "RGBA",
+    "width": 512,
+    "height": 512,
+    "mpp_x": null,
+    "mpp_y": null,
+    "mpp_source": "UNAVAILABLE",
+    "scanner_detected": "",
+    "magnification_detected": "",
+    "is_wsi": false,
+    "notes": [
+      "RGBA alpha-composited onto white background."
+    ]
+  },
+  "quality_control": {
+    "image_quality_score": 55.0,
+    "stain_type": "Unknown / Unverified Stain",
+    "stain_compatibility_status": "UNSUPPORTED_STAIN",
+    "collagen_quantification_allowed": false,
+    "unet_baseline_allowed": false,
+    "calibration_status": "UNAVAILABLE",
+    "mpp_x": null,
+    "mpp_y": null,
+    "scale_factor_x": null,
+    "scale_factor_y": null,
+    "tissue_suitability": "SUITABLE",
+    "tissue_fraction": 0.732,
+    "blur_laplacian_variance": 779.88,
+    "mean_brightness": 166.49,
+    "contrast_std": 53.52,
+    "mean_saturation": 0.4011,
+    "overexposed_fraction": 0.144,
+    "underexposed_fraction": 0.0,
+    "artefact_fraction": 0.0,
+    "rgb_ood_status": "UNUSUAL",
+    "rgb_ood_z_scores": {
+      "R_mean": 3.2994,
+      "G_mean": 1.6435,
+      "B_mean": 2.3973,
+      "R_sd": 0.1368,
+      "G_sd": -0.2093,
+      "B_sd": -0.7971
+    },
+    "artefact_warnings": [
+      "Input mode was 'RGBA', converted to RGB.",
+      "Stain is unknown/unverified; quantitative collagen measurement disabled.",
+      "RGB colour distribution differs >3 SDs from RENFAST training set on ['R_mean']."
+    ],
+    "processing_eligibility": "SCRATCH_VISUALIZATION",
+    "refusal_reasons": [
+      "Physical pixel spacing (um/px) is missing; uncalibrated images cannot produce physical areas."
+    ]
+  },
+  "compartments": {
+    "status": "UNAVAILABLE",
+    "provenance": "UNAVAILABLE",
+    "compartment_pixel_counts": {},
+    "eligible_cortex_available": false,
+    "eligible_interstitium_available": false,
+    "reason": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+  },
+  "fibrosis": {
+    "status": "SCRATCH_UNCALIBRATED",
+    "provenance": "SCRATCH_UNCALIBRATED",
+    "checkpoint": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+    "checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "threshold": 0.5,
+    "tile_count": 1,
+    "mean_probability": 0.137407,
+    "notes": "UNSCALED / NO PHYSICAL MPP APPLIED (scratch or pre-scaled patch)."
+  },
+  "collagen": {
+    "status": "EXPLORATORY_PROXY_ONLY",
+    "provenance": "SCRATCH_UNCALIBRATED",
+    "stain_type": "unknown",
+    "method": "rgb_blue_minus_red_proxy_unvalidated",
+    "stained_area_fraction_eligible_tissue": 0.17801008921871092,
+    "classical_area_fraction_eligible_tissue": 0.17801008921871092,
+    "mean_collagen_od_in_positive": null,
+    "p90_collagen_od_in_tissue": null,
+    "od_histogram_bins": [],
+    "od_histogram_counts": [],
+    "notes": "UNVALIDATED EXPLORATORY COLOUR PROXY on unconfirmed/unsupported stain. Do NOT interpret as Masson's Trichrome collagen fibrosis."
+  },
+  "measurements": null,
+  "reliability": {
+    "tier": "OUT_OF_DISTRIBUTION",
+    "rejection_recommended": true,
+    "uncertainty_score_0_to_1": 0.0168,
+    "mean_predictive_entropy": 0.0168,
+    "mean_tta_std": null,
+    "tta_mask_iou_stability": null,
+    "ensemble_std_mean": null,
+    "reasons": [
+      "Unverified/out-of-range calibration (UNAVAILABLE).",
+      "RGB distribution OOD relative to RENFAST (z-scores: {'R_mean': 3.2994, 'G_mean': 1.6435, 'B_mean': 2.3973, 'R_sd': 0.1368, 'G_sd': -0.2093, 'B_sd': -0.7971})."
+    ],
+    "notes": "Exploratory prediction reliability assessed; clinical reliability requires multi-centre external validation."
+  },
+  "report_findings": null,
+  "report_comparison": null,
+  "molecular": null
+}

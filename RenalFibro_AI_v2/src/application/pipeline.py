@@ -16,6 +16,7 @@ import torch
 from collagen_quantification.quantifier import quantify_collagen_staining
 from fibrosis_segmentation.baseline_loader import (
     load_verified_baseline_unet,
+    load_verified_baseline_unet_with_integrity,
     predict_probability_map,
 )
 from ingestion.calibration import get_software_provenance
@@ -36,6 +37,13 @@ from molecular_integration.matcher import analyze_matched_molecular_data
 from preprocessing.stain_deconv import compute_tissue_and_artefact_masks
 from preprocessing.tiling import verify_no_double_rescaling
 from provenance import RESEARCH_DISCLAIMER, ValidationMode, ValueProvenance
+from renalguard.adapter import (
+    build_measurement_evidence,
+    decision_payload as renalguard_decision_payload,
+    evaluate_pipeline_measurements,
+    sanitize_measurement_report,
+)
+from renalguard.policy import MeasurementKind
 from quality_control.qc_engine import (
     QualityControlReport,
     TiledQcAccumulator,
@@ -47,9 +55,11 @@ from report_extraction.parser import (
     parse_biopsy_report_text,
     reconcile_report_with_image,
 )
+from reporting.safety import redact_rejected_pipeline_payload
 from tissue_segmentation.compartments import segment_compartments
 from uncertainty.reliability import (
     _binary_entropy,
+    MeasurementDecisionStatus,
     assess_prediction_reliability,
     compute_ensemble_uncertainty,
     compute_tta_uncertainty,
@@ -125,6 +135,7 @@ def _run_wsi_tiled_branch(
     molecular_df: Any,
     molecular_sample_id: str | None,
     device: str,
+    enable_renalguard: bool,
     max_canvas_pixels: int = 16_000_000,
 ) -> AnalysisPipelineResult:
     """Bounded-memory streaming WSI tiled pipeline (O(1) tile RAM; no full-slide tile list)."""
@@ -222,12 +233,29 @@ def _run_wsi_tiled_branch(
     used_thresh = 0.5
     used_sha = "none"
     used_ckpt = "none"
+    checkpoint_integrity_verified = False
+    expected_checkpoint_sha256: str | None = None
     run_unet = mode != ValidationMode.REFUSED and (
         qc.unet_baseline_allowed or (mode == ValidationMode.SCRATCH_VISUALIZATION and allow_scratch_mode)
     )
     if run_unet:
         if fibrosis_model is None:
-            used_model, used_sha, used_thresh, ckpt_path = load_verified_baseline_unet(device=device)
+            if enable_renalguard:
+                (
+                    used_model,
+                    used_sha,
+                    used_thresh,
+                    ckpt_path,
+                    expected_checkpoint_sha256,
+                ) = load_verified_baseline_unet_with_integrity(device=device)
+                checkpoint_integrity_verified = (
+                    isinstance(expected_checkpoint_sha256, str)
+                    and len(expected_checkpoint_sha256) == 64
+                    and expected_checkpoint_sha256.lower() == used_sha.lower()
+                    and all(character in "0123456789abcdef" for character in expected_checkpoint_sha256.lower())
+                )
+            else:
+                used_model, used_sha, used_thresh, ckpt_path = load_verified_baseline_unet(device=device)
             used_ckpt = str(ckpt_path)
         else:
             used_model = fibrosis_model
@@ -375,9 +403,22 @@ def _run_wsi_tiled_branch(
         qc,
         probability_map=fib_prob_canvas,
         agreement=measurements.fibrosis_vs_collagen_agreement if measurements else None,
+        denominator_measurement=(
+            measurements.denominators.get("eligible_tissue") if measurements else None
+        ),
         mean_entropy_override=mean_ent_stream,
         probability_produced=run_unet,
     )
+    if reliability.decision_status == MeasurementDecisionStatus.REJECTED and not enable_renalguard:
+        measurements = None
+        tile_manifest = [
+            {
+                key: value
+                for key, value in tile.items()
+                if key not in {"eligible_tissue_pixels", "fibrosis_pixels", "collagen_pixels"}
+            }
+            for tile in tile_manifest
+        ]
 
     fib_meta = {
         "status": (
@@ -406,6 +447,9 @@ def _run_wsi_tiled_branch(
             f"({tile_mpp_x}, {tile_mpp_y}) -> target 4.1 um/px (full_canvas={can_build_full_canvas})."
         ),
     }
+    if enable_renalguard:
+        fib_meta["integrity_verified"] = checkpoint_integrity_verified
+        fib_meta["expected_checkpoint_sha256"] = expected_checkpoint_sha256
 
     col_summary = (
         {
@@ -423,6 +467,37 @@ def _run_wsi_tiled_branch(
         if col_ran_any
         else {"status": "NOT_RUN_OR_REFUSED", "stain_type": qc.stain_type}
     )
+
+    renalguard_payload = None
+    decisions = ()
+    if enable_renalguard:
+        evidence = build_measurement_evidence(
+            measurements=measurements,
+            ingestion=ingested.to_metadata_dict(),
+            quality_control=qc.to_dict(),
+            compartments=compartments.to_summary_dict(),
+            fibrosis=fib_meta,
+            collagen=col_summary,
+            reliability_status=reliability.decision_status,
+            tissue_mask_available=mode != ValidationMode.REFUSED and n_tiles_pass2 > 0,
+        )
+        decisions = evaluate_pipeline_measurements(measurements, evidence)
+        renalguard_payload = renalguard_decision_payload(decisions)
+        measurements = sanitize_measurement_report(measurements, decisions)
+        if any(
+            item.measurement is MeasurementKind.FIBROSIS_TISSUE_PERCENT
+            and item.status.value == "SUPPRESSED"
+            for item in decisions
+        ):
+            fib_prob_canvas = None
+            fib_mask_canvas = None
+        if any(
+            item.measurement is MeasurementKind.COLLAGEN_TISSUE_PERCENT
+            and item.status.value == "SUPPRESSED"
+            for item in decisions
+        ):
+            col_mask_canvas = None
+            col_int_canvas = None
 
     report_findings_dict = None
     report_cmp_dict = None
@@ -494,6 +569,9 @@ def _run_wsi_tiled_branch(
         "report_comparison": report_cmp_dict,
         "molecular": molecular_dict,
     }
+    if renalguard_payload is not None:
+        payload["renalguard"] = renalguard_payload
+    payload = redact_rejected_pipeline_payload(payload)
     return AnalysisPipelineResult(
         run_id=run_id,
         timestamp_utc=timestamp_utc,
@@ -505,7 +583,16 @@ def _run_wsi_tiled_branch(
         fibrosis_mask=fib_mask_canvas,
         collagen_mask=col_mask_canvas,
         collagen_intensity_map=col_int_canvas,
-        uncertainty_heatmap=reliability.uncertainty_heatmap,
+        uncertainty_heatmap=(
+            None
+            if enable_renalguard
+            and any(
+                item.measurement is MeasurementKind.FIBROSIS_TISSUE_PERCENT
+                and item.status.value == "SUPPRESSED"
+                for item in decisions
+            )
+            else reliability.uncertainty_heatmap
+        ),
         qc=qc,
         measurements=measurements,
     )
@@ -533,6 +620,7 @@ def run_analysis_pipeline(
     biopsy_report_path: str | Path | None = None,
     molecular_df: pd.DataFrame | None = None,
     molecular_sample_id: str | None = None,
+    enable_renalguard: bool = False,
     device: str = "cpu",
 ) -> AnalysisPipelineResult:
     """Execute ingestion, QC/stain gating, compartments, fibrosis, collagen, measurements, uncertainty & reconciliation."""
@@ -563,6 +651,7 @@ def run_analysis_pipeline(
             molecular_df=molecular_df,
             molecular_sample_id=molecular_sample_id,
             device=device,
+            enable_renalguard=enable_renalguard,
             max_canvas_pixels=max_canvas_pixels,
         )
 
@@ -616,12 +705,32 @@ def run_analysis_pipeline(
     tta_stats: dict[str, Any] | None = None
     ens_stats: dict[str, Any] | None = None
     measurements: QuantitativeMeasurementReport | None = None
+    checkpoint_integrity_verified = False
+    expected_checkpoint_sha256: str | None = None
 
     if mode != ValidationMode.REFUSED:
         # Determine whether to run U-Net
         run_unet = qc.unet_baseline_allowed or (mode == ValidationMode.SCRATCH_VISUALIZATION and allow_scratch_mode)
         if run_unet:
-            if fibrosis_model is None:
+            if fibrosis_model is None and enable_renalguard:
+                (
+                    loaded_model,
+                    ckpt_sha,
+                    ckpt_thresh,
+                    ckpt_path,
+                    expected_checkpoint_sha256,
+                ) = load_verified_baseline_unet_with_integrity(device=device)
+                checkpoint_integrity_verified = (
+                    isinstance(expected_checkpoint_sha256, str)
+                    and len(expected_checkpoint_sha256) == 64
+                    and expected_checkpoint_sha256.lower() == ckpt_sha.lower()
+                    and all(character in "0123456789abcdef" for character in expected_checkpoint_sha256.lower())
+                )
+                used_model = loaded_model
+                used_thresh = ckpt_thresh
+                used_sha = ckpt_sha
+                used_ckpt = str(ckpt_path)
+            elif fibrosis_model is None:
                 loaded_model, ckpt_sha, ckpt_thresh, ckpt_path = load_verified_baseline_unet(device=device)
                 used_model = loaded_model
                 used_thresh = ckpt_thresh
@@ -751,9 +860,52 @@ def run_analysis_pipeline(
         qc,
         probability_map=fib_prob,
         agreement=measurements.fibrosis_vs_collagen_agreement if measurements else None,
+        denominator_measurement=(
+            measurements.denominators.get("eligible_tissue") if measurements else None
+        ),
         tta_stats=tta_stats,
         ensemble_stats=ens_stats,
     )
+    if reliability.decision_status == MeasurementDecisionStatus.REJECTED and not enable_renalguard:
+        measurements = None
+
+    decisions = ()
+    if enable_renalguard:
+        fib_meta["integrity_verified"] = checkpoint_integrity_verified
+        fib_meta["expected_checkpoint_sha256"] = expected_checkpoint_sha256
+        evidence = build_measurement_evidence(
+            measurements=measurements,
+            ingestion=ingested.to_metadata_dict(),
+            quality_control=qc.to_dict(),
+            compartments=compartments.to_summary_dict(),
+            fibrosis=fib_meta,
+            collagen=col_summary,
+            reliability_status=reliability.decision_status,
+            tissue_mask_available=mode != ValidationMode.REFUSED and eligible_tissue is not None,
+        )
+        decisions = evaluate_pipeline_measurements(measurements, evidence)
+        renalguard_payload = renalguard_decision_payload(decisions)
+        measurements = sanitize_measurement_report(measurements, decisions)
+        if any(
+            item.measurement is MeasurementKind.FIBROSIS_TISSUE_PERCENT
+            and item.status.value == "SUPPRESSED"
+            for item in decisions
+        ):
+            fib_prob = None
+            fib_mask = None
+            reliability_heatmap = None
+        else:
+            reliability_heatmap = reliability.uncertainty_heatmap
+        if any(
+            item.measurement is MeasurementKind.COLLAGEN_TISSUE_PERCENT
+            and item.status.value == "SUPPRESSED"
+            for item in decisions
+        ):
+            col_mask = None
+            col_intensity = None
+    else:
+        renalguard_payload = None
+        reliability_heatmap = reliability.uncertainty_heatmap
 
     # Module G: Optional Biopsy Report Extraction & Reconciliation
     report_findings_dict: dict[str, Any] | None = None
@@ -825,7 +977,10 @@ def run_analysis_pipeline(
         "report_comparison": report_cmp_dict,
         "molecular": molecular_dict,
     }
+    if renalguard_payload is not None:
+        payload["renalguard"] = renalguard_payload
 
+    payload = redact_rejected_pipeline_payload(payload)
     return AnalysisPipelineResult(
         run_id=run_id,
         timestamp_utc=timestamp_utc,
@@ -837,7 +992,7 @@ def run_analysis_pipeline(
         fibrosis_mask=fib_mask,
         collagen_mask=col_mask,
         collagen_intensity_map=col_intensity,
-        uncertainty_heatmap=reliability.uncertainty_heatmap,
+        uncertainty_heatmap=reliability_heatmap,
         qc=qc,
         measurements=measurements,
     )

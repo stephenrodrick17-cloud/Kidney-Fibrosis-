@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 7 items
+
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_anisotropic_coordinate_transformations PASSED [ 14%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_geojson_explicit_cartesian_metadata PASSED [ 28%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_geometry_edge_cases PASSED [ 42%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_metric_edge_cases_empty_and_one_sided PASSED [ 57%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_metric_missing_patient_identifiers PASSED [ 71%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_multi_resolution_alignment_and_refusal PASSED [ 85%]
+tests/unit/test_stage3d_edge_cases_and_coordinates.py::test_collagen_od_policy_isolation PASSED [100%]
+
+============================== 7 passed in 0.68s ==============================

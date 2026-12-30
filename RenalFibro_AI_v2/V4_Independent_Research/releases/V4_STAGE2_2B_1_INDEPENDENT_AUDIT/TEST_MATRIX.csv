@@ -1,0 +1,17 @@
+test_suite,target_path,passed,failed,skipped,total,exit_code,verdict,notes
+Stage 2.2B WSI Engine Focused,V4_Independent_Research\tests\test_stage2_2b_wsi_engine.py,9,0,0,9,0,PASS,Completed cleanly
+V4 Anatomy Contracts & Modules,V4_Independent_Research\tests\test_anatomy_contracts_and_modules.py,4,0,0,4,0,PASS,Completed cleanly
+V4 Anatomy Geometry & Calibration,V4_Independent_Research\tests\test_anatomy_geometry_and_calibration.py,4,0,0,4,0,PASS,Completed cleanly
+V4 Anatomy Consistency & Interstitium,V4_Independent_Research\tests\test_anatomy_consistency_and_interstitium.py,3,0,0,3,0,PASS,Completed cleanly
+V4 Anatomy Model Registry,V4_Independent_Research\tests\test_anatomy_model_registry.py,3,0,0,3,0,PASS,Completed cleanly
+V4 Stage 2.1 Forensic Reconciliation,V4_Independent_Research\tests\test_stage2_1_forensic_reconciliation.py,11,0,0,11,0,PASS,Completed cleanly
+V4 Stage 2.1.2 Independent Audit,V4_Independent_Research\tests\test_stage2_1_2_independent_audit.py,7,0,0,7,0,PASS,Completed cleanly
+V4 Regression Preserves V3,V4_Independent_Research\tests\test_v4_regression_preserves_v3.py,2,0,0,2,0,PASS,Completed cleanly
+V3 Regression WSI Calibration,tests\regression\test_wsi_calibration.py,6,0,0,6,0,PASS,Completed cleanly
+V3 Legacy Parity & Baseline Immutability,tests\regression\test_legacy_parity_and_baseline_immutability.py,1,0,0,1,0,PASS,Completed cleanly
+V3 Ingestion QC & Tiling,tests\unit\test_ingestion_qc_and_tiling.py,11,0,0,11,0,PASS,Completed cleanly
+V3 Pathologist Annotation IO,tests\unit\test_pathologist_annotation_io.py,3,0,0,3,0,PASS,Completed cleanly
+V3 Collagen OD Consistency,tests\unit\test_collagen_od_consistency.py,1,0,0,1,0,PASS,Completed cleanly
+V3 Compartments Collagen Measurements,tests\unit\test_compartments_collagen_measurements.py,7,0,0,7,0,PASS,Completed cleanly
+V3 Output Consistency,tests\unit\test_stage4a_output_consistency.py,6,0,0,6,0,PASS,Completed cleanly
+V3 Integrated Platform,tests\unit\test_v3_integrated_platform.py,10,0,0,10,0,PASS,Completed cleanly

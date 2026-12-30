@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 7 items
+
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_source_image_and_mask_dimensions PASSED [ 14%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_whole_field_partition_exhaustiveness PASSED [ 28%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_pairwise_mutual_exclusivity PASSED [ 42%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_four_region_tissue_decomposition PASSED [ 57%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_dice_iou_analytical_identity PASSED [ 71%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_stain_matrix_invertibility PASSED [ 85%]
+V4_Independent_Research/tests/test_stage2_1_2_independent_audit.py::test_independent_frozen_checkpoint_immutability PASSED [100%]
+
+============================== 7 passed in 0.45s ==============================

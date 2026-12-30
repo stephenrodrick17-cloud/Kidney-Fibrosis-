@@ -1,0 +1,150 @@
+{
+  "status": "RECONSTRUCTED_COUNTS_MATCH",
+  "exact_original_run_replay": false,
+  "exact_replay_limitation": "The original database preserved core settings and counts but not a full runtime/configuration snapshot or per-pixel maps; this is a controlled reconstruction with the verified input and checkpoint, not a bitwise replay of the original process.",
+  "input_sha256_verified": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+  "checkpoint_sha256_verified": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+  "pipeline_reported_input_sha256": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+  "pipeline_reported_checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+  "dimensions": {
+    "width": 1024,
+    "height": 695,
+    "pixels": 711680
+  },
+  "configuration_used": {
+    "stain_type": "Masson's Trichrome",
+    "validation_mode": "SCRATCH_VISUALIZATION",
+    "allow_scratch_mode": true,
+    "wsi_processing_mode": "preview",
+    "is_wsi": false,
+    "source_name": "uploaded_image.jpeg",
+    "physical_mpp": null,
+    "target_mpp_configured": 4.1,
+    "source_mpp_passed_to_model": null,
+    "threshold": 0.5,
+    "device": "cpu",
+    "run_tta": false,
+    "run_ensemble": false,
+    "checkpoint_path": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+    "model_status": "SCRATCH_UNCALIBRATED",
+    "collagen_status": "COMPLETED",
+    "collagen_method": "massons_trichrome_ruifrok_od_plus_lab_blueness_otsu"
+  },
+  "settings_not_fully_recoverable": [
+    "The original database config_json records execution_mode=HISTOLOGY_ONLY and wsi_processing_mode=preview, but not a complete runtime/package or working-tree snapshot.",
+    "TTA/ensemble flags and device are inferred from the V3 Streamlit call path and pipeline defaults, not separately persisted in the inference row.",
+    "Non-measurement metadata such as acquisition notes and the original UI session state were not retained."
+  ],
+  "input_pixels_match_pipeline_decode": true,
+  "binary_mask_matches_probability_threshold": true,
+  "probability_map": {
+    "dtype": "float32",
+    "minimum": 4.029217741742569e-33,
+    "maximum": 1.0,
+    "mean": 0.636041522026062,
+    "threshold_rule": "probability >= 0.5"
+  },
+  "persisted_count_reconciliation": {
+    "whole_image_pixels": {
+      "persisted": 711680,
+      "reconstructed": 711680,
+      "match": true,
+      "delta": 0
+    },
+    "eligible_tissue_pixels": {
+      "persisted": 635108,
+      "reconstructed": 635108,
+      "match": true,
+      "delta": 0
+    },
+    "ai_fibrosis_positive_whole_image": {
+      "persisted": 453378,
+      "reconstructed": 453378,
+      "match": true,
+      "delta": 0
+    },
+    "ai_fibrosis_positive_eligible_tissue": {
+      "persisted": 453025,
+      "reconstructed": 453025,
+      "match": true,
+      "delta": 0
+    },
+    "classical_collagen_positive_whole_image": {
+      "persisted": 321176,
+      "reconstructed": 321176,
+      "match": true,
+      "delta": 0
+    },
+    "classical_collagen_positive_eligible_tissue": {
+      "persisted": 321176,
+      "reconstructed": 321176,
+      "match": true,
+      "delta": 0
+    }
+  },
+  "all_persisted_counts_match": true,
+  "comparison_reference": "Classical collagen-associated mask is used as the comparison reference solely to define TP/FP/FN; it is not ground truth.",
+  "comparison_scope": "Eligible-tissue pixels only.",
+  "eligible_tissue_pixels": 635108,
+  "confusion_matrix": {
+    "TP": 319619,
+    "TN": 180526,
+    "FP": 133406,
+    "FN": 1557,
+    "definitions": {
+      "TP": "AI fibrosis positive AND classical collagen positive within eligible tissue",
+      "TN": "Both masks negative within eligible tissue",
+      "FP": "AI fibrosis positive, collagen negative within eligible tissue",
+      "FN": "AI fibrosis negative, collagen positive within eligible tissue"
+    }
+  },
+  "metrics": {
+    "dice": 0.8256744695498972,
+    "iou_jaccard": 0.7031052703362649,
+    "sensitivity_ai_vs_collagen_comparator": 0.9951521906991805,
+    "specificity_ai_vs_collagen_comparator": 0.5750480995884459,
+    "pixel_agreement_percent": 78.74959849348457,
+    "cohen_kappa": 0.5729138283596733
+  },
+  "positive_areas_pixels": {
+    "ai_positive_eligible": 453025,
+    "collagen_positive_eligible": 321176,
+    "shared_positive": 319619,
+    "unet_only_positive": 133406,
+    "collagen_only_positive": 1557,
+    "ai_positive_whole_image": 453378,
+    "collagen_positive_whole_image": 321176,
+    "ai_positive_outside_eligible_tissue": 353
+  },
+  "physical_area": null,
+  "physical_area_reason": "MPP calibration is unavailable; only pixel counts and percentages are reported.",
+  "output_files": [
+    "original_image.png",
+    "eligible_tissue_mask.png",
+    "unet_probability_map.png",
+    "unet_probability_map.npy",
+    "unet_fibrosis_mask.png",
+    "unet_fibrosis_mask.npy",
+    "classical_collagen_mask.png",
+    "classical_collagen_mask.npy",
+    "agreement_disagreement_map.png",
+    "combined_colour_overlay.png",
+    "pixel_comparison_metrics.json",
+    "pixel_comparison_metrics.csv",
+    "phase2_reconstruction_report.md"
+  ],
+  "output_sha256": {
+    "original_image.png": "81748f70893afc583119c2b668985abba87568e4f2d25afd4fc9ba0b5b6cb582",
+    "eligible_tissue_mask.png": "7fe9c74dbe07ab6292380ed7a57b1521cfc71ac8612b4aa6dc959b7e0ce99598",
+    "unet_probability_map.png": "88e257a9e2e4d527d390cb6ef6b664c9ed66413f5b817a236af1f4e0e0d4fded",
+    "unet_probability_map.npy": "297ef5c95e03d7aefdeb127d811425ce05f43fb6ef5cdace61f8a35c9086b079",
+    "unet_fibrosis_mask.png": "fdbbd27c3ac0e4e7a43cf362222796f1570b9b848510682b0246a9c94209ddc0",
+    "unet_fibrosis_mask.npy": "439ce7c4280d5e2a3077f54ba72fe1912e57a20b073b2bb8165f739080d1d663",
+    "classical_collagen_mask.png": "9284114fbd24c436df410ee31df4dc837bdbee44d7f91199eedcca50e684d1db",
+    "classical_collagen_mask.npy": "988f9bc8f081659a1b9f565c02c0e2ee0a261871429c91e7d5286dc9a250ae85",
+    "agreement_disagreement_map.png": "24cb3d794e96f608d73b739864760d5e7831ba7502ed68b63e6e90dd0da44a77",
+    "combined_colour_overlay.png": "7cb0ec2f7a9c10967a28369377fc7da7e88f0c16b3b846ffa3fda8009bb47ae2",
+    "pixel_comparison_metrics.csv": "f1b79150bce8770af33e40c2f910b7251e3788b7b82bb70cd2c44a6f2cae0cb8"
+  },
+  "report_sha256": "81bb9318cf77c72d28af5d94313545416dcba817c7b7e9fba103b35a7a671db4"
+}

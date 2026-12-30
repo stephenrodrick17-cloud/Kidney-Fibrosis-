@@ -1,0 +1,147 @@
+{
+  "audit_status": "PARTIAL_BLOCKED_EXACT_INPUT_AND_MASKS_UNAVAILABLE",
+  "audit_scope": "Read-only pixel-level agreement assessment; no production artifacts changed.",
+  "inference": {
+    "inference_id": "inf_4c9a3c08b22d4501",
+    "image_id": "img_4c9a3c08b22d4501",
+    "report_id": "v3rep_c031fd3a160e41",
+    "image_dimensions_px": {
+      "width": 1024,
+      "height": 695,
+      "total": 711680
+    },
+    "persisted_input_sha256": "f185f15817e23cff710e4a30a4b8da84c0b86732c22bcd33143f799882f8b6bf",
+    "checkpoint": {
+      "path": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+      "persisted_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+      "observed_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+      "verified": true,
+      "inference_threshold": 0.5
+    },
+    "available_candidate_image": {
+      "path": "C:\\Users\\asus\\AppData\\Roaming\\Code\\User\\workspaceStorage\\vscode-chat-images\\image-1796363311508.png",
+      "dimensions_px": {
+        "width": 1024,
+        "height": 695
+      },
+      "sha256": "6875b6776d58f2730394e32fd82a8e0a8f53a25d5f60ea07eae8c739ca629f11",
+      "matches_persisted_input": false,
+      "used_for_mask_generation": false
+    },
+    "local_exact_hash_search": {
+      "image_files_scanned": 28014,
+      "searched_roots": [
+        "D:\\patent",
+        "C:\\Users\\asus\\.copilot\\session-state",
+        "C:\\Users\\asus\\AppData\\Roaming\\Code\\User\\workspaceStorage"
+      ],
+      "matching_file_found": false
+    }
+  },
+  "persisted_counts": {
+    "eligible_tissue_pixels": 635108,
+    "whole_image_pixels": 711680,
+    "ai_fibrosis_positive_whole_image": 453378,
+    "ai_fibrosis_positive_eligible_tissue": 453025,
+    "classical_collagen_positive_whole_image": 321176,
+    "classical_collagen_positive_eligible_tissue": 321176
+  },
+  "recomputed_marginal_percentages": {
+    "ai_fibrosis_whole_image_percent": 63.7053169964,
+    "ai_fibrosis_eligible_tissue_percent": 71.3303879025,
+    "classical_collagen_whole_image_percent": 45.1292715827,
+    "classical_collagen_eligible_tissue_percent": 50.5702967054,
+    "eligible_tissue_positive_rate_difference_percentage_points": 20.7600911971,
+    "note": "The percentage-point difference compares positive rates, not the total number of pixelwise disagreements."
+  },
+  "eligible_tissue_joint_counts": {
+    "exact_confusion_matrix": null,
+    "exact_counts": {
+      "shared_positive": null,
+      "ai_only_positive": null,
+      "collagen_only_positive": null,
+      "shared_negative": null
+    },
+    "feasible_count_bounds_from_marginals_only": {
+      "shared_positive": {
+        "minimum": 139093,
+        "maximum": 321176
+      },
+      "ai_only_positive": {
+        "minimum": 131849,
+        "maximum": 313932
+      },
+      "collagen_only_positive": {
+        "minimum": 0,
+        "maximum": 182083
+      },
+      "shared_negative": {
+        "minimum": 0,
+        "maximum": 182083
+      },
+      "total_disagreement": {
+        "minimum": 131849,
+        "maximum": 496015
+      }
+    }
+  },
+  "eligible_tissue_agreement_metrics": {
+    "exact_values_available": false,
+    "feasible_bounds_from_marginals_only": {
+      "pixel_agreement_percent": {
+        "minimum": 21.9006846079,
+        "maximum": 79.2399088029
+      },
+      "total_pixel_disagreement_percent": {
+        "minimum": 20.7600911971,
+        "maximum": 78.0993153921
+      },
+      "dice": {
+        "minimum": 0.3593201249,
+        "maximum": 0.8296966808
+      },
+      "iou_jaccard": {
+        "minimum": 0.2190068461,
+        "maximum": 0.7089586667
+      },
+      "cohen_kappa": {
+        "minimum": -0.5696238778,
+        "maximum": 0.5827679835
+      }
+    },
+    "conditional_positive_class_metrics": {
+      "ai_prediction_vs_collagen_mask_as_reference": {
+        "reference_is_ground_truth": false,
+        "ai_precision_bounds": {
+          "minimum": 0.3070316208,
+          "maximum": 0.7089586667
+        },
+        "ai_recall_bounds": {
+          "minimum": 0.4330740778,
+          "maximum": 1.0
+        }
+      },
+      "collagen_prediction_vs_ai_mask_as_reference": {
+        "reference_is_ground_truth": false,
+        "collagen_precision_bounds": {
+          "minimum": 0.4330740778,
+          "maximum": 1.0
+        },
+        "collagen_recall_bounds": {
+          "minimum": 0.3070316208,
+          "maximum": 0.7089586667
+        }
+      }
+    },
+    "interpretation": "These are bounds only. Neither method is a ground-truth reference, and no exact overlap metric can be recovered from marginal pixel counts."
+  },
+  "artifact_status": {
+    "original_image.png": "NOT_CREATED: exact input bytes matching the persisted SHA-256 were unavailable.",
+    "unet_fibrosis_mask.png": "NOT_CREATED: exact mask was not persisted and regeneration requires the exact input.",
+    "classical_collagen_mask.png": "NOT_CREATED: exact mask was not persisted and regeneration requires the exact input.",
+    "agreement_disagreement_map.png": "NOT_CREATED: exact pixelwise intersection is unavailable.",
+    "overlay_on_original.png": "NOT_CREATED: exact input and aligned masks are unavailable.",
+    "pixel_comparison_metrics.json": "CREATED: contains persisted counts and mathematically valid bounds.",
+    "pixel_comparison_report.md": "CREATED: details evidence, limitations, and next steps."
+  }
+}

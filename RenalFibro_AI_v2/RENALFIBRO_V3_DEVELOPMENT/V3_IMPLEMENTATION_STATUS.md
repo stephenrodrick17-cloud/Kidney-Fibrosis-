@@ -1,0 +1,14 @@
+# RenalFibro-AI v3 — Implementation Status Across Stages V3-A through V3-G
+
+**Date (UTC):** `2026-11-19`  
+**Current Gate Position:** **STOPPED AT STAGE V3-E (Data Acquisition & Expert Annotation Gate)**
+
+| Stage | Scope | Status | Verification Summary |
+| :--- | :--- | :---: | :--- |
+| **Stage V3-A** | Core integration, Stage 5A verification, 15-table relational SQLite database, PII & pairing guards, extended compartment/structural physical measurement engine | **IMPLEMENTED AND TESTED** | `src/data_model/`, `src/provenance.py`, `src/measurement/engine.py`; 3 dedicated unit suites + 26 Stage 5A tests passing |
+| **Stage V3-B** | 10-class hierarchical renal taxonomy, overlapping multi-layer rasterizer, adjudicator dual-package blinding, tiled compartment inference gate, 4 GB VRAM-safe multi-class/multi-label trainer | **IMPLEMENTED AND TESTED** *(Training Infrastructure Only)* | `src/annotation/`, `src/tissue_segmentation/compartments.py`, `src/tissue_segmentation/trainer.py`; 3 dedicated unit suites passing; **zero biological models trained** |
+| **Stage V3-C** | Bulk RNA-seq (CSV/TSV/AnnData) & 10x Visium (`.h5`/`.mtx`/spatial positions) ingestion, Ensembl→HGNC mapping, scale-aware normalization, batch diagnostics, BH-FDR DE, 8-gene candidate panel, spatial mapping, patient-level & spatial-block associations, quarantined disabled image-to-gene stub | **IMPLEMENTED AND TESTED** *(Software Only; Not Biologically Validated)* | `config/molecular_panel.yaml`, `src/molecular_integration/`; 3 dedicated unit suites passing |
+| **Stage V3-D** | Modality-independent v3 orchestrator (4 modes), synchronized 8-section PDF/JSON/CSV/SQLite integrated report, 10-page Streamlit workbench with 4-state badges | **IMPLEMENTED AND TESTED** | `src/application/v3_orchestrator.py`, `src/reporting/v3_integrated_report.py`, `src/application/streamlit_app.py`; full 4-mode export parity test + `py_compile` passing |
+| **Stage V3-E** | Dataset acquisition specification, multi-scanner/stage-micrometer metrology specification, blinded 2-pathologist + adjudicator annotation protocol, approval stop gate | **COMPLETE — AWAITING USER APPROVAL** | Complete specifications in `V3_DATASET_REQUIREMENTS.md`, `V3_ANNOTATION_PROTOCOL.md`, `v3_dataset_requirements.csv` |
+| **Stage V3-F** | Multi-class renal compartment model training, compartment-specific fibrosis evaluation, patient-level & external validation | **BLOCKED** | Blocked pending legally cleared, calibrated, pathologist-annotated Masson's Trichrome renal biopsy cohorts and explicit Stage V3-E approval |
+| **Stage V3-G** | Optional image-to-gene multimodal prediction | **BLOCKED / DISABLED** | Permanently disabled (`multimodal_disabled.py`); requires $\ge 150\text{–}300$ cleared multi-center paired patients + external validation |

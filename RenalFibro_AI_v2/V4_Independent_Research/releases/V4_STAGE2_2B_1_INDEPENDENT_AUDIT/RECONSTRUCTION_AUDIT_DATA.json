@@ -1,0 +1,34 @@
+{
+  "constant_test_cosine": {
+    "blend_mode": "cosine",
+    "min_weight": 9.41235884965863e-06,
+    "max_weight": 0.9999905824661255,
+    "unvisited_pixels": 0,
+    "mae": 1.5717128931669322e-08,
+    "max_error": 1.7881393432617188e-07,
+    "verdict": "PASS"
+  },
+  "constant_test_hann": {
+    "blend_mode": "hann",
+    "min_weight": 9.99999905104687e-09,
+    "max_weight": 0.999981164932251,
+    "unvisited_pixels": 0,
+    "mae": 1.562170837132726e-08,
+    "max_error": 1.7881393432617188e-07,
+    "verdict": "PASS"
+  },
+  "constant_test_uniform": {
+    "blend_mode": "uniform",
+    "min_weight": 1.0,
+    "max_weight": 4.0,
+    "unvisited_pixels": 0,
+    "mae": 0.0,
+    "max_error": 0.0,
+    "verdict": "PASS"
+  },
+  "scientific_claim_audit": {
+    "original_claim": "seam-aware 2D Cosine windowing eliminates boundary discontinuities / hard seam artifacts: ELIMINATED",
+    "scientific_critique": "Spatial window blending attenuates and smooths tile-boundary step transitions in the assembled probability map. However, post-hoc output probability blending cannot mathematically eliminate receptive-field distortion, zero-padding edge effects, or spatial context truncation within convolutional layers. True elimination would require valid-convolution padding and discard of boundary receptive field margins. The claim of total elimination is an overstatement.",
+    "corrected_scientific_wording": "Seam-aware 2D Cosine windowing mitigates tile-boundary step artifacts by smoothly weighting central tile predictions over peripheral edge predictions, but cannot guarantee complete elimination of convolutional boundary receptive field distortion."
+  }
+}

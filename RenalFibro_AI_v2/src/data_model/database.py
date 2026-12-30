@@ -38,7 +38,7 @@ def _utc_now() -> str:
 class RenalFibroV3Database:
     """Unified pseudonymous relational SQLite store for RenalFibro-AI v3."""
 
-    SCHEMA_VERSION = "3.0.0"
+    SCHEMA_VERSION = "3.1.0"
 
     def __init__(self, db_path: str | Path) -> None:
         self.db_path = Path(db_path)
@@ -159,6 +159,7 @@ class RenalFibroV3Database:
                     reliability_tier TEXT NOT NULL,
                     rejection_recommended INTEGER NOT NULL,
                     rejection_reasons TEXT,
+                    measurement_decision TEXT NOT NULL DEFAULT 'UNAVAILABLE',
                     created_at_utc TEXT NOT NULL,
                     FOREIGN KEY(image_id) REFERENCES images(image_id)
                 );
@@ -287,6 +288,15 @@ class RenalFibroV3Database:
                 );
                 """
             )
+            inference_columns = {
+                str(row["name"])
+                for row in conn.execute("PRAGMA table_info(model_inferences)").fetchall()
+            }
+            if "measurement_decision" not in inference_columns:
+                conn.execute(
+                    "ALTER TABLE model_inferences "
+                    "ADD COLUMN measurement_decision TEXT NOT NULL DEFAULT 'UNAVAILABLE'"
+                )
 
     def list_tables(self) -> list[str]:
         with self._connect() as conn:
@@ -372,9 +382,27 @@ class RenalFibroV3Database:
             )
         return rec.image_id
 
-    def record_wsi_tiles(self, image_id: str, tile_manifest: list[dict[str, Any]]) -> int:
+    def record_wsi_tiles(
+        self,
+        image_id: str,
+        tile_manifest: list[dict[str, Any]],
+        *,
+        measurement_decision: str | None = None,
+        renalguard_decisions: dict[str, str] | None = None,
+    ) -> int:
         if not tile_manifest:
             return 0
+        include_measurements = measurement_decision != "REJECTED" or renalguard_decisions is not None
+        include_fibrosis = (
+            renalguard_decisions.get("fibrosis_tissue_percent") in {"REPORTED", "DOWNGRADED"}
+            if renalguard_decisions is not None
+            else include_measurements
+        )
+        include_collagen = (
+            renalguard_decisions.get("collagen_tissue_percent") in {"REPORTED", "DOWNGRADED"}
+            if renalguard_decisions is not None
+            else include_measurements
+        )
         with self._connect() as conn:
             for t in tile_manifest:
                 tid = f"{image_id}_t{t.get('tile_index', 0)}"
@@ -396,9 +424,9 @@ class RenalFibroV3Database:
                         int(t.get("tile_h", 0)),
                         t.get("tile_mpp_x"),
                         t.get("tile_mpp_y"),
-                        t.get("eligible_tissue_pixels"),
-                        t.get("fibrosis_pixels"),
-                        t.get("collagen_pixels"),
+                        t.get("eligible_tissue_pixels") if include_measurements else None,
+                        t.get("fibrosis_pixels") if include_fibrosis else None,
+                        t.get("collagen_pixels") if include_collagen else None,
                     ),
                 )
         return len(tile_manifest)
@@ -473,6 +501,10 @@ class RenalFibroV3Database:
         qc = payload.get("quality_control") or {}
         rel = payload.get("reliability") or {}
         meas = payload.get("measurements")
+        renalguard = payload.get("renalguard")
+        renalguard_enabled = isinstance(renalguard, dict) and renalguard.get("enabled") is True
+        if rel.get("decision_status") == "REJECTED" and not renalguard_enabled:
+            meas = None
         ts = payload.get("timestamp_utc") or _utc_now()
 
         with self._connect() as conn:
@@ -481,8 +513,8 @@ class RenalFibroV3Database:
                 INSERT OR REPLACE INTO model_inferences
                 (inference_id, image_id, model_name, checkpoint_sha256, threshold,
                  validation_mode, streaming_mode, quality_score, reliability_tier,
-                 rejection_recommended, rejection_reasons, created_at_utc)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 rejection_recommended, rejection_reasons, measurement_decision, created_at_utc)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     inference_id,
@@ -496,6 +528,7 @@ class RenalFibroV3Database:
                     str(rel.get("tier", "REFUSED")),
                     1 if rel.get("rejection_recommended", True) else 0,
                     "; ".join(str(r) for r in (rel.get("reasons") or [])),
+                    str(rel.get("decision_status", "UNAVAILABLE")),
                     ts,
                 ),
             )
@@ -534,6 +567,44 @@ class RenalFibroV3Database:
                             d.get("collagen_area_mm2"),
                             d["collagen_area_percent"]["value"],
                             d["collagen_area_percent"]["provenance"],
+                        ),
+                    )
+            if renalguard_enabled:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS renalguard_measurement_decisions (
+                        inference_id TEXT NOT NULL,
+                        measurement_id TEXT NOT NULL,
+                        decision_state TEXT NOT NULL,
+                        released_value REAL,
+                        unit TEXT NOT NULL,
+                        denominator_identity TEXT NOT NULL,
+                        calibration_status TEXT NOT NULL,
+                        reason_codes_json TEXT NOT NULL,
+                        evidence_json TEXT NOT NULL,
+                        PRIMARY KEY (inference_id, measurement_id),
+                        FOREIGN KEY(inference_id) REFERENCES model_inferences(inference_id)
+                    )
+                    """
+                )
+                for decision in renalguard["decisions"]:
+                    conn.execute(
+                        """
+                        INSERT OR REPLACE INTO renalguard_measurement_decisions
+                        (inference_id, measurement_id, decision_state, released_value, unit,
+                         denominator_identity, calibration_status, reason_codes_json, evidence_json)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            inference_id,
+                            decision["measurement_id"],
+                            decision["status"],
+                            decision["value"],
+                            decision["unit"],
+                            decision["denominator_identity"],
+                            decision["calibration_status"],
+                            json.dumps(decision["reason_codes"], sort_keys=True),
+                            json.dumps(decision["evidence"], sort_keys=True, default=str),
                         ),
                     )
         return inference_id

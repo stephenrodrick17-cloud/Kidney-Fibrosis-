@@ -168,7 +168,7 @@ def test_missing_mpp_blocks_physical_area_but_preserves_pixel_fractions(mock_tri
 
 
 def test_rejection_status_propagation(tmp_path: Path, mock_trichrome_bytes: bytes):
-    """Verify that rejection_recommended=True is recorded across JSON, CSV, and ledger."""
+    """Verify that uncalibrated pixel fractions are qualified and explicitly marked across exports."""
     out_dir = tmp_path / "reject_prop"
     meta = SampleMetadata(specimen_id="REJECT_01", stain_type="massons_trichrome")
     res = run_analysis_pipeline(
@@ -178,8 +178,9 @@ def test_rejection_status_propagation(tmp_path: Path, mock_trichrome_bytes: byte
         fibrosis_model=UNetBaseline().eval(),
     )
 
-    # In uncalibrated scratch mode, reliability assesses UNCERTAIN with rejection_recommended=True
-    assert res.payload["reliability"]["rejection_recommended"] is True
+    # Pixel fractions are explicitly uncalibrated and qualified; physical areas remain unavailable.
+    assert res.payload["reliability"]["decision_status"] == "QUALIFIED"
+    assert res.payload["reliability"]["rejection_recommended"] is False
 
     exp = export_analysis_outputs(
         res.payload,
@@ -190,12 +191,13 @@ def test_rejection_status_propagation(tmp_path: Path, mock_trichrome_bytes: byte
         output_dir=out_dir,
     )
 
-    # Check CSV carries rejection status
+    # Check CSV carries the qualified decision and keeps the scratch percentage explicit.
     with open(exp["csv"], "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for r in reader:
-            assert r["rejection_recommended"].lower() == "true"
+            assert r["rejection_recommended"].lower() == "false"
             assert r["reliability_tier"] == "UNCERTAIN"
+            assert r["measurement_decision"] == "QUALIFIED"
 
 
 def test_empty_or_missing_compartment_output(mock_trichrome_bytes: bytes):

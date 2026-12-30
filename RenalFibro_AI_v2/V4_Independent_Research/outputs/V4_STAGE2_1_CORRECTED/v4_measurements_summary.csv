@@ -1,0 +1,15 @@
+metric_id,metric_name,value,numerator_pixels,denominator_pixels,denominator_type,unit,method,threshold,provenance,qc_status,confidence,notes
+img_total_pixels,Total Field Pixels,698368,698368,698368,WHOLE_IMAGE,pixels,image_dimensions,N/A,HARDWARE_FILE_HEADER,PASS,HIGH,
+tissue_detected_pixels,Detected Tissue Pixels,623432,623432,698368,WHOLE_IMAGE,pixels,lumen_aware_color_thresholding,N/A,DETERMINISTIC_COLOR_SPACE,PASS,HIGH,
+tissue_coverage_pct,Detected Tissue Fraction of Field,89.27,623432,698368,WHOLE_IMAGE,%,lumen_aware_color_thresholding,N/A,DETERMINISTIC_COLOR_SPACE,PASS,HIGH,
+lumen_void_pct,Luminal Void / Glass Fraction of Field,10.28,71774,698368,WHOLE_IMAGE,%,high_luminance_low_chroma_detection,220.0,DETERMINISTIC_COLOR_SPACE,PASS,HIGH,
+classical_collagen_pct_tissue,Classical Collagen Staining (% of Detected Tissue),21.92,136687,623432,DETECTED_TISSUE,% of tissue,massons_trichrome_ruifrok_od_plus_lab_blueness_otsu,N/A,CLASSICAL_OD_CHROMOPHORE,PASS,MODERATE,Measures aniline blue chromophore optical density area; NOT biochemical collagen mass.
+classical_collagen_pct_image,Classical Collagen Staining (% of Whole Image),19.57,136687,698368,WHOLE_IMAGE,% of image,massons_trichrome_ruifrok_od_plus_lab_blueness_otsu,N/A,CLASSICAL_OD_CHROMOPHORE,PASS,MODERATE,
+ai_fibrosis_pct_tissue,AI Fibrosis-like Prediction (% of Detected Tissue),24.84,154866,623432,DETECTED_TISSUE,% of tissue,frozen_unet_baseline_tiled_inference,0.5,FROZEN_DEEP_LEARNING_INFERENCE,PASS,MODERATE,Evaluated with frozen checkpoint_best.pt. Includes non-interstitial structures.
+ai_fibrosis_pct_image,AI Fibrosis-like Prediction (% of Whole Image),22.18,154866,698368,WHOLE_IMAGE,% of image,frozen_unet_baseline_tiled_inference,0.5,FROZEN_DEEP_LEARNING_INFERENCE,PASS,MODERATE,
+dice_spatial_concordance,AI-Classical Spatial Concordance (Dice),0.8189,238758,291553,DETECTED_TISSUE,coefficient [0-1],dice_similarity_coefficient,N/A,CROSS_METHOD_SPATIAL_INTERSECTION,PASS,HIGH,Algorithm-to-algorithm spatial overlap. NOT clinical validation or ground-truth accuracy.
+iou_spatial_concordance,AI-Classical Intersection over Union (IoU),0.6934,119379,172174,DETECTED_TISSUE,score [0-1],jaccard_intersection_over_union,N/A,CROSS_METHOD_SPATIAL_INTERSECTION,PASS,HIGH,
+consensus_pct_tissue,Consensus Overlap Area (% of Detected Tissue),19.15,119379,623432,DETECTED_TISSUE,% of tissue,boolean_intersection_a_and_c_in_t,N/A,CROSS_METHOD_CONSENSUS,PASS,HIGH,
+ai_only_pct_tissue,AI-Only Detection (% of Detected Tissue),5.69,35487,623432,DETECTED_TISSUE,% of tissue,boolean_difference_a_not_c_in_t,N/A,DISCORDANCE_ANALYSIS,PASS,HIGH,
+collagen_only_pct_tissue,Classical Collagen-Only Detection (% of Detected Tissue),2.78,17308,623432,DETECTED_TISSUE,% of tissue,boolean_difference_c_not_a_in_t,N/A,DISCORDANCE_ANALYSIS,PASS,HIGH,
+neither_pct_tissue,Neither Detected (% of Detected Tissue),72.38,451258,623432,DETECTED_TISSUE,% of tissue,boolean_complement_t_not_a_not_c,N/A,CROSS_METHOD_COMPLEMENT,PASS,HIGH,Neither AI fibrosis nor classical collagen detected. Do NOT interpret as biologically normal tissue.

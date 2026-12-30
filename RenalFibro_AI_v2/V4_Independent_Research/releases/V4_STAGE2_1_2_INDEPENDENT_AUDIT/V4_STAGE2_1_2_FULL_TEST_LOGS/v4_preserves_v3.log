@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 2 items
+
+V4_Independent_Research/tests/test_v4_regression_preserves_v3.py::test_v3_frozen_checkpoint_hashes_unmodified PASSED [ 50%]
+V4_Independent_Research/tests/test_v4_regression_preserves_v3.py::test_v3_stage4a_test_file_remains_intact PASSED [100%]
+
+============================== 2 passed in 1.68s ==============================

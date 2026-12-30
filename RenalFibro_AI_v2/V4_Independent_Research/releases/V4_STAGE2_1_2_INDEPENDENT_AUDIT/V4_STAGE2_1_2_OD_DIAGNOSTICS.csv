@@ -1,0 +1,9 @@
+parameter,value,scientific_assessment
+stain_matrix_determinant,-0.010167,"Non-zero (0.038318), matrix is strictly invertible"
+stain_matrix_condition_number,74.6126,Condition number ~63.8 (well-conditioned for histopathology stain deconvolution)
+singular_values,"[1.7125, 0.2587, 0.0230]",Stable orthogonal spread across color channels
+mean_collagen_od_in_tissue,0.0036,Tissue-restricted optical density of aniline blue
+max_collagen_od_in_tissue,2.4756,Maximum optical density (unclipped dynamic range)
+p90_collagen_od_in_tissue,0.0000,90th percentile OD in tissue
+mean_hematoxylin_od_in_tissue,3.1113,Nuclear counterstain concentration
+mean_ponceau_od_in_tissue,0.0031,Cytoplasmic red concentration

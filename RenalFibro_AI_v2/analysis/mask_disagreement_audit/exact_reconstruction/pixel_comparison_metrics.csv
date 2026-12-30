@@ -1,0 +1,16 @@
+metric,value,unit,reference_or_scope,definition
+eligible_tissue_pixels,635108,pixels,denominator,Eligible mask count
+TP_shared_positive,319619,pixels,AI vs collagen comparator,Both masks positive in eligible tissue
+TN_shared_negative,180526,pixels,AI vs collagen comparator,Both masks negative in eligible tissue
+FP_unet_only,133406,pixels,AI vs collagen comparator,"AI positive, collagen negative in eligible tissue"
+FN_collagen_only,1557,pixels,AI vs collagen comparator,"AI negative, collagen positive in eligible tissue"
+dice,0.8256744695498972,ratio,pairwise,2*TP/(2*TP+FP+FN)
+iou_jaccard,0.7031052703362649,ratio,pairwise,TP/(TP+FP+FN)
+sensitivity,0.9951521906991805,ratio,AI vs collagen comparator,TP/(TP+FN); not diagnostic sensitivity
+specificity,0.5750480995884459,ratio,AI vs collagen comparator,TN/(TN+FP); not diagnostic specificity
+pixel_agreement,78.74959849348457,percent,pairwise,(TP+TN)/eligible pixels*100
+ai_positive_eligible,453025,pixels,AI mask,Positive AI pixels in eligible tissue
+collagen_positive_eligible,321176,pixels,collagen mask,Positive collagen pixels in eligible tissue
+ai_only_positive,133406,pixels,AI mask minus collagen mask,AI positive only
+collagen_only_positive,1557,pixels,collagen mask minus AI mask,Collagen positive only
+shared_positive,319619,pixels,intersection,Both masks positive

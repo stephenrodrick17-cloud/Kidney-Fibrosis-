@@ -1,0 +1,10 @@
+validation_domain,test_type,current_status,automated_test_count,biological_or_clinical_validation,remaining_gate
+Core v2 Regression Suite,Unit + Integration + Regression,PASSED (70/70),70,RENFAST internal subset only,Maintain backward compatibility
+Stage 5A Bug Fixes & Physical Calibration,Controlled synthetic metrology + regression,PASSED (26/26),26,NOT_BIOLOGICALLY_VALIDATED,Acquire DATA-01 & DATA-02 real multi-scanner + optical micrometer captures
+Stage 5A Streaming WSI Memory Benchmark,Synthetic 1024..4096 pyramidal TIFF tracemalloc,PASSED (O(1) 2.26 MB tile RAM),3,NOT_TESTED_ON_REAL_CLINICAL_WSI,Benchmark on real multi-GB clinical scanner slides
+Stage V3-A Database / PII / Pairing / Extended Measurements,Unit + tamper detection,PASSED (3/3),3,SOFTWARE_ONLY,Optional external WORM/KMS audit anchoring for regulatory environments
+Stage V3-B Hierarchical Annotation / Blinding / Compartment Trainer,Unit + synthetic smoke test,PASSED (3/3),3,UNAVAILABLE (NO TRAINED WEIGHTS),Acquire DATA-03 & DATA-04 + blinded 2-pathologist consensus -> Stage V3-F
+Stage V3-C Molecular Bioinformatics & Patient/Spatial Associations,Unit + synthetic bulk/Visium/h5ad/mtx,PASSED (3/3),3,NOT_BIOLOGICALLY_VALIDATED,Acquire DATA-05 & DATA-06 cleared paired molecular cohorts
+Stage V3-D 4-Mode Integrated Orchestrator & 8-Section Exports,Integration + PDF/JSON/CSV/SQLite parity,PASSED (1/1),1,SOFTWARE_ONLY,End-to-end clinical research pilot after Stage V3-E approval
+Legacy Prototype & Scratch Parity,Regression + weight integrity,PASSED (16/16),16,Preserves frozen RENFAST/Stage FA baseline,Keep frozen artifacts untouched (8/8 SHA-256 verified)
+Stage V3-G Multimodal Image-to-Gene Prediction,Disabled gate test,BLOCKED_DISABLED,1,FAILED_IN_LEGACY_STAGE1D,Separate Stage V3-G approval + >=150-300 cleared paired patients (DATA-07)

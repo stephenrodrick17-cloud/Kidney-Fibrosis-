@@ -1,0 +1,31 @@
+dataset_id,dataset_name,task,qualification_class,evidence
+DS01,RENFAST Fibrosis Benchmark,Glomerulus,D. Not suitable,Dataset contains ONLY fibrosis and whole-tissue masks; zero glomerular labels exist.
+DS01,RENFAST Fibrosis Benchmark,Tubules,D. Not suitable,Zero tubular structure or tubular basement membrane labels exist.
+DS01,RENFAST Fibrosis Benchmark,Vessels,D. Not suitable,Vessels are omitted from the fibrosis split (housed in separate vessel split DS02).
+DS01,RENFAST Fibrosis Benchmark,Candidate Interstitium,C. Suitable only for testing/inference,"Fibrosis masks represent interstitial collagen deposition, but cannot train candidate interstitium without compartment exclusions."
+DS01,RENFAST Fibrosis Benchmark,Tissue Foreground / Artefacts,A. Suitable for exploratory development,MANUAL_TISSUE masks provide binary tissue foreground labels across 300 unique tiles.
+DS02,RENFAST Vessel Split,Glomerulus,D. Not suitable,Zero glomerular labels.
+DS02,RENFAST Vessel Split,Tubules,D. Not suitable,Zero tubular labels.
+DS02,RENFAST Vessel Split,Vessels,"B. Suitable for training, pending specific conditions",Contains 350 manual vessel masks (300 train/50 test) on PAS stain. Condition: Requires license clearance and domain adaptation to Trichrome.
+DS02,RENFAST Vessel Split,Candidate Interstitium,D. Not suitable,Vessel masks only; no interstitium labels.
+DS02,RENFAST Vessel Split,Tissue Foreground / Artefacts,C. Suitable only for testing/inference,PAS tissue background without explicit exclusion annotations.
+DS03,KPMP Local _TRI_ WSIs,Glomerulus,C. Suitable only for testing/inference,"34 high-resolution (0.25 um/px) 40x WSIs contain hundreds of visible glomeruli, but have ZERO ground-truth masks. Cannot train; can only test model inference."
+DS03,KPMP Local _TRI_ WSIs,Tubules,C. Suitable only for testing/inference,"Massive tubular parenchyma present across 34 slides, but zero segmentations exist. Inference only."
+DS03,KPMP Local _TRI_ WSIs,Vessels,C. Suitable only for testing/inference,Interlobular and arcuate arteries present; zero masks. Inference only.
+DS03,KPMP Local _TRI_ WSIs,Candidate Interstitium,C. Suitable only for testing/inference,Can execute computational candidate interstitium formula (tissue minus exclusions); zero reference ground truth.
+DS03,KPMP Local _TRI_ WSIs,Tissue Foreground / Artefacts,A. Suitable for exploratory development,"Excellent for validating automated tissue detection, glass background exclusion, and fold/soot detection across whole slides."
+DS04,KPMP _PAS_ WSIs & Seg Masks,Glomerulus,"B. Suitable for training, pending specific conditions","11 OME-TIFF packages contain automated DL glomerular masks with pathologist QC on PAS stain. Condition: Requires stain-transfer/color-normalization to Trichrome, and resolving IFTA/QC discrepancies."
+DS04,KPMP _PAS_ WSIs & Seg Masks,Tubules,"B. Suitable for training, pending specific conditions",11 OME-TIFF packages contain automated tubular segmentations with pathologist QC on PAS stain. Condition: Must address non-rigid registration and cross-stain domain shift.
+DS04,KPMP _PAS_ WSIs & Seg Masks,Vessels,"B. Suitable for training, pending specific conditions",Blood vessel compartment annotations present in 11 OME-TIFFs on PAS stain. Condition: Cross-stain adaptation required.
+DS04,KPMP _PAS_ WSIs & Seg Masks,Candidate Interstitium,A. Suitable for exploratory development,Useful for architectural proof-of-concept of subtracting tubules+glomeruli+vessels from cortical parenchyma on PAS stain.
+DS04,KPMP _PAS_ WSIs & Seg Masks,Tissue Foreground / Artefacts,A. Suitable for exploratory development,PAS whole slides provide tissue boundaries and slide-level artefact masks.
+DS06,KPMP Visium Spatial Libraries,Glomerulus,D. Not suitable,Low optical resolution (3.5 um/px) blurs glomerular capillary loops; zero masks.
+DS06,KPMP Visium Spatial Libraries,Tubules,D. Not suitable,Spot size (55 um diameter) spans multiple tubule cross-sections; optical resolution too low for segmentation.
+DS06,KPMP Visium Spatial Libraries,Vessels,D. Not suitable,Small arterioles cannot be resolved at 3.5 um/px.
+DS06,KPMP Visium Spatial Libraries,Candidate Interstitium,D. Not suitable,Cannot segment anatomical compartments at 3.5 um/px.
+DS06,KPMP Visium Spatial Libraries,Tissue Foreground / Artefacts,C. Suitable only for testing/inference,Fiducial frame and tissue capture area detection only.
+DS10,Scratch Biopsy Sample (media_1795233174672),Glomerulus,C. Suitable only for testing/inference,High-resolution trichrome-style image with 2 visible glomeruli. Zero expert masks; inference testing only.
+DS10,Scratch Biopsy Sample (media_1795233174672),Tubules,C. Suitable only for testing/inference,Abundant proximal and distal tubules present. Zero masks; inference testing only.
+DS10,Scratch Biopsy Sample (media_1795233174672),Vessels,C. Suitable only for testing/inference,Peritubular capillaries and arteriolar profiles visible; zero masks. Inference only.
+DS10,Scratch Biopsy Sample (media_1795233174672),Candidate Interstitium,A. Suitable for exploratory development,Primary benchmark tile for testing Stage 2.1 / 2.1.1 / 2.1.2 tissue and whole-field partition reconciliation.
+DS10,Scratch Biopsy Sample (media_1795233174672),Tissue Foreground / Artefacts,A. Suitable for exploratory development,"Authoritative test tile for 4-way whole-field partition closure (623,432 tissue, 71,774 void, 28 artefact, 3,134 boundary)."

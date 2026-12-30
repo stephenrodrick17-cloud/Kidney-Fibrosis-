@@ -1,0 +1,28 @@
+RENALFIBRO-AI v2 - FROZEN CHECKPOINT SHA-256 HASH VERIFICATION
+Verification Timestamp: 2026-11-19
+Status: ALL CHECKPOINTS BIT-FOR-BIT UNALTERED
+
+Checkpoint File: checkpoint_best.pt
+  Path:            D:\patent\stage2A_audit\renfast_baseline_run\checkpoint_best.pt
+  Verified Hash:   674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+  Baseline Hash:   674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb
+  Status:          PASS - IDENTICAL
+
+Checkpoint File: PHASEC_UNET_seed_20261122_checkpoint.pt
+  Path:            D:\patent\stage2A_audit\PHASEC_UNET_seed_20261122_checkpoint.pt
+  Verified Hash:   df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+  Baseline Hash:   df33949e87dc8665adef0718df03db1aead62512922063691771e0ce7f441e4b
+  Status:          PASS - IDENTICAL
+
+Checkpoint File: PHASEC_UNET_seed_20261123_checkpoint.pt
+  Path:            D:\patent\stage2A_audit\PHASEC_UNET_seed_20261123_checkpoint.pt
+  Verified Hash:   0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+  Baseline Hash:   0b54a0d6e77c2bb9b8aa9bc616cc761fd27556ce3a42c8086d5bfba9d62a1b38
+  Status:          PASS - IDENTICAL
+
+Checkpoint File: frozen_model_state.pt
+  Path:            D:\patent\stage1d_freeze\frozen_model_state.pt
+  Verified Hash:   c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+  Baseline Hash:   c96568c1e36e4060b2377c0346b86a830a53b9486fa40b9f696c29ed8820ad53
+  Status:          PASS - IDENTICAL
+

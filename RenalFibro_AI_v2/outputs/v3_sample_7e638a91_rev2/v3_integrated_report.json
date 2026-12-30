@@ -1,0 +1,500 @@
+{
+  "report_version": "3.0.1-v3f0",
+  "revision_of": "v3rep_e3919460f4334c",
+  "report_id": "v3rep_791507eff4e740",
+  "case_id": "CASE_USER_7E638A91",
+  "study_id": "USER_AD_HOC_SCRATCH",
+  "execution_mode": "HISTOLOGY_ONLY",
+  "timestamp_utc": "2026-11-19T11:40:10.372252+00:00",
+  "section_1_case_and_image_metadata": {
+    "available": true,
+    "case_id": "CASE_USER_7E638A91",
+    "study_id": "USER_AD_HOC_SCRATCH",
+    "slide_id": "SLIDE_7E638A91",
+    "image_format": "JPEG",
+    "scanner": "",
+    "stain": "Masson's Trichrome",
+    "stain_compatibility": "COMPATIBLE",
+    "native_dimensions_px": [
+      583,
+      546
+    ],
+    "whole_image_pixels": 318318,
+    "foreground_tissue_pixels": 289832,
+    "artefact_excluded_pixels": 1019,
+    "eligible_tissue_pixels": 288813,
+    "mpp_x": null,
+    "mpp_y": null,
+    "calibration_source": "UNAVAILABLE",
+    "calibration_status": "UNAVAILABLE",
+    "calibration_uncertainty_rel": null,
+    "qc_score": 70.0,
+    "tissue_fraction": 0.9105,
+    "foreground_tissue_fraction": 0.910511,
+    "artefact_excluded_fraction": 0.003201,
+    "eligible_tissue_fraction": 0.90731,
+    "tissue_fraction_definition": "foreground_tissue_fraction = non-background pixels (mean RGB < 245) / whole_image_pixels; eligible_tissue_fraction = (foreground minus dark/ink artefacts) / whole_image_pixels.",
+    "rgb_ood_status": "UNUSUAL",
+    "input_sha256": "ee610e71152eb08854d36140c80805c882847cb3a2311c0c109d38899b1a28c6"
+  },
+  "section_2_fibrosis_quantification": {
+    "available": true,
+    "validation_mode": "SCRATCH_VISUALIZATION",
+    "calculation_status": "COMPLETED",
+    "validation_status": "UNVALIDATED_REJECTED",
+    "reliability_status": "REJECTED_OUT_OF_DISTRIBUTION",
+    "fibrosis_positive_pixels_eligible_tissue": 165409,
+    "whole_image_fibrosis_pct": {
+      "name": "fibrosis_pct_whole_image",
+      "value": 52.233,
+      "unit": "%",
+      "provenance": "SCRATCH_UNCALIBRATED",
+      "source": "module_c_unet",
+      "notes": "Denominator: whole_image"
+    },
+    "eligible_tissue_fibrosis_pct": {
+      "name": "fibrosis_pct_eligible_tissue",
+      "value": 57.272,
+      "unit": "%",
+      "provenance": "SCRATCH_UNCALIBRATED",
+      "source": "module_c_unet",
+      "notes": "Denominator: eligible_tissue"
+    },
+    "fibrosis_area_um2": null,
+    "fibrosis_area_mm2": null,
+    "fibrosis_area_uncertainty_mm2": null,
+    "denominators": {
+      "whole_image": {
+        "denominator_name": "whole_image",
+        "available": true,
+        "denominator_pixels": 318318,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": 166267,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_whole_image",
+          "value": 52.233,
+          "unit": "%",
+          "provenance": "SCRATCH_UNCALIBRATED",
+          "source": "module_c_unet",
+          "notes": "Denominator: whole_image"
+        },
+        "collagen_positive_pixels": 89327,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_whole_image",
+          "value": 28.0622,
+          "unit": "%",
+          "provenance": "SCRATCH_UNCALIBRATED",
+          "source": "module_d_collagen_od",
+          "notes": "Denominator: whole_image"
+        },
+        "notes": "Exact anisotropic physical area computed: False",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "eligible_tissue": {
+        "denominator_name": "eligible_tissue",
+        "available": true,
+        "denominator_pixels": 288813,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": 165409,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_tissue",
+          "value": 57.272,
+          "unit": "%",
+          "provenance": "SCRATCH_UNCALIBRATED",
+          "source": "module_c_unet",
+          "notes": "Denominator: eligible_tissue"
+        },
+        "collagen_positive_pixels": 89327,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_tissue",
+          "value": 30.929,
+          "unit": "%",
+          "provenance": "SCRATCH_UNCALIBRATED",
+          "source": "module_d_collagen_od",
+          "notes": "Denominator: eligible_tissue"
+        },
+        "notes": "Exact anisotropic physical area computed: False",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "eligible_cortex": {
+        "denominator_name": "eligible_cortex",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "eligible_interstitium": {
+        "denominator_name": "eligible_interstitium",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      }
+    },
+    "ai_vs_collagen_disagreement": {
+      "available": true,
+      "dice": 0.6257537214999058,
+      "iou": 0.45534321707087155,
+      "disagreement_pp": 26.342997025757153,
+      "fibrosis_only_fraction_of_tissue": 0.29675949489808284,
+      "collagen_only_fraction_of_tissue": 0.03332952464051134,
+      "ai_outside_eligible_pixels": 858,
+      "collagen_outside_eligible_pixels": 0,
+      "disagreement_flagged": true,
+      "summary": "Disagreement 26.34 pp exceeds threshold 15.0 pp.",
+      "explanation": "AI fibrosis segmentation (frozen RENFAST U-Net trained at ~4.1 um/px) and classical Ruifrok-Johnston collagen OD+Lab Otsu staining are independent estimators preserved without reconciliation forcing. Disagreement occurs when Otsu thresholding isolates only intensely blue-stained chromophore pixels while the U-Net responds to broader moderate-blue matrix or out-of-distribution magnification/glomerular structures (no compartment exclusion mask is available)."
+    },
+    "model_checkpoint": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+    "model_checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "threshold": 0.5,
+    "streaming_mode": false
+  },
+  "section_3_collagen_staining": {
+    "available": true,
+    "stain_method": "Masson's Trichrome",
+    "quantification_method": "Ruifrok-Johnston optical density colour deconvolution",
+    "collagen_area_um2": null,
+    "collagen_area_mm2": null,
+    "collagen_pct_whole_image": {
+      "name": "collagen_pct_whole_image",
+      "value": 28.0622,
+      "unit": "%",
+      "provenance": "SCRATCH_UNCALIBRATED",
+      "source": "module_d_collagen_od",
+      "notes": "Denominator: whole_image"
+    },
+    "collagen_pct_eligible_tissue": {
+      "name": "collagen_pct_eligible_tissue",
+      "value": 30.929,
+      "unit": "%",
+      "provenance": "SCRATCH_UNCALIBRATED",
+      "source": "module_d_collagen_od",
+      "notes": "Denominator: eligible_tissue"
+    },
+    "calculation_status": "COMPLETED",
+    "validation_status": "UNVALIDATED_REJECTED",
+    "reliability_status": "REJECTED_OUT_OF_DISTRIBUTION",
+    "ai_vs_collagen_disagreement": {
+      "available": true,
+      "dice": 0.6257537214999058,
+      "iou": 0.45534321707087155,
+      "disagreement_pp": 26.342997025757153,
+      "fibrosis_only_fraction_of_tissue": 0.29675949489808284,
+      "collagen_only_fraction_of_tissue": 0.03332952464051134,
+      "ai_outside_eligible_pixels": 858,
+      "collagen_outside_eligible_pixels": 0,
+      "disagreement_flagged": true,
+      "summary": "Disagreement 26.34 pp exceeds threshold 15.0 pp.",
+      "explanation": "AI fibrosis segmentation (frozen RENFAST U-Net trained at ~4.1 um/px) and classical Ruifrok-Johnston collagen OD+Lab Otsu staining are independent estimators preserved without reconciliation forcing. Disagreement occurs when Otsu thresholding isolates only intensely blue-stained chromophore pixels while the U-Net responds to broader moderate-blue matrix or out-of-distribution magnification/glomerular structures (no compartment exclusion mask is available)."
+    },
+    "disclaimer": "Collagen-associated staining area is NOT a direct measurement of absolute collagen mass or concentration."
+  },
+  "section_4_renal_compartment_analysis": {
+    "status": "UNAVAILABLE",
+    "provenance": "UNAVAILABLE",
+    "reason": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+    "compartments": {
+      "cortex": {
+        "denominator_name": "eligible_cortex",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_cortex",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "interstitium": {
+        "denominator_name": "eligible_interstitium",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_interstitium",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "medulla": {
+        "denominator_name": "eligible_medulla",
+        "available": false,
+        "denominator_pixels": null,
+        "denominator_area_mm2": null,
+        "fibrosis_positive_pixels": null,
+        "fibrosis_area_mm2": null,
+        "fibrosis_area_percent": {
+          "name": "fibrosis_pct_eligible_medulla",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "collagen_positive_pixels": null,
+        "collagen_area_mm2": null,
+        "collagen_area_percent": {
+          "name": "collagen_pct_eligible_medulla",
+          "value": null,
+          "unit": "%",
+          "provenance": "UNAVAILABLE",
+          "source": "measurement_engine",
+          "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+        },
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels).",
+        "denominator_area_um2": null,
+        "fibrosis_area_um2": null,
+        "collagen_area_um2": null,
+        "denominator_area_uncertainty_mm2": null,
+        "fibrosis_area_uncertainty_mm2": null,
+        "collagen_area_uncertainty_mm2": null
+      },
+      "glomeruli": {
+        "available": false,
+        "pixels": null,
+        "component_count": null,
+        "area_um2": null,
+        "area_mm2": null,
+        "provenance": "UNAVAILABLE",
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+      },
+      "tubules": {
+        "available": false,
+        "pixels": null,
+        "component_count": null,
+        "area_um2": null,
+        "area_mm2": null,
+        "provenance": "UNAVAILABLE",
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+      },
+      "vessels": {
+        "available": false,
+        "pixels": null,
+        "component_count": null,
+        "area_um2": null,
+        "area_mm2": null,
+        "provenance": "UNAVAILABLE",
+        "notes": "Compartment segmentation UNAVAILABLE: no validated renal compartment weights or reference compartment annotations exist in the current workspace (cortex, glomeruli, tubules, medulla, vessels cannot be safely inferred from RENFAST binary labels)."
+      }
+    }
+  },
+  "section_5_molecular_profile": {
+    "available": false,
+    "provenance": "UNAVAILABLE",
+    "dataset_summary": null,
+    "gene_mapping": null,
+    "molecular_qc": null,
+    "batch_diagnostics": null,
+    "candidate_panel_name": "renal_fibrosis_candidate_panel_v3",
+    "candidate_panel_disclaimer": "Candidate fibrosis-associated gene panel for research profiling of MEASURED molecular data only. Genes are not automatically validated clinical biomarkers. ACTA2 expression in kidney tissue can be confounded by vascular smooth muscle cells unless vascular compartments are accounted for.",
+    "candidate_gene_profile": [],
+    "differential_expression_summary": {
+      "available": false,
+      "notes": "No group comparison requested for differential expression."
+    },
+    "spatial_transcriptomics": {
+      "available": false,
+      "provenance": "UNAVAILABLE",
+      "disclaimer": "Spatial transcriptomics spots represent multi-cellular capture areas (not single cells) and exhibit spatial autocorrelation; spot-level summaries must not be interpreted as independent patient replicates or single-cell expression profiles.",
+      "regions": {},
+      "notes": "No spatial transcriptomics coordinates provided."
+    },
+    "multimodal_image_to_gene_prediction": {
+      "enabled": false,
+      "readiness_state": "BLOCKED",
+      "provenance": "UNAVAILABLE",
+      "future_provenance_tag": "AI_PREDICTED_MOLECULAR_EXPERIMENTAL",
+      "reason": "Image-to-gene multimodal prediction is permanently DISABLED in Stage V3-A..V3-E. Requires >=150-300 legally cleared paired patients across centers, external hold-out validation, baseline comparisons, and Stage V3-G approval."
+    }
+  },
+  "section_6_histology_molecular_associations": {
+    "available": false,
+    "provenance": "UNAVAILABLE",
+    "rows": [],
+    "pairing_verified": false,
+    "pairing_notes": "Single-modality run; cross-modal pairing not applicable.",
+    "limitations": "Single-modality run; cross-modal pairing not applicable."
+  },
+  "section_7_reliability_and_provenance": {
+    "software_version": "3.0.1-v3f0",
+    "git_commit": "d8300e9",
+    "report_id": "v3rep_791507eff4e740",
+    "timestamp_utc": "2026-11-19T11:40:10.372252+00:00",
+    "execution_mode": "HISTOLOGY_ONLY",
+    "model_name": "D:\\patent\\stage2A_audit\\renfast_baseline_run\\checkpoint_best.pt",
+    "model_checkpoint_sha256": "674b0045ab8c5857fa056dc85d691f7e1c30a86479ffe7ba0be933351b2fbcbb",
+    "calibration_source": "UNAVAILABLE",
+    "histology_data_source": "media_1795087389635_7e638a91.jpg",
+    "molecular_data_source": "UNAVAILABLE",
+    "annotation_source": "UNAVAILABLE",
+    "reliability_tier": "OUT_OF_DISTRIBUTION",
+    "rejection_recommended": true,
+    "rejection_reasons": [
+      "Unverified/out-of-range calibration (UNAVAILABLE).",
+      "RGB distribution OOD relative to RENFAST (z-scores: {'R_mean': 1.4397, 'G_mean': 1.5249, 'B_mean': 3.086, 'R_sd': -0.0225, 'G_sd': -0.5333, 'B_sd': -1.125}).",
+      "High AI fibrosis vs chromophore collagen disagreement (26.3 pp)."
+    ],
+    "provenance_chain": {
+      "exec_id": "exec_55d6c499813c456f",
+      "prev_hash": "621316481d863e1ae55e6c27aea6797e74d9213a0d78d70078ee9cbf62d96853",
+      "record_hash": "239200777dda8a057246f464bdfe33c9e1db1beb84d7034235b16add5bdc5c31"
+    }
+  },
+  "section_8_scientific_limitations": {
+    "disclaimer": "Research-use software. Image-derived measurements are experimental unless validated for the specified tissue, stain, acquisition conditions and reference standard. This system does not replace a qualified renal pathologist or provide an independent clinical diagnosis.",
+    "provenance_legend": {
+      "MEASURED": "Directly measured physical or molecular assay value (e.g., RNA-seq/Visium counts or verified calibration).",
+      "AI_ESTIMATE": "Estimated by a deep-learning model (e.g., frozen RENFAST fibrosis U-Net); NOT a pathologist diagnosis.",
+      "CLASSICAL_ESTIMATE": "Estimated by classical stain colour deconvolution / optical density thresholding (not total collagen mass).",
+      "REFERENCE_ANNOTATION": "Derived from caller-supplied expert reference mask or annotation package.",
+      "STATISTICALLY_ASSOCIATED": "Statistical co-variation between measured molecular expression and image features; non-causal.",
+      "AI_PREDICTED_MOLECULAR_EXPERIMENTAL": "DISABLED in v3 (Stage V3-G blocked); never inferred from routine histology.",
+      "SCRATCH_UNCALIBRATED": "Uncalibrated exploratory pixel fraction only; physical mm\u00b2/\u00b5m\u00b2 blocked.",
+      "UNAVAILABLE": "Required calibration, compartment weights, annotations, or molecular assays do not exist."
+    },
+    "capability_readiness": [
+      {
+        "capability": "Physical Fibrosis Area (px, um2, mm2)",
+        "state": "UNAVAILABLE",
+        "notes": "Requires verified physical MPP calibration (OME-XML, OpenSlide/TIFF, stage micrometer, or explicit MPP)."
+      },
+      {
+        "capability": "Renal Compartment Segmentation (Cortex / Medulla / Interstitium / Glom / Tubule / Vessel)",
+        "state": "UNAVAILABLE",
+        "notes": "No trained/validated renal compartment weights exist (Stage V3-F blocked awaiting pathologist annotations)."
+      },
+      {
+        "capability": "Measured Molecular Profiling (Bulk RNA-seq / Spatial Visium)",
+        "state": "UNAVAILABLE",
+        "notes": "No measured molecular dataset provided for this run."
+      },
+      {
+        "capability": "Histology\u2013Molecular Statistical Association",
+        "state": "UNAVAILABLE",
+        "notes": "Single-modality run; cross-modal pairing not applicable."
+      },
+      {
+        "capability": "Image-to-Gene Multimodal Prediction (Stage V3-G)",
+        "state": "BLOCKED",
+        "notes": "Image-to-gene multimodal prediction is permanently DISABLED in Stage V3-A..V3-E. Requires >=150-300 legally cleared paired patients across centers, external hold-out validation, baseline comparisons, and Stage V3-G approval."
+      }
+    ],
+    "explicit_non_claims": [
+      "Not a medical device and not clinically validated for Banff or IFTA grading.",
+      "AI fibrosis masks are experimental estimates, not pathologist-confirmed ground truth.",
+      "Collagen staining area is NOT total collagen mass or concentration.",
+      "Gene expression is NEVER predicted from routine histology images (Stage V3-G disabled).",
+      "Local SQLite hash chains provide local tamper evidence only, not external cryptographic immutability."
+    ]
+  }
+}

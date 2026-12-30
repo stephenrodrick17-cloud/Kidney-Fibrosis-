@@ -1,0 +1,5 @@
+test_config,canvas_size,tile_size,stride,overlap,blend_mode,total_tiles,elapsed_seconds,throughput_tiles_per_sec,peak_memory_mb
+Tile1024_Stride896_cosine,4096x4096,1024,896,128,cosine,25,0.4186,59.73,151.0
+Tile1024_Stride896_hann,4096x4096,1024,896,128,hann,25,0.4458,56.09,151.0
+Tile1024_Stride896_uniform,4096x4096,1024,896,128,uniform,25,0.3987,62.71,151.0
+Tile512_Stride448_cosine,4096x4096,512,448,64,cosine,100,0.3959,252.59,145.75

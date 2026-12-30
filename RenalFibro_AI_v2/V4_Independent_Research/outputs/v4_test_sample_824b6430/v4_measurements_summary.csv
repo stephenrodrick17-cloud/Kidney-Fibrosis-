@@ -1,0 +1,28 @@
+metric_group,metric_name,value,unit
+Image Metadata,Image Width (px),1024,pixels
+Image Metadata,Image Height (px),682,pixels
+Image Metadata,Total Pixels,698368,pixels
+Image Metadata,Physical Scale Calibration,UNAVAILABLE,N/A
+Tissue Segmentation,Eligible Tissue Pixels,698207,pixels
+Tissue Segmentation,Tissue Fraction (of Image),99.98,%
+Tissue Segmentation,Glass Background Pixels,161,pixels
+Tissue Segmentation,Artefact Pixels,28,pixels
+Anatomy: Glomerulus,Module Status,UNAVAILABLE,status
+Anatomy: Tubule,Module Status,UNAVAILABLE,status
+Anatomy: Vessel,Module Status,UNAVAILABLE,status
+Anatomy: Cortex/Medulla,Module Status,UNAVAILABLE,status
+Classical Collagen,Stained Collagen Pixels,181349,pixels
+Classical Collagen,Collagen Fraction of Tissue,25.97,%
+Classical Collagen,Mean Collagen OD in Positive,0.0117,OD
+Classical Collagen,P90 Collagen OD in Tissue,0.0,OD
+Frozen U-Net AI,Checkpoint File,checkpoint_best.pt,file
+Frozen U-Net AI,Decision Threshold,0.5,probability
+Frozen U-Net AI,Fibrosis Predicted Pixels,155038,pixels
+Frozen U-Net AI,AI Fibrosis Fraction of Tissue,22.21,%
+Method Concordance,Dice Similarity Coefficient,0.8247,coefficient [0-1]
+Method Concordance,Intersection over Union (IoU),0.7017,score [0-1]
+Method Concordance,Consensus Fibrosis Fraction,19.87,% of tissue
+Method Concordance,AI-only Detection Fraction,2.34,% of tissue
+Method Concordance,Collagen-only Detection Fraction,6.11,% of tissue
+Method Concordance,Consensus Negative Fraction,71.69,% of tissue
+Method Concordance,Absolute Method Discrepancy,3.77,percentage points

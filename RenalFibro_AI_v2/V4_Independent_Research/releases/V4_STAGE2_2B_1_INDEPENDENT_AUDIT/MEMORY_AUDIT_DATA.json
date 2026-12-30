@@ -1,0 +1,40 @@
+{
+  "tile_extraction_streaming": "BOUNDED (Lazy Generator yields 1 tile at a time, strictly < 200 MB RAM)",
+  "prediction_reconstruction_storage": "UNBOUNDED RAM (WSIPredictionReconstructor allocates np.zeros((H, W), dtype=np.float32) in host RAM)",
+  "memmap_storage_status": "IMPLEMENTED BUT NOT INTEGRATED AS DEFAULT (storage.MemmapCanvasManager exists and passes unit tests, but WSIPredictionReconstructor does not use it by default)",
+  "scaling_risk": "On a full WSI (67,761 x 39,437), WSIPredictionReconstructor in RAM requires 21.38 GB of host memory, violating the 4 GB RAM design envelope. Stage 2.2B passed benchmarks because benchmarks were executed on 4096 x 4096 (151 MB RAM).",
+  "memory_scaling_table": [
+    {
+      "slide_scenario": "Stage 2.2B Benchmark Canvas",
+      "dimensions_h_w": "4096x4096",
+      "megapixels": 16.78,
+      "ram_required_mb": 128.0,
+      "ram_required_gb": 0.12,
+      "exceeds_4gb_ram_limit": false
+    },
+    {
+      "slide_scenario": "Typical Biopsy WSI",
+      "dimensions_h_w": "30000x20000",
+      "megapixels": 600.0,
+      "ram_required_mb": 4577.64,
+      "ram_required_gb": 4.47,
+      "exceeds_4gb_ram_limit": true
+    },
+    {
+      "slide_scenario": "Real Aperio WSI (Smoke Test)",
+      "dimensions_h_w": "67761x39437",
+      "megapixels": 2672.29,
+      "ram_required_mb": 20387.96,
+      "ram_required_gb": 19.91,
+      "exceeds_4gb_ram_limit": true
+    },
+    {
+      "slide_scenario": "Maximum KPMP WSI",
+      "dimensions_h_w": "195312x65821",
+      "megapixels": 12855.63,
+      "ram_required_mb": 98080.68,
+      "ram_required_gb": 95.78,
+      "exceeds_4gb_ram_limit": true
+    }
+  ]
+}

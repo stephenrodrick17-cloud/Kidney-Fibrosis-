@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 8 items
+
+tests/unit/test_stage3f_adversarial_security.py::test_cross_rater_data_leakage_and_role_access PASSED [ 12%]
+tests/unit/test_stage3f_adversarial_security.py::test_manifest_unallowlisted_metadata_rejection PASSED [ 25%]
+tests/unit/test_stage3f_adversarial_security.py::test_manifest_pii_in_metadata_values_rejection PASSED [ 37%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_modified_row PASSED [ 50%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_deleted_row PASSED [ 62%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_tamper_detection_on_reordered_rows PASSED [ 75%]
+tests/unit/test_stage3f_adversarial_security.py::test_ledger_rejects_duplicate_run_id_and_checkpoint_mismatch PASSED [ 87%]
+tests/unit/test_stage3f_adversarial_security.py::test_patient_macro_prevents_multi_slide_patient_bias PASSED [100%]
+
+============================== 8 passed in 0.48s ==============================

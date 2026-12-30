@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\asus\python.exe
+cachedir: .pytest_cache
+rootdir: D:\patent\RenalFibro_AI_v2
+configfile: pyproject.toml
+plugins: anyio-4.9.0, fast-array-utils-1.5.1, cov-7.0.0, zarr-3.4.0
+collecting ... collected 11 items
+
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_tissue_segmentation_white_background_rejection PASSED [  9%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_tissue_segmentation_pink_and_blue_tissue_retention PASSED [ 18%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_tissue_segmentation_invariants_and_complements PASSED [ 27%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_tissue_segmentation_edge_cases_all_black_and_all_white PASSED [ 36%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_collagen_quantification_blue_channel_direction PASSED [ 45%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_collagen_quantification_tissue_exclusion_boundary PASSED [ 54%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_frozen_unet_checkpoint_hash_and_bounds PASSED [ 63%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_concordance_analytical_identities PASSED [ 72%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_four_region_decomposition_invariants PASSED [ 81%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_cross_format_report_parity PASSED [ 90%]
+V4_Independent_Research/tests/test_stage2_1_forensic_reconciliation.py::test_stage2_1_1_reference_sample_pixel_accounting_closure PASSED [100%]
+
+============================= 11 passed in 15.68s =============================

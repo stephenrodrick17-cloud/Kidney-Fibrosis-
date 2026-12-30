@@ -1,6 +1,9 @@
 """Module F — Model Uncertainty Estimation, OOD Coupling & Automated Prediction Rejection."""
 
 from uncertainty.reliability import (
+    MeasurementDecisionStatus,
+    ReliabilityComponent,
+    ReliabilityComponentStatus,
     ReliabilityAssessment,
     ReliabilityTier,
     assess_prediction_reliability,
@@ -9,6 +12,9 @@ from uncertainty.reliability import (
 )
 
 __all__ = [
+    "MeasurementDecisionStatus",
+    "ReliabilityComponent",
+    "ReliabilityComponentStatus",
     "ReliabilityAssessment",
     "ReliabilityTier",
     "assess_prediction_reliability",

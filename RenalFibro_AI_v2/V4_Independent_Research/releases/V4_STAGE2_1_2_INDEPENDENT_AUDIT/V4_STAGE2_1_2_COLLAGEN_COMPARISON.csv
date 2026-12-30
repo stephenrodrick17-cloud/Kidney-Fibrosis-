@@ -1,0 +1,5 @@
+method_or_rule,positive_pixels,pct_of_tissue,status
+Production Masson Trichrome (Ruifrok OD + Lab Blueness + Otsu),136687,21.924925252473404,STORED_SEALED_PRODUCTION
+Diagnostic Rule: Blue-minus-Red (B - R >= 2 in Tissue),289036,46.362073169166806,DIAGNOSTIC_EXPLORATORY_PROXY
+Pure OD Thresholding (Aniline Blue OD >= 0.25 in Tissue),3257,0.5224306740751197,INDEPENDENT_SPECTRAL_CHECK
+Pure Lab Blueness (b* <= 105 in Tissue),309970,49.71993737889618,INDEPENDENT_COLORIMETRIC_CHECK

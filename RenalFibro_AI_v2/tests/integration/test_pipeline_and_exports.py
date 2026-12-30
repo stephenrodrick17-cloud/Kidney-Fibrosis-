@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import sqlite3
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -11,12 +13,29 @@ import pandas as pd
 import pytest
 
 from application.pipeline import run_analysis_pipeline
+import application.pipeline as pipeline_module
 from dataset_registry import DatasetRecord, DatasetRegistry, AnnotationTier
 from fibrosis_segmentation.architectures import UNetBaseline
 from fibrosis_segmentation.trainer import FibrosisTrainer, TrainingConfig
 from ingestion.loader import SampleMetadata
 from provenance import ValidationMode, ValueProvenance
 from reporting.exporter import export_analysis_outputs
+from uncertainty.reliability import MeasurementDecisionStatus
+
+
+def _patch_qc_as_in_distribution(monkeypatch: pytest.MonkeyPatch) -> None:
+    original_evaluate = pipeline_module.evaluate_quality_control
+
+    def evaluate(*args, **kwargs):
+        qc = original_evaluate(*args, **kwargs)
+        return replace(
+            qc,
+            image_quality_score=max(qc.image_quality_score, 70.0),
+            rgb_ood_status="IN_RANGE",
+            rgb_ood_z_scores={},
+        )
+
+    monkeypatch.setattr(pipeline_module, "evaluate_quality_control", evaluate)
 
 
 def test_full_calibrated_pipeline_and_exports(
@@ -24,7 +43,9 @@ def test_full_calibrated_pipeline_and_exports(
     anisotropic_trichrome_tiff_path: Path,
     synthetic_docx_report_path: Path,
     synthetic_molecular_df: pd.DataFrame,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    _patch_qc_as_in_distribution(monkeypatch)
     meta = SampleMetadata(specimen_id="BX-2026-0419", stain_type="massons_trichrome")
     model = UNetBaseline().eval()  # Deterministic small offline unit/integration check
 
@@ -41,6 +62,7 @@ def test_full_calibrated_pipeline_and_exports(
 
     assert res.mode in {ValidationMode.STRICT, ValidationMode.EXPLORATORY}
     assert res.measurements is not None
+    assert res.payload["reliability"]["decision_status"] == MeasurementDecisionStatus.QUALIFIED.value
     assert res.measurements.calibration_verified
     # Anisotropic scaling factor must keep cortex & interstitium strictly unavailable
     assert not res.measurements.denominators["eligible_cortex"].available
@@ -74,7 +96,9 @@ def test_scratch_mode_suppresses_validated_numbers(
     tmp_path: Path,
     synthetic_trichrome_rgb: np.ndarray,
     encode_rgba_png,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    _patch_qc_as_in_distribution(monkeypatch)
     uncal_bytes = encode_rgba_png(synthetic_trichrome_rgb)
     meta = SampleMetadata(specimen_id="UN_CAL_1", stain_type="unknown")
     res = run_analysis_pipeline(
@@ -103,6 +127,97 @@ def test_scratch_mode_suppresses_validated_numbers(
         output_dir=tmp_path / "scratch_exp",
     )
     assert Path(exported["pdf"]).is_file()
+
+
+def test_rejected_fibrosis_measurement_is_withheld_from_outputs(
+    tmp_path: Path,
+    synthetic_trichrome_rgb: np.ndarray,
+    encode_rgba_png,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original_assess = pipeline_module.assess_prediction_reliability
+
+    def reject_measurement(*args, **kwargs):
+        assessment = original_assess(*args, **kwargs)
+        return replace(
+            assessment,
+            decision_status=MeasurementDecisionStatus.REJECTED,
+            rejection_recommended=True,
+            reasons=("Rejected by focused output-gate test.",),
+        )
+
+    monkeypatch.setattr(pipeline_module, "assess_prediction_reliability", reject_measurement)
+    _patch_qc_as_in_distribution(monkeypatch)
+    result = run_analysis_pipeline(
+        encode_rgba_png(synthetic_trichrome_rgb),
+        metadata=SampleMetadata(stain_type="massons_trichrome"),
+        allow_scratch_mode=True,
+        fibrosis_model=UNetBaseline().eval(),
+    )
+
+    assert result.measurements is None
+    assert result.payload["measurements"] is None
+    assert result.payload["reliability"]["decision_status"] == MeasurementDecisionStatus.REJECTED.value
+    assert result.payload["collagen"].get("stained_area_fraction_eligible_tissue") is None
+    assert result.payload["collagen"].get("classical_area_fraction_eligible_tissue") is None
+    denominator_component = result.payload["reliability"]["components"]["tissue_denominator"]["value"]
+    assert denominator_component["fibrosis_positive_pixels"] is None
+
+    legacy_ledger = tmp_path / "legacy-ledger.db"
+    with sqlite3.connect(legacy_ledger) as connection:
+        connection.execute(
+            """
+            CREATE TABLE analysis_runs (
+                run_id TEXT PRIMARY KEY,
+                timestamp_utc TEXT NOT NULL,
+                sample_name TEXT NOT NULL,
+                input_sha256 TEXT NOT NULL,
+                stain_type TEXT NOT NULL,
+                validation_mode TEXT NOT NULL,
+                quality_score REAL NOT NULL,
+                reliability_tier TEXT NOT NULL,
+                rejection_recommended INTEGER NOT NULL,
+                output_dir TEXT NOT NULL
+            )
+            """
+        )
+        connection.commit()
+
+    exported = export_analysis_outputs(
+        result.payload,
+        raw_rgb=result.rgb_preview,
+        fibrosis_mask=result.fibrosis_mask,
+        collagen_mask=result.collagen_mask,
+        uncertainty_map=result.uncertainty_heatmap,
+        output_dir=tmp_path / "rejected",
+        ledger_db_path=legacy_ledger,
+    )
+    with Path(exported["csv"]).open("r", encoding="utf-8") as csv_file:
+        rows = list(csv.DictReader(csv_file))
+    assert len(rows) == 1
+    assert rows[0]["measurement_decision"] == MeasurementDecisionStatus.REJECTED.value
+    assert rows[0]["fibrosis_pct"] == ""
+    assert rows[0]["collagen_pct"] == ""
+    csv_components = json.loads(rows[0]["reliability_components"])
+    assert csv_components["model_training_scale"]["status"] == "UNAVAILABLE"
+    assert csv_components["tissue_denominator"]["value"]["fibrosis_positive_pixels"] is None
+
+    exported_payload = json.loads(Path(exported["json"]).read_text(encoding="utf-8"))
+    assert exported_payload["measurements"] is None
+    assert exported_payload["collagen"].get("stained_area_fraction_eligible_tissue") is None
+    assert exported_payload["reliability"]["components"]["tissue_denominator"]["value"]["fibrosis_positive_pixels"] is None
+
+    with sqlite3.connect(exported["sqlite_ledger"]) as connection:
+        decision = connection.execute(
+            "SELECT measurement_decision FROM analysis_runs WHERE run_id = ?",
+            (result.run_id,),
+        ).fetchone()[0]
+        measurement_count = connection.execute(
+            "SELECT COUNT(*) FROM denominator_measurements WHERE run_id = ?",
+            (result.run_id,),
+        ).fetchone()[0]
+    assert decision == MeasurementDecisionStatus.REJECTED.value
+    assert measurement_count == 0
 
 
 def test_synthetic_gated_trainer_smoke_test(tmp_path: Path) -> None:

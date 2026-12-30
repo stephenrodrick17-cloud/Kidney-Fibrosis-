@@ -121,15 +121,16 @@ def test_v3f0_disagreement_reporting_and_rejected_run_provenance_semantics(tmp_p
     assert s3["validation_status"] == "UNVALIDATED_REJECTED"
     assert s3["reliability_status"] != "COMPLETED"
     assert s3["reliability_status"].startswith("REJECTED_")
-    assert s2["eligible_tissue_fibrosis_pct"]["provenance"] == ValueProvenance.SCRATCH_UNCALIBRATED.value
-    assert s3["collagen_pct_eligible_tissue"]["provenance"] == ValueProvenance.SCRATCH_UNCALIBRATED.value
+    assert s2["eligible_tissue_fibrosis_pct"]["value"] is None
+    assert s2["eligible_tissue_fibrosis_pct"]["provenance"] == ValueProvenance.UNAVAILABLE.value
+    assert s3["collagen_pct_eligible_tissue"]["value"] is None
+    assert s7["reliability_components"]["tissue_denominator"]["value"]["fibrosis_positive_pixels"] is None
 
     # Disagreement explicitly preserved & explained (never forced to match)
     dis = s3["ai_vs_collagen_disagreement"]
     assert dis["available"] is True
     assert dis["disagreement_pp"] > 15.0
     assert dis["disagreement_flagged"] is True
-    assert s2["eligible_tissue_fibrosis_pct"]["value"] != s3["collagen_pct_eligible_tissue"]["value"]
     assert len(dis["explanation"]) > 40
 
     # Missing compartments strictly UNAVAILABLE
@@ -178,6 +179,14 @@ def test_v3f0_pdf_table_wrapping_no_raw_str_overflow_and_json_csv_pdf_parity(tmp
     assert Path(exported["pdf"]).stat().st_size > 2000
     assert j["revision_of"] == "v3rep_prior_0001"
     assert j["report_version"] == "3.0.1-v3f0"
+    assert j["section_7_reliability_and_provenance"]["reliability_components"]["model_training_scale"]["status"] == "UNAVAILABLE"
+    assert j["section_7_reliability_and_provenance"]["reliability_components"]["tissue_denominator"]["value"]["fibrosis_positive_pixels"] is None
+    assert j["section_3_collagen_staining"]["collagen_pct_eligible_tissue"]["value"] is None
+    assert all(
+        denominator.get("fibrosis_positive_pixels") is None
+        and denominator.get("collagen_positive_pixels") is None
+        for denominator in j["section_2_fibrosis_quantification"]["denominators"].values()
+    )
 
     # Same report_id, reliability_tier, rejection_recommended, and exact values across JSON & CSV
     assert all(r["report_id"] == j["report_id"] for r in c_rows)
@@ -188,13 +197,12 @@ def test_v3f0_pdf_table_wrapping_no_raw_str_overflow_and_json_csv_pdf_parity(tmp
     assert float(by_name["eligible_tissue_fraction"]["value"]) == pytest.approx(
         j["section_1_case_and_image_metadata"]["eligible_tissue_fraction"], abs=1e-6
     )
-    assert float(by_name["fibrosis_pct_eligible_tissue"]["value"]) == pytest.approx(
-        j["section_2_fibrosis_quantification"]["eligible_tissue_fibrosis_pct"]["value"], abs=1e-6
-    )
-    assert float(by_name["collagen_pct_eligible_tissue"]["value"]) == pytest.approx(
-        j["section_3_collagen_staining"]["collagen_pct_eligible_tissue"]["value"], abs=1e-6
-    )
-    assert by_name["fibrosis_pct_eligible_tissue"]["area_mm2"] == "UNAVAILABLE"
-    assert by_name["fibrosis_pct_eligible_tissue"]["validation_status"] == "UNVALIDATED_REJECTED"
-    assert by_name["fibrosis_pct_eligible_cortex"]["available"] == "False"
-    assert by_name["fibrosis_pct_eligible_cortex"]["value"] == "UNAVAILABLE"
+    assert "fibrosis_pct_eligible_tissue" not in by_name
+    assert "collagen_pct_eligible_tissue" not in by_name
+    withheld = by_name["histology_fibrosis"]
+    assert withheld["value"] == "UNAVAILABLE"
+    assert withheld["calculation_status"] == "COMPLETED"
+    assert withheld["validation_status"] == "UNVALIDATED_REJECTED"
+    csv_components = json.loads(withheld["reliability_components"])
+    assert csv_components["model_training_scale"]["status"] == "UNAVAILABLE"
+    assert withheld["rejection_reasons"]

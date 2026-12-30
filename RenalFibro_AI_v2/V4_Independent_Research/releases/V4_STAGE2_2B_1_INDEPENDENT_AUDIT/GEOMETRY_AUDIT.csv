@@ -1,0 +1,8 @@
+test_case,canvas_dimensions,tile_size,stride,overlap,total_tiles,padded_tiles,uncovered_pixels,coverage_pct,padding_leakage,geometry_status
+Standard Multiple,2688x1792,1024,896,128,6,4,0,100.0,NONE,PASS
+Non-Multiple Dimensions,2500x1500,1024,896,128,6,4,0,100.0,NONE,PASS
+Odd Single Pixel Overlap,1025x1025,1024,896,128,4,3,0,100.0,NONE,PASS
+Exact Single Tile,1024x1024,1024,896,128,4,3,0,100.0,NONE,PASS
+Tiny Sub-Tile Canvas,64x64,1024,896,128,1,1,0,100.0,NONE,PASS
+Asymmetric Narrow Canvas,3000x300,1024,896,128,4,4,0,100.0,NONE,PASS
+Small 512 Tiling Scheme,2000x1000,512,448,64,15,7,0,100.0,NONE,PASS
