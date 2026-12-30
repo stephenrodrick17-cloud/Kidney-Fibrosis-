@@ -100,12 +100,18 @@ Path: `patent_prep/prior_art_and_novelty/` — **9 files present**:
 
 ---
 
-## 5. Git freeze commit
+## 5. Git freeze commit and push
 
-- **Freeze commit:** *(recorded after the commit is created — see the commit titled
-  "Freeze evidence: ... prior-art dossier ...")*.
-- Intended to capture: modified implementation modules, new `renalguard`/dashboard modules,
-  `patent_prep/experiments/**`, `patent_prep/prior_art_and_novelty/**`, and this record.
-
-> Note: this record documents the state **as captured**; it does not by itself push to a remote.
-> The push target is recorded separately once confirmed.
+- **Freeze commit:** `fc24247f64bbee22db2800c53aab4173e11a894e` ("Freeze evidence:
+  RenalFibro-AI curated set + prior-art dossier").
+- **Branch:** `main` (the curated set was committed on `main`; the commit is a linear
+  descendant of the recorded HEAD `ff13822`).
+- **Push target:** `origin/main` → `https://github.com/stephenrodrick17-cloud/Kidney-Fibrosis-.git`
+  (fast-forward `d8300e9..fc24247`).
+- **Captured scope (curated set):** `RenalFibro_AI_v2/**` (implementation modules including the
+  new `renalguard`/dashboard modules), `patent_prep/**` (this record, `experiments/**`,
+  `prior_art_and_novelty/**`), `prototype/**`, and the top-level patent audits
+  (`PROJECT_FULL_REPORT.md`, `RENALFIBRO_AI_PATENTABILITY_AND_NOVELTY_AUDIT.md`,
+  `PATENT_PREPARATION_AUDIT/**`). Excluded: scratch and showcase-only directories.
+- **Status:** committed and pushed; `origin/main` and local `main` both resolved to
+  `fc24247f64bbee22db2800c53aab4173e11a894e` after the push.
